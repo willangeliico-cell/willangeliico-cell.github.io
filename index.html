@@ -1,0 +1,2987 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232fd66f'/%3E%3Cg fill='none' stroke='%2308240f' stroke-width='2' stroke-linecap='round'%3E%3Crect x='9' y='3' width='6' height='11' rx='3'/%3E%3Cpath d='M5.5 10a6.5 6.5 0 0 0 13 0M12 16.5V20'/%3E%3C/g%3E%3C/svg%3E">
+<title>Karaokê da Resenha</title>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#1d2126; --bg-deep:#14171b; --surface:#272d34; --surface-2:#323a43;
+  --text:#f4f7f5; --dim:#b9c2ca; --border:rgba(255,255,255,.14);
+  --accent:#2fd66f; --on-accent:#08240f; --select:#f2b33d; --danger:#f26d6d;
+  --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:ui-rounded,"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  background:
+    radial-gradient(1000px 480px at 88% -12%,rgba(47,214,111,.16),transparent 60%),
+    radial-gradient(820px 460px at -12% 18%,rgba(242,179,61,.10),transparent 60%),
+    var(--bg);
+  background-attachment:fixed;color:var(--text);
+  display:flex;flex-direction:column;overflow:hidden;
+}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+svg.ic{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+header{
+  min-height:72px;display:flex;align-items:center;gap:16px;
+  padding:12px 24px;border-bottom:1px solid var(--border);
+  background:rgba(20,23,27,.72);backdrop-filter:blur(8px);flex:none;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand .logo{
+  width:48px;height:48px;border-radius:14px;background:var(--accent);color:var(--on-accent);
+  display:grid;place-items:center;flex:none;
+}
+.brand .logo svg{width:26px;height:26px}
+.brand h1{font-size:22px;font-weight:800;white-space:nowrap;letter-spacing:-.02em}
+.brand h1 span{color:var(--accent)}
+.searchbox{
+  flex:1;min-width:200px;max-width:640px;margin:0 auto;display:flex;align-items:center;gap:8px;
+  background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:4px 4px 4px 16px;
+}
+.searchbox>svg{color:var(--dim)}
+.searchbox input{flex:1;min-width:0;background:none;border:none;outline:none;font-size:16px;height:40px}
+.searchbox input::placeholder{color:var(--dim)}
+.btn-search{
+  background:var(--accent);color:var(--on-accent);font-weight:700;border-radius:999px;
+  min-height:48px;padding:0 20px;display:inline-flex;align-items:center;gap:8px;
+}
+.btn-search:disabled{opacity:.55;cursor:wait}
+.icon-btn{
+  width:48px;height:48px;border-radius:50%;border:1px solid var(--border);
+  background:var(--surface);display:grid;place-items:center;color:var(--dim);flex:none;
+}
+.icon-btn:hover{color:var(--text);border-color:rgba(255,255,255,.35)}
+.header-spacer{display:none}
+
+main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 384px;min-height:0}
+.col-main{overflow-y:auto;padding:16px 24px 24px;min-width:0}
+.col-side{
+  border-left:1px solid var(--border);background:rgba(20,23,27,.55);
+  display:flex;flex-direction:column;min-height:0;padding:16px;gap:16px;
+}
+.scroll{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.22) transparent}
+.scroll::-webkit-scrollbar{width:6px;height:6px}
+.scroll::-webkit-scrollbar-thumb{background:rgba(255,255,255,.22);border-radius:999px}
+
+.who{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.who .label{font-weight:700;color:var(--dim);margin-right:4px}
+.singer-chip{
+  display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:4px 16px 4px 6px;
+  border-radius:999px;background:var(--surface);border:2px solid var(--border);font-weight:600;
+}
+.singer-chip .avatar{
+  width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:19px;
+  background:var(--surface-2);flex:none;
+}
+.singer-chip.selected{border-color:var(--select);background:rgba(242,179,61,.12)}
+.singer-chip .check{color:var(--select);display:none;width:18px;height:18px}
+.singer-chip.selected .check{display:block}
+.chip-add{
+  display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:0 16px;border-radius:999px;
+  border:2px dashed var(--border);color:var(--dim);font-weight:600;
+}
+.chip-add:hover{color:var(--text)}
+.chip-add svg{width:18px;height:18px}
+
+.section-head{display:flex;align-items:center;gap:12px;margin:8px 0 4px;flex-wrap:wrap}
+.section-head h2{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
+.section-head h2 svg{color:var(--accent)}
+.section-sub{color:var(--dim);font-size:14px;margin-bottom:12px}
+.btn-ghost{
+  min-height:48px;padding:0 16px;border-radius:999px;border:1px solid var(--border);
+  background:var(--surface);font-weight:600;display:inline-flex;align-items:center;gap:8px;
+}
+.btn-ghost:hover{border-color:rgba(255,255,255,.35)}
+.btn-ghost:disabled{opacity:.45;cursor:not-allowed}
+.btn-ghost svg{width:20px;height:20px}
+.shortcuts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.shortcut{
+  display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;border-radius:999px;
+  background:var(--surface);border:1px solid var(--border);font-weight:600;
+}
+.shortcut svg{color:var(--accent);width:18px;height:18px}
+.shortcut:hover{border-color:var(--accent)}
+.song-list{display:flex;flex-direction:column;gap:8px}
+.song-row{
+  display:flex;align-items:center;gap:16px;background:var(--surface);
+  border:1px solid var(--border);border-radius:var(--radius);padding:8px 16px 8px 8px;
+}
+.song-row .thumb{width:168px;height:94px;border-radius:12px;object-fit:cover;flex:none;background:var(--bg-deep)}
+.song-row .thumb-fallback{
+  width:168px;height:94px;border-radius:12px;flex:none;background:var(--surface-2);
+  display:grid;place-items:center;color:var(--dim);
+}
+.song-info{flex:1;min-width:0}
+.song-title{
+  font-weight:700;font-size:16px;line-height:1.3;display:-webkit-box;
+  -webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.song-meta{color:var(--dim);font-size:14px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.song-actions{display:flex;align-items:center;gap:8px;flex:none}
+.btn-queue{
+  background:var(--accent);color:var(--on-accent);font-weight:800;border-radius:999px;
+  min-height:48px;padding:0 18px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+}
+.btn-queue.added{background:var(--surface-2);color:var(--accent)}
+.btn-play{
+  width:48px;height:48px;border-radius:50%;border:1px solid var(--border);
+  background:var(--surface-2);display:grid;place-items:center;flex:none;
+}
+.btn-play:hover{border-color:var(--accent);color:var(--accent)}
+.notice{
+  border-radius:var(--radius);padding:16px;margin-bottom:16px;font-size:15px;line-height:1.45;
+  border:1px solid var(--border);background:var(--surface);
+}
+.notice.error{background:rgba(242,109,109,.14);border-color:rgba(242,109,109,.45)}
+.notice button{color:var(--accent);font-weight:700;text-decoration:underline;min-height:32px;padding:0 2px}
+.empty{color:var(--dim);padding:16px 4px;line-height:1.5}
+
+.stage{
+  position:relative;aspect-ratio:16/9;border-radius:var(--radius);overflow:hidden;flex:none;
+  background:var(--bg-deep);border:1px solid var(--border);
+}
+.stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.stage-free{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:8px;text-align:center;padding:16px;
+}
+.stage-free::before{
+  content:"";position:absolute;inset:10px;border:2px dashed rgba(255,255,255,.18);border-radius:14px;pointer-events:none;
+}
+.stage-free svg{width:44px;height:44px;color:var(--accent)}
+.stage-free h3{font-size:20px;font-weight:800}
+.stage-free p{color:var(--dim);font-size:14px}
+
+.tabs{
+  display:flex;background:var(--bg-deep);border:1px solid var(--border);
+  border-radius:999px;padding:4px;gap:4px;flex:none;
+}
+.tabs button{
+  flex:1;min-height:48px;border-radius:999px;font-weight:700;color:var(--dim);
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:14px;padding:0 6px;
+}
+.tabs button svg{width:18px;height:18px}
+.tabs button.active{background:var(--accent);color:var(--on-accent)}
+.tabs .count{
+  background:rgba(0,0,0,.25);border-radius:999px;min-width:24px;height:24px;
+  display:inline-grid;place-items:center;font-size:13px;padding:0 6px;
+}
+.tab-panel{flex:1;overflow-y:auto;min-height:0;display:none}
+.tab-panel.on{display:block}
+.queue-item{
+  display:flex;align-items:center;gap:12px;background:var(--surface);
+  border:1px solid var(--border);border-radius:var(--radius);padding:8px;margin-bottom:8px;
+}
+.queue-item .pos{font-weight:900;color:var(--dim);width:24px;text-align:center;flex:none}
+.queue-item .thumb{width:80px;height:45px;border-radius:8px;object-fit:cover;flex:none;background:var(--bg-deep)}
+.queue-item .thumb-fallback{width:80px;height:45px;border-radius:8px;flex:none;background:var(--surface-2);display:grid;place-items:center;color:var(--dim)}
+.queue-info{flex:1;min-width:0}
+.queue-title{font-weight:700;font-size:14px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.queue-meta{color:var(--dim);font-size:13px;margin-top:2px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.queue-meta .avatar{width:20px;height:20px;border-radius:50%;background:var(--surface-2);display:inline-grid;place-items:center;font-size:12px}
+.queue-btns{display:flex;flex-direction:column;gap:2px;flex:none}
+.queue-play{
+  width:48px;height:48px;border-radius:50%;background:var(--accent);color:var(--on-accent);
+  display:grid;place-items:center;flex:none;
+}
+.queue-play svg{width:22px;height:22px}
+.queue-play:hover{filter:brightness(1.08)}
+.stage-free-call{margin-top:8px;position:relative;z-index:1}
+.embed-fallback{
+  display:none;align-items:center;gap:12px;flex-wrap:wrap;background:rgba(242,179,61,.10);
+  border:1px solid rgba(242,179,61,.5);border-radius:14px;padding:10px 14px;font-size:14.5px;line-height:1.45;
+}
+.embed-fallback.on{display:flex}
+.embed-fallback a{
+  color:var(--select);font-weight:800;text-decoration:none;border:1px solid rgba(242,179,61,.6);
+  border-radius:999px;min-height:48px;padding:0 18px;display:inline-flex;align-items:center;
+}
+.btn-mic-vote{align-self:flex-start;border-color:rgba(242,179,61,.6);color:var(--select)}
+.mini-btn{
+  width:44px;height:38px;border-radius:10px;display:grid;place-items:center;color:var(--dim);
+  border:1px solid transparent;
+}
+.mini-btn:hover{color:var(--text);border-color:var(--border);background:var(--surface-2)}
+.mini-btn svg{width:18px;height:18px}
+.mini-btn.danger:hover{color:var(--danger)}
+.side-foot{flex:none}
+.btn-shuffle{width:100%;justify-content:center}
+.singer-row{
+  display:flex;align-items:center;gap:12px;background:var(--surface);
+  border:1px solid var(--border);border-radius:var(--radius);padding:8px 8px 8px 16px;margin-bottom:8px;
+}
+.singer-row .avatar{width:44px;height:44px;border-radius:50%;background:var(--surface-2);display:grid;place-items:center;font-size:22px;flex:none}
+.singer-row .name{flex:1;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.singer-row .sub{color:var(--dim);font-size:13px;font-weight:400}
+.rank-row{
+  display:flex;align-items:center;gap:12px;background:var(--surface);
+  border:1px solid var(--border);border-radius:var(--radius);padding:12px 16px;margin-bottom:8px;
+}
+.rank-row.champion{border-color:var(--select);background:rgba(242,179,61,.10)}
+.rank-row .avatar{width:44px;height:44px;border-radius:50%;background:var(--surface-2);display:grid;place-items:center;font-size:22px;flex:none}
+.rank-row .name{flex:1;font-weight:700;min-width:0}
+.rank-row .sub{color:var(--dim);font-size:13px;font-weight:400}
+.rank-score{font-size:22px;font-weight:900;color:var(--accent)}
+.rank-row.champion .rank-score{color:var(--select)}
+.history-item{padding:10px 4px;border-bottom:1px solid var(--border);font-size:14px}
+.history-item .h-title{font-weight:600}
+.history-item .h-meta{color:var(--dim);font-size:13px;margin-top:2px}
+.panel-title{font-weight:800;margin:16px 0 8px;display:flex;align-items:center;gap:8px}
+.panel-title svg{color:var(--select);width:20px;height:20px}
+.btn-wide{width:100%;justify-content:center;margin-top:8px}
+
+.overlay{
+  position:fixed;inset:0;background:rgba(8,10,12,.72);display:none;
+  align-items:center;justify-content:center;padding:16px;z-index:50;
+}
+.overlay.on{display:flex}
+.dialog{
+  background:var(--surface);border:1px solid var(--border);border-radius:24px;
+  width:100%;max-width:520px;max-height:calc(100dvh - 32px);overflow-y:auto;padding:24px;
+}
+.dialog h2{font-size:20px;font-weight:800;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.dialog h2 svg{color:var(--accent)}
+.dialog p{color:var(--dim);line-height:1.5;font-size:15px;margin-bottom:16px}
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:700;margin-bottom:8px}
+.field input[type="text"]{
+  width:100%;min-height:52px;border-radius:14px;border:1px solid var(--border);
+  background:var(--bg-deep);padding:0 16px;font-size:16px;outline:none;
+}
+.field input[type="text"]:focus{border-color:var(--accent)}
+.api-key-mask{-webkit-text-security:disc;text-security:disc}
+.switch-row{
+  display:flex;align-items:center;gap:12px;background:var(--bg-deep);border:1px solid var(--border);
+  border-radius:14px;padding:12px 16px;margin-bottom:16px;cursor:pointer;min-height:56px;
+}
+.switch-row input{width:24px;height:24px;accent-color:var(--accent);flex:none}
+.switch-row span{line-height:1.4}
+.dialog-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.btn-primary{
+  background:var(--accent);color:var(--on-accent);font-weight:800;border-radius:999px;
+  min-height:52px;padding:0 22px;display:inline-flex;align-items:center;gap:8px;
+}
+.btn-primary svg{width:20px;height:20px}
+.btn-danger-ghost{color:var(--danger);border-color:rgba(242,109,109,.4)}
+.key-status{font-size:14px;line-height:1.5;margin-bottom:16px;display:none}
+.key-status.on{display:block}
+.key-status.ok{color:var(--accent)}
+.key-status.err{color:var(--danger)}
+.emoji-grid{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.emoji-grid button{
+  width:52px;height:52px;border-radius:14px;font-size:26px;background:var(--bg-deep);
+  border:2px solid var(--border);display:grid;place-items:center;
+}
+.emoji-grid button.sel{border-color:var(--select);background:rgba(242,179,61,.12)}
+.toast{
+  position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));
+  transform:translateX(-50%) translateY(16px);background:#0f1215;border:1px solid var(--border);
+  color:var(--text);border-radius:14px;padding:14px 20px;font-size:15px;line-height:1.45;
+  max-width:min(92vw,560px);opacity:0;pointer-events:none;transition:.25s;z-index:60;text-align:center;
+}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (max-width:1023px) and (min-width:768px){
+  main{grid-template-columns:minmax(0,1fr) 320px}
+  .song-row .thumb,.song-row .thumb-fallback{width:128px;height:72px}
+  .brand h1{font-size:19px}
+  header{padding:12px 16px;gap:10px}
+}
+@media (max-width:767px){
+  body{overflow:auto}
+  header{padding:12px 16px;gap:8px}
+  .brand{gap:8px}
+  .brand .logo{width:44px;height:44px}
+  .brand h1{font-size:17px}
+  .searchbox{order:3;flex-basis:100%;max-width:none;margin:0}
+  .header-spacer{display:block;flex:1}
+  main{display:block}
+  .col-main{overflow:visible;padding:16px 16px 8px}
+  .col-side{border-left:none;border-top:1px solid var(--border);padding:16px}
+  .tab-panel{overflow:visible}
+  .song-row{gap:12px;padding:8px 12px 8px 8px}
+  .song-row .thumb,.song-row .thumb-fallback{width:112px;height:63px}
+  .btn-queue{padding:0 14px}
+}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+
+/* ---------- Telas de preparação, palco e resultado ---------- */
+.screen{display:none;height:100dvh;flex-direction:column;overflow:hidden}
+body[data-screen="prep"] #screen-prep{display:flex}
+body[data-screen="stage"] #screen-stage{display:flex}
+body[data-screen="result"] #screen-result{display:flex}
+body:not([data-screen="home"]) header,
+body:not([data-screen="home"]) main{display:none}
+.field select{
+  width:100%;min-height:52px;border-radius:14px;border:1px solid var(--border);
+  background:var(--bg-deep);padding:0 16px;font-size:16px;outline:none;color:var(--text);
+}
+.field select:focus{border-color:var(--accent)}
+.help-btn{
+  width:32px;height:32px;border-radius:50%;border:1px solid var(--border);color:var(--dim);
+  display:inline-grid;place-items:center;font-weight:800;font-size:15px;flex:none;
+}
+.help-btn:hover{color:var(--text)}
+.help-text{display:none;color:var(--dim);font-size:13px;line-height:1.5}
+.help-text.on{display:block}
+.meter{height:12px;background:var(--surface-2);border-radius:999px;position:relative}
+.meter-fill{height:100%;width:0;background:var(--accent);border-radius:999px;transition:width .12s linear}
+.meter-min{position:absolute;left:22%;top:-4px;bottom:-4px;width:2px;background:var(--select);border-radius:2px}
+.meter-label{color:var(--dim);font-size:12px;margin-left:22%;transform:translateX(6px)}
+.btn-start{
+  margin-top:auto;background:var(--accent);color:var(--on-accent);font-weight:900;font-size:18px;
+  min-height:60px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
+}
+.btn-start svg{width:22px;height:22px}
+.avatar-lg{width:52px;height:52px;border-radius:50%;background:var(--surface-2);display:grid;place-items:center;font-size:26px;flex:none}
+.avatar-md{width:44px;height:44px;border-radius:50%;background:var(--surface-2);display:grid;place-items:center;font-size:22px;flex:none}
+
+/* Preparação */
+.prep-wrap{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 364px;gap:24px;padding:24px;min-height:0}
+.prep-main{display:flex;flex-direction:column;gap:14px;min-width:0;justify-content:center}
+.prep-thumb{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--radius);border:1px solid var(--border);background:var(--bg-deep)}
+.prep-thumb-fallback{width:100%;aspect-ratio:16/9;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface);display:grid;place-items:center;color:var(--dim)}
+.prep-thumb-fallback svg{width:56px;height:56px}
+.prep-line{display:flex;align-items:center;gap:10px;color:var(--dim);font-size:15px;min-width:0}
+.prep-line strong{color:var(--text)}
+.prep-line .avatar-md{width:36px;height:36px;font-size:18px}
+.prep-after{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.prep-after strong{color:var(--select)}
+.prep-panel{
+  background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:20px;
+  display:flex;flex-direction:column;gap:14px;min-height:0;overflow:hidden;
+}
+.prep-back{align-self:flex-start;min-height:44px;padding:0 14px;font-size:14px}
+.prep-singer{display:flex;align-items:center;gap:12px}
+.prep-singer h2{font-size:24px;font-weight:900;line-height:1.15}
+.prep-singer .sub{color:var(--dim);font-size:14px}
+.prep-song-title{font-size:20px;font-weight:800;line-height:1.3}
+.prep-song-meta{color:var(--dim);font-size:14px;line-height:1.45}
+.prep-question{font-weight:800;font-size:16px}
+.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mode-opt{
+  border:2px solid var(--border);background:var(--bg-deep);border-radius:16px;padding:14px;
+  text-align:left;position:relative;min-height:104px;display:flex;flex-direction:column;gap:6px;
+}
+.mode-opt svg{width:24px;height:24px;color:var(--dim)}
+.mode-opt .mode-name{font-weight:800;font-size:16px}
+.mode-opt .mode-desc{color:var(--dim);font-size:13px;line-height:1.4}
+.mode-opt .mode-check{
+  position:absolute;top:10px;right:10px;width:24px;height:24px;border-radius:50%;
+  background:var(--select);color:#2a1a02;display:none;place-items:center;
+}
+.mode-opt .mode-check svg{width:15px;height:15px;color:#2a1a02}
+.mode-opt.sel{border-color:var(--select);background:rgba(242,179,61,.10)}
+.mode-opt.sel svg{color:var(--select)}
+.mode-opt.sel .mode-check{display:grid}
+.mic-card,.vote-card-prep{
+  background:var(--bg-deep);border:1px solid var(--border);border-radius:16px;padding:14px;
+  display:flex;flex-direction:column;gap:10px;
+}
+.mic-card-head{display:flex;align-items:center;gap:8px}
+.mic-status{font-weight:700;font-size:15px;line-height:1.4;flex:1}
+.mic-status.ok{color:var(--accent)}
+.mic-status.warn{color:var(--select)}
+.mic-status.err{color:var(--danger)}
+.btn-test{align-self:flex-start}
+.vote-card-prep p{color:var(--dim);line-height:1.5;font-size:15px}
+.vote-card-prep strong{color:var(--text)}
+
+/* Palco */
+.stage-top{
+  height:64px;flex:none;display:flex;align-items:center;gap:14px;padding:8px 16px;
+  border-bottom:1px solid var(--border);background:rgba(20,23,27,.72);position:relative;
+}
+.stage-top .who-line{color:var(--dim);font-size:13px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stage-top .song-line{font-size:19px;font-weight:800;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stage-top-info{flex:1;min-width:0}
+.stage-top .btn-ghost{min-height:48px}
+.stage-menu{
+  position:absolute;top:60px;right:16px;background:var(--surface);border:1px solid var(--border);
+  border-radius:16px;padding:8px;display:none;z-index:56;min-width:260px;max-width:92vw;
+  box-shadow:0 18px 44px rgba(0,0,0,.45);
+}
+.stage-menu.on{display:block}
+.stage-menu a,.stage-menu button{
+  display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:0 12px;border-radius:10px;
+  color:var(--text);text-decoration:none;font-weight:600;text-align:left;
+}
+.stage-menu a:hover,.stage-menu button:hover{background:var(--surface-2)}
+.stage-menu .help-text{padding:4px 12px 10px}
+.stage-body{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 324px;gap:16px;padding:16px;min-height:0}
+.stage-body.panel-hidden{grid-template-columns:minmax(0,1fr)}
+.stage-body.panel-hidden .stage-side{display:none}
+.stage-main{display:flex;flex-direction:column;gap:12px;min-width:0;min-height:0}
+#stage-slot{flex:1;display:flex;align-items:center;justify-content:center;min-height:0}
+#stage-slot .stage{width:min(100%,calc((100dvh - 188px)*16/9))}
+.dock{
+  height:72px;flex:none;display:flex;align-items:center;gap:10px;background:var(--surface);
+  border:1px solid var(--border);border-radius:var(--radius);padding:10px 14px;
+}
+.btn-dock-main{
+  width:52px;height:52px;border-radius:50%;background:var(--accent);color:var(--on-accent);
+  display:grid;place-items:center;flex:none;
+}
+.btn-dock-main svg{width:24px;height:24px}
+.dock .btn-ghost{min-height:48px;padding:0 14px}
+.dock-time{color:var(--dim);font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.btn-end{
+  margin-left:auto;border:2px solid var(--select);color:var(--select);background:transparent;
+  min-height:48px;padding:0 18px;border-radius:999px;font-weight:800;white-space:nowrap;
+}
+.btn-end:hover{background:rgba(242,179,61,.12)}
+.stage-side{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;
+  display:flex;flex-direction:column;gap:12px;min-height:0;overflow:hidden;
+}
+.side-label{color:var(--dim);font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px}
+.score-big{font-size:68px;font-weight:900;color:var(--accent);line-height:1}
+.note-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.note-value{font-size:34px;font-weight:900;color:#fff;line-height:1}
+.status-seal{
+  align-self:flex-start;padding:7px 14px;border-radius:999px;border:1px solid var(--border);
+  color:var(--dim);font-weight:700;font-size:14px;background:var(--bg-deep);
+}
+.status-seal.singing{color:var(--accent);border-color:rgba(47,214,111,.55);background:rgba(47,214,111,.10)}
+.status-seal.weak{color:var(--select);border-color:rgba(242,179,61,.55);background:rgba(242,179,61,.10)}
+.status-seal.denied{color:var(--danger);border-color:rgba(242,109,109,.55);background:rgba(242,109,109,.10)}
+#wave{width:100%;height:72px;display:block;background:var(--bg-deep);border:1px solid var(--border);border-radius:14px}
+.side-next{margin-top:auto;background:var(--bg-deep);border:1px solid var(--border);border-radius:16px;padding:12px 14px}
+.side-next .next-label{color:var(--dim);font-size:13px;font-weight:700;margin-bottom:6px}
+.side-next .next-title{font-weight:800;line-height:1.3}
+.side-next .next-who{color:var(--dim);font-size:14px;display:flex;align-items:center;gap:8px;margin-top:6px}
+.side-next .next-who .avatar{width:26px;height:26px;border-radius:50%;background:var(--surface-2);display:grid;place-items:center;font-size:14px;flex:none}
+.side-vote p{color:var(--dim);line-height:1.55;font-size:15px}
+.side-vote strong{color:var(--text)}
+.btn-open-queue{width:100%;justify-content:center}
+.queue-call{width:100%;justify-content:center;margin-bottom:10px}
+.drawer{
+  position:fixed;top:0;right:0;bottom:0;width:min(340px,92vw);background:var(--surface);
+  border-left:1px solid var(--border);z-index:55;transform:translateX(105%);
+  transition:transform .25s ease;display:flex;flex-direction:column;padding:16px;gap:12px;
+  box-shadow:-18px 0 44px rgba(0,0,0,.4);
+}
+.drawer.on{transform:none}
+.drawer-head{display:flex;align-items:center;gap:10px}
+.drawer-head h3{font-size:19px;font-weight:900;flex:1}
+.drawer-list{flex:1;overflow-y:auto;min-height:0}
+@media (prefers-reduced-motion:reduce){.drawer{transition:none}.meter-fill{transition:none}}
+
+/* Resultado */
+.result-top{
+  min-height:64px;flex:none;display:flex;align-items:center;gap:14px;padding:8px 24px;
+  border-bottom:1px solid var(--border);background:rgba(20,23,27,.72);
+}
+.result-top h2{font-size:22px;font-weight:900}
+.result-top-info{flex:1;min-width:0;display:flex;align-items:center;gap:12px}
+.result-top .who-line{color:var(--dim);font-size:13px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.result-top .song-line{font-size:17px;font-weight:800;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.result-body{flex:1;display:grid;grid-template-columns:404px minmax(0,1fr);gap:16px;padding:12px 24px;min-height:0}
+.result-left{display:flex;flex-direction:column;gap:12px;min-height:0}
+.result-right{display:flex;flex-direction:column;gap:12px;min-height:0}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px}
+.final-card{display:flex;align-items:center;gap:20px;padding:10px 20px}
+.final-card .final-num{font-size:64px;font-weight:900;line-height:1;color:var(--accent)}
+.final-card .final-verdict{margin:0;font-size:22px;font-weight:800}
+.final-card .final-sub{color:var(--dim);font-size:14px;margin-top:4px;line-height:1.4}
+.card-title{font-weight:900;font-size:17px;display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.card-title svg{color:var(--accent);width:20px;height:20px}
+.vocal-label{font-size:25px;font-weight:900;line-height:1.15}
+.vocal-tendency{color:var(--accent);font-weight:700;font-size:16px;margin-top:2px}
+.vocal-conf{display:inline-block;margin-top:8px;padding:5px 12px;border-radius:999px;border:1px solid rgba(242,179,61,.55);color:var(--select);font-weight:700;font-size:13px;background:rgba(242,179,61,.08)}
+.vocal-conf.media{border-color:rgba(47,214,111,.5);color:var(--accent);background:rgba(47,214,111,.08)}
+.vocal-conf.alta{border-color:var(--accent);color:var(--on-accent);background:var(--accent)}
+.piano{
+  position:relative;height:38px;border-radius:10px;overflow:hidden;border:1px solid var(--border);margin-top:12px;
+  background:repeating-linear-gradient(90deg,#e9edeb 0 21px,#c7cfca 21px 22px);
+}
+.piano-range{position:absolute;top:0;bottom:0;background:rgba(47,214,111,.55);border-left:2px solid var(--accent);border-right:2px solid var(--accent)}
+.piano-tess{position:absolute;top:0;bottom:0;background:rgba(20,90,45,.45)}
+.piano-marker{position:absolute;top:0;bottom:0;width:3px;background:var(--select);transform:translateX(-50%)}
+.piano-marker::after{content:"";position:absolute;left:50%;top:4px;width:11px;height:11px;border-radius:50%;background:var(--select);transform:translateX(-50%);border:2px solid #2a1a02}
+.piano-labels{display:flex;justify-content:space-between;color:var(--dim);font-size:12px;margin-top:6px}
+.vocal-range-line{color:var(--dim);font-size:14px;margin-top:8px;line-height:1.45}
+.vocal-range-line strong{color:var(--text)}
+.rec-row{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--border)}
+.rec-row:first-of-type{border-top:none}
+.rec-info{flex:1;min-width:0}
+.rec-title{font-weight:800;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rec-meta{color:var(--dim);font-size:13px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rec-btn{min-height:44px;padding:0 14px;font-size:14px;flex:none}
+.metrics-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.metric{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px;min-width:0}
+.metric .m-label{color:var(--dim);font-size:13px;font-weight:700;display:flex;align-items:center;gap:7px}
+.metric .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);flex:none}
+.metric.warn .dot{background:var(--select)}
+.metric.bad .dot{background:var(--danger)}
+.metric .m-value{font-size:29px;font-weight:900;line-height:1.15;margin-top:4px;color:#fff}
+.metric .m-sub{color:var(--dim);font-size:12.5px;line-height:1.4}
+.timeline-bar{height:18px;border-radius:999px;overflow:hidden;display:flex;background:repeating-linear-gradient(45deg,var(--surface-2) 0 8px,#2a313a 8px 16px)}
+.timeline-sing{background:var(--accent);height:100%}
+.timeline-labels{display:flex;justify-content:space-between;color:var(--dim);font-size:13.5px;margin-top:8px;gap:12px;flex-wrap:wrap}
+.timeline-labels strong{color:var(--text)}
+.force-row{display:grid;grid-template-columns:58px 1fr 50px;align-items:center;gap:12px;margin:9px 0}
+.force-row .f-label{color:var(--dim);font-weight:700;font-size:14px}
+.force-bar{height:14px;background:var(--surface-2);border-radius:999px;overflow:hidden}
+.force-fill{height:100%;background:var(--accent);border-radius:999px}
+.force-row .f-pct{font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.tip-card{display:flex;gap:14px;align-items:flex-start}
+.tip-card svg{color:var(--select);width:26px;height:26px;flex:none;margin-top:2px}
+.tip-card .tip-title{font-weight:900;margin-bottom:3px}
+.tip-card p{color:var(--dim);line-height:1.5;font-size:15px}
+.result-note{color:var(--dim);font-size:12.5px;line-height:1.5;padding:0 4px}
+.result-actions{
+  flex:none;display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  padding:12px 24px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  border-top:1px solid var(--border);background:rgba(20,23,27,.8);
+}
+.next-info{margin-left:auto;display:flex;align-items:center;gap:10px;min-width:0;max-width:380px}
+.next-info .next-text{min-width:0}
+.next-info .next-label{color:var(--dim);font-size:12.5px;font-weight:700}
+.next-info .next-title{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vote-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:12px}
+.vote-grid button{
+  min-height:52px;border-radius:14px;font-weight:900;font-size:17px;
+  background:var(--bg-deep);border:2px solid var(--border);
+}
+.vote-grid button.sel{border-color:var(--select);color:var(--select);background:rgba(242,179,61,.10)}
+.vote-explain p{color:var(--dim);line-height:1.55;font-size:15px}
+.vote-explain strong{color:var(--text)}
+
+/* Telas menores: empilha, sem botões gigantes */
+@media (max-width:1023px){
+  .screen{height:auto;min-height:100dvh;overflow:visible}
+  body{overflow:auto}
+  .prep-wrap{grid-template-columns:1fr;padding:16px}
+  .prep-panel{overflow:visible}
+  .stage-body{grid-template-columns:1fr;padding:12px}
+  #stage-slot .stage{width:100%}
+  .stage-side{overflow:visible}
+  .result-body{grid-template-columns:1fr;padding:14px 16px}
+  .metrics-grid{grid-template-columns:repeat(2,1fr)}
+  .result-actions{position:sticky;bottom:0;z-index:20}
+  .next-info{margin-left:0;order:3;flex-basis:100%;max-width:none}
+}
+@media (max-width:767px){
+  .prep-wrap{padding:12px;gap:14px}
+  .stage-top{height:auto;flex-wrap:wrap;padding:10px 12px}
+  .stage-top-info{order:3;flex-basis:100%}
+  .dock{height:auto;flex-wrap:wrap}
+  .btn-end{margin-left:0}
+  .dock-time{order:5}
+  .result-top{padding:10px 14px;flex-wrap:wrap}
+  .result-actions{padding-left:14px;padding-right:14px}
+  .final-card .final-num{font-size:60px}
+  .score-big{font-size:56px}
+}
+</style>
+</head>
+<body data-screen="home">
+<header>
+  <div class="brand">
+    <div class="logo" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg></div>
+    <h1>Karaokê <span>da Resenha</span></h1>
+  </div>
+  <form class="searchbox" id="search-form" role="search">
+    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+    <input id="search-input" type="search" placeholder="Buscar música ou artista" autocomplete="off" aria-label="Buscar música ou artista">
+    <button class="btn-search" id="search-btn" type="submit">Buscar</button>
+  </form>
+  <div class="header-spacer"></div>
+  <button class="icon-btn" id="btn-link" type="button" aria-label="Colar link de vídeo" title="Colar link de vídeo">
+    <svg class="ic" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
+  </button>
+  <button class="icon-btn" id="btn-settings" type="button" aria-label="Ajustes" title="Ajustes">
+    <svg class="ic" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h13M21 18h-1"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="19" cy="18" r="2"/></svg>
+  </button>
+</header>
+
+<main>
+  <section class="col-main scroll" aria-label="Músicas">
+    <div class="who" id="who-row"></div>
+    <div id="main-notice"></div>
+    <div id="main-content"></div>
+  </section>
+
+  <aside class="col-side" aria-label="Palco e fila">
+    <div id="home-stage-slot">
+    <div class="stage" id="stage">
+      <div class="stage-free" id="stage-free">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg>
+        <h3>O palco tá livre!</h3>
+        <p id="stage-free-text">Busca uma música e põe na fila pra começar.</p>
+        <button type="button" class="btn-primary stage-free-call" id="stage-free-call" hidden></button>
+      </div>
+      <div id="player-holder"></div>
+    </div>
+
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="Fila, cantores e placar">
+      <button type="button" role="tab" data-tab="queue" class="active">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>
+        Fila <span class="count" id="queue-count">0</span>
+      </button>
+      <button type="button" role="tab" data-tab="singers">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 5.5a3.5 3.5 0 0 1 0 6.4M17.5 14.2A6.5 6.5 0 0 1 21.5 20"/></svg>
+        Cantores
+      </button>
+      <button type="button" role="tab" data-tab="score">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4M12 14v3M8.5 21h7M12 17a4 4 0 0 1 4 4H8a4 4 0 0 1 4-4z"/></svg>
+        Placar
+      </button>
+    </nav>
+
+    <div class="tab-panel scroll on" id="panel-queue" role="tabpanel"></div>
+    <div class="tab-panel scroll" id="panel-singers" role="tabpanel"></div>
+    <div class="tab-panel scroll" id="panel-score" role="tabpanel"></div>
+
+    <div class="side-foot">
+      <button class="btn-ghost btn-shuffle" id="btn-shuffle" type="button" disabled>
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+        Sortear ordem
+      </button>
+    </div>
+  </aside>
+</main>
+
+
+<!-- Preparação -->
+<section class="screen" id="screen-prep" aria-label="Preparação">
+  <div class="prep-wrap">
+    <div class="prep-main">
+      <div id="prep-thumb-holder"></div>
+      <div class="prep-line" id="prep-singer-line"></div>
+      <div class="prep-line prep-after" id="prep-after"></div>
+    </div>
+    <div class="prep-panel">
+      <button type="button" class="btn-ghost prep-back" id="prep-back">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+        Voltar / trocar música
+      </button>
+      <div class="prep-singer">
+        <span class="avatar-lg" id="prep-avatar" aria-hidden="true"></span>
+        <div>
+          <h2 id="prep-heading">Prepara a voz</h2>
+          <div class="sub" id="prep-singer-sub"></div>
+        </div>
+      </div>
+      <div>
+        <div class="prep-song-title" id="prep-song-title"></div>
+        <div class="prep-song-meta" id="prep-song-meta"></div>
+      </div>
+      <div class="prep-question">Como vai pontuar?</div>
+      <div class="mode-grid" role="radiogroup" aria-label="Modo de pontuação">
+        <button type="button" class="mode-opt" data-mode="mic" role="radio" aria-checked="true">
+          <span class="mode-check"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg></span>
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg>
+          <span class="mode-name">Microfone</span>
+          <span class="mode-desc">Nota e tom da voz, ao vivo</span>
+        </button>
+        <button type="button" class="mode-opt" data-mode="vote" role="radio" aria-checked="false">
+          <span class="mode-check"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg></span>
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 5.5a3.5 3.5 0 0 1 0 6.4M17.5 14.2A6.5 6.5 0 0 1 21.5 20"/></svg>
+          <span class="mode-name">Votação</span>
+          <span class="mode-desc">A galera vota de 0 a 10</span>
+        </button>
+      </div>
+      <div class="mic-card" id="prep-mic-card">
+        <div class="mic-card-head">
+          <div class="mic-status" id="prep-mic-status" role="status">Testa o microfone antes de começar pra garantir que sua voz chega.</div>
+          <button type="button" class="help-btn" data-help aria-label="Como a nota do microfone é calculada">?</button>
+        </div>
+        <div class="help-text">A nota vem da presença e da variação da sua voz, sem melodia de referência. Silêncio não pontua — canta perto do tablet.</div>
+        <div>
+          <div class="meter" aria-hidden="true"><div class="meter-fill" id="prep-meter-fill"></div><div class="meter-min"></div></div>
+          <div class="meter-label">mínimo pra pontuar</div>
+        </div>
+        <button type="button" class="btn-ghost btn-mic-vote" id="prep-mic-vote" hidden>Seguir no modo Votação</button>
+        <button type="button" class="btn-ghost btn-test" id="btn-test-mic">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg>
+          Testar microfone
+        </button>
+      </div>
+      <div class="vote-card-prep" id="prep-vote-card" hidden>
+        <p>Sem microfone nesta música: quando ela terminar, <strong>a galera vota de 0 a 10</strong> e a média vira a nota no placar.</p>
+      </div>
+      <button type="button" class="btn-start" id="prep-start">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+        Começar a cantar
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Palco -->
+<section class="screen" id="screen-stage" aria-label="Palco">
+  <div class="stage-top">
+    <button type="button" class="btn-ghost" id="btn-festa">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      Festa
+    </button>
+    <span class="avatar-md" id="stage-avatar" aria-hidden="true"></span>
+    <div class="stage-top-info">
+      <div class="who-line" id="stage-who"></div>
+      <div class="song-line" id="stage-song"></div>
+    </div>
+    <button type="button" class="btn-ghost" id="btn-stage-queue" aria-label="Abrir a fila">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>
+      Fila (<span class="queue-count-num">0</span>)
+    </button>
+    <button type="button" class="icon-btn" id="btn-stage-expand" aria-label="Expandir o palco" title="Expandir o palco">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+    </button>
+    <button type="button" class="icon-btn" id="btn-stage-menu" aria-label="Mais opções do palco" title="Mais opções">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg>
+    </button>
+    <div class="stage-menu" id="stage-menu">
+      <a id="menu-youtube" href="#" target="_blank" rel="noopener">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4 11 13M9 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-3"/></svg>
+        Abrir vídeo no YouTube
+      </a>
+      <button type="button" data-help>
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5A2.5 2.5 0 1 1 12 12.5V14M12 17.5h.01"/></svg>
+        Como a nota é calculada
+      </button>
+      <div class="help-text">No modo Microfone, a nota vem da presença e da variação da voz, sem melodia de referência. Silêncio não pontua. No modo Votação, a galera vota de 0 a 10 no encerramento.</div>
+    </div>
+  </div>
+  <div class="stage-body" id="stage-body">
+    <div class="stage-main">
+      <div id="stage-slot"></div>
+      <div class="embed-fallback" id="embed-fallback" role="status">
+        <span>O vídeo não apareceu aqui? Alguns vídeos recusam tocar incorporados, principalmente abrindo o arquivo direto do aparelho.</span>
+        <a id="embed-fallback-link" href="#" target="_blank" rel="noopener">Abrir no YouTube</a>
+      </div>
+      <div class="dock">
+        <button type="button" class="btn-dock-main" id="btn-pause" aria-label="Pausar"></button>
+        <button type="button" class="btn-ghost" id="btn-restart">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg>
+          Reiniciar
+        </button>
+        <button type="button" class="btn-ghost" id="btn-skip">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 4 10 8-10 8z"/><path d="M19 5v14"/></svg>
+          Pular
+        </button>
+        <span class="dock-time" id="dock-time">0:00 / 0:00</span>
+        <button type="button" class="icon-btn" id="btn-panel-toggle" aria-label="Recolher painel de pontuação" aria-expanded="true" title="Painel de pontuação">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg>
+        </button>
+        <button type="button" class="btn-end" id="btn-end">Encerrar e dar nota</button>
+      </div>
+    </div>
+    <aside class="stage-side" aria-label="Pontuação e voz">
+      <div id="side-mic">
+        <div class="side-label">Pontuação ao vivo
+          <button type="button" class="help-btn" data-help aria-label="Como a nota é calculada">?</button>
+        </div>
+        <div class="help-text">Nota por presença e variação da voz, sem melodia de referência. Silêncio não pontua.</div>
+        <div class="score-big" id="live-num">––</div>
+        <div class="note-row">
+          <span class="side-label">Sua nota</span>
+          <span class="note-value" id="live-note">––</span>
+        </div>
+        <div style="margin-top:10px"><span class="status-seal" id="live-seal" role="status">Sem voz</span></div>
+        <canvas id="wave" width="640" height="144" aria-hidden="true" style="margin-top:12px"></canvas>
+        <button type="button" class="btn-ghost btn-mic-vote" id="btn-switch-vote" hidden style="margin-top:12px;width:100%;justify-content:center">Seguir no modo Votação</button>
+        <div style="margin-top:12px">
+          <div class="side-label" style="margin-bottom:8px">Volume da voz</div>
+          <div class="meter" aria-hidden="true"><div class="meter-fill" id="stage-meter-fill"></div><div class="meter-min"></div></div>
+          <div class="meter-label">mínimo pra pontuar</div>
+        </div>
+      </div>
+      <div id="side-vote" class="side-vote" hidden>
+        <div class="side-label">Modo Votação</div>
+        <div class="score-big" style="font-size:44px;margin:8px 0">0 a 10</div>
+        <p>Solta a voz sem se preocupar com o microfone: quando a música terminar, <strong>a galera vota de 0 a 10</strong>.</p>
+        <div style="margin-top:12px"><span class="status-seal weak">Votação no encerramento</span></div>
+      </div>
+      <div class="side-next" id="side-next"></div>
+      <button type="button" class="btn-ghost btn-open-queue" id="btn-open-queue">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>
+        Abrir a fila (<span class="queue-count-num">0</span>)
+      </button>
+    </aside>
+  </div>
+</section>
+
+<!-- Gaveta da fila (durante a música) -->
+<aside class="drawer" id="queue-drawer" aria-label="Fila de músicas">
+  <div class="drawer-head">
+    <h3>Fila (<span class="queue-count-num">0</span>)</h3>
+    <button type="button" class="icon-btn" id="btn-drawer-close" aria-label="Fechar a fila">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="drawer-list scroll" id="drawer-list"></div>
+</aside>
+
+<!-- Resultado -->
+<section class="screen" id="screen-result" aria-label="Resultado">
+  <div class="result-top">
+    <h2>Resultado</h2>
+    <div class="result-top-info">
+      <span class="avatar-md" id="result-avatar" aria-hidden="true"></span>
+      <div style="min-width:0">
+        <div class="who-line" id="result-who"></div>
+        <div class="song-line" id="result-song"></div>
+      </div>
+    </div>
+    <button type="button" class="btn-ghost" id="btn-result-scoreboard">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4M12 14v3M8.5 21h7M12 17a4 4 0 0 1 4 4H8a4 4 0 0 1 4-4z"/></svg>
+      Ver placar
+    </button>
+  </div>
+  <div class="result-body">
+    <div class="result-left" id="result-left"></div>
+    <div class="result-right" id="result-right"></div>
+  </div>
+  <div class="result-actions">
+    <button type="button" class="btn-ghost" id="btn-result-home">Voltar pra festa</button>
+    <button type="button" class="btn-ghost" id="btn-result-again">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg>
+      Cantar de novo
+    </button>
+    <div class="next-info" id="result-next-info"></div>
+    <button type="button" class="btn-primary" id="btn-result-primary">Chamar próximo</button>
+  </div>
+</section>
+
+<!-- Ajustes -->
+<div class="overlay" id="ov-settings" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+  <div class="dialog">
+    <h2 id="settings-title"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h13M21 18h-1"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="19" cy="18" r="2"/></svg>Ajustes</h2>
+    <p>A busca usa a sua chave da YouTube Data API v3, guardada só neste aparelho. Ela nunca aparece completa na tela.</p>
+    <label class="switch-row">
+      <input type="checkbox" id="opt-filter">
+      <span>Acrescentar <strong>“karaokê instrumental com letra”</strong> nas buscas</span>
+    </label>
+    <div class="field">
+      <label for="key-input">Chave da API do YouTube</label>
+      <input type="text" id="key-input" class="api-key-mask" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Cola a chave aqui">
+    </div>
+    <div class="key-status" id="key-status" role="status"></div>
+    <div class="dialog-actions">
+      <button class="btn-primary" id="key-save" type="button">Salvar e testar</button>
+      <button class="btn-ghost btn-danger-ghost" id="key-remove" type="button">Remover chave</button>
+      <button class="btn-ghost" data-close type="button">Fechar</button>
+    </div>
+    <div class="panel-title">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 21h16"/></svg>
+      Arquivo avulso
+    </div>
+    <p>Baixa este app como um único arquivo HTML pra abrir direto no navegador do tablet ou do celular, sem depender de link nenhum. Fila, cantores e placar ficam salvos no aparelho onde o arquivo for aberto.</p>
+    <div class="dialog-actions">
+      <button class="btn-ghost" id="btn-download" type="button">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 21h16"/></svg>
+        Baixar este arquivo (HTML)
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Colar link -->
+<div class="overlay" id="ov-link" role="dialog" aria-modal="true" aria-labelledby="link-title">
+  <div class="dialog">
+    <h2 id="link-title"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>Colar link do vídeo</h2>
+    <p>Cola o endereço de um vídeo do YouTube que ele entra pra <strong id="link-singer-name">quem estiver selecionado</strong>.</p>
+    <div class="field">
+      <label for="link-input">Link do YouTube</label>
+      <input type="text" id="link-input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://www.youtube.com/watch?v=…">
+    </div>
+    <div class="key-status" id="link-status" role="status"></div>
+    <div class="dialog-actions">
+      <button class="btn-primary" id="link-queue" type="button">Pôr na fila</button>
+      <button class="btn-ghost" id="link-now" type="button">Tocar agora</button>
+      <button class="btn-ghost" data-close type="button">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Cantor -->
+<div class="overlay" id="ov-singer" role="dialog" aria-modal="true" aria-labelledby="singer-title">
+  <div class="dialog">
+    <h2 id="singer-title">Novo cantor</h2>
+    <div class="field">
+      <label for="singer-name">Nome</label>
+      <input type="text" id="singer-name" autocomplete="off" maxlength="24" placeholder="Nome de quem vai cantar">
+    </div>
+    <div class="field">
+      <label>Avatar</label>
+      <div class="emoji-grid" id="emoji-grid"></div>
+    </div>
+    <div class="field">
+      <label for="singer-family">Comparar minha voz com <span style="color:var(--dim);font-weight:400">(opcional)</span></label>
+      <select id="singer-family">
+        <option value="">Não informar</option>
+        <option value="grave">Baixo, barítono e tenor</option>
+        <option value="aguda">Contralto, mezzo-soprano e soprano</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="singer-voice-type">Tipo vocal</label>
+      <select id="singer-voice-type">
+        <option value="">Automático</option>
+        <option value="baixo">Baixo</option>
+        <option value="baritono">Barítono</option>
+        <option value="tenor">Tenor</option>
+        <option value="contralto">Contralto</option>
+        <option value="mezzo">Mezzo-soprano</option>
+        <option value="soprano">Soprano</option>
+      </select>
+    </div>
+    <div class="dialog-actions">
+      <button class="btn-primary" id="singer-save" type="button">Salvar</button>
+      <button class="btn-ghost btn-danger-ghost" id="singer-delete" type="button">Remover cantor</button>
+      <button class="btn-ghost" data-close type="button">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirmar encerramento -->
+<div class="overlay" id="ov-confirm-end" role="dialog" aria-modal="true" aria-labelledby="confirm-end-title">
+  <div class="dialog" style="max-width:440px;text-align:center">
+    <h2 id="confirm-end-title" style="justify-content:center">Encerrar antes do fim?</h2>
+    <p>A música ainda não acabou. Se encerrar agora, a nota sai do que já foi cantado.</p>
+    <div class="dialog-actions" style="justify-content:center">
+      <button class="btn-primary" id="btn-confirm-continue" type="button">Continuar cantando</button>
+      <button class="btn-ghost" id="btn-confirm-end" type="button" style="border-color:rgba(242,179,61,.6);color:var(--select)">Encerrar e dar nota</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+/* Karaokê da Resenha — arquivo único.
+   Busca direto no YouTube com a chave do usuário; tudo salvo no aparelho. */
+
+var STORE_KEY = "karaoke-resenha-arquivo-v1";
+var API_KEY_STORE = "karaoke-youtube-api-key";
+var POPULAR = ["Marília Mendonça","sertanejo sofrência","pagode anos 90","rock nacional anos 80","MPB clássicos","modão sertanejo"];
+var AVATARS = ["🎸","🦁","🎤","🌟","🔥","💃","🕺","🎷","🥁","🎹","🦋","🐯","🍻","❤️","⚡","🌙"];
+
+function uid(){ return Math.random().toString(36).slice(2,9) + Date.now().toString(36).slice(-4); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function $(id){ return document.getElementById(id); }
+
+var state = loadState();
+function defaultState(){
+  return {
+    singers:[
+      {id:"willian",name:"Willian",avatar:"🎸",voiceFamily:"",voiceType:""},
+      {id:"carol",name:"Carol",avatar:"🦁",voiceFamily:"",voiceType:""}
+    ],
+    selectedSingerId:"willian",
+    queue:[],          // {id,videoId,title,channel,thumb,durationSec,singerId}
+    history:[],        // {videoId,title,channel,thumb,durationSec,singerId,score,at}
+    voiceHistory:{},   // singerId -> [resumos de performance p/ tipo vocal, sem áudio]
+    mode:"mic",        // último modo de pontuação escolhido: "mic" | "vote"
+    filter:true
+  };
+}
+function loadState(){
+  try{
+    var raw = localStorage.getItem(STORE_KEY);
+    if(!raw) return defaultState();
+    var s = JSON.parse(raw), d = defaultState();
+    if(!Array.isArray(s.singers) || !s.singers.length) s.singers = d.singers;
+    if(!Array.isArray(s.queue)) s.queue = [];
+    if(!Array.isArray(s.history)) s.history = [];
+    if(!s.voiceHistory || typeof s.voiceHistory !== "object") s.voiceHistory = {};
+    if(s.mode !== "mic" && s.mode !== "vote") s.mode = "mic";
+    s.singers.forEach(function(x){
+      if(x.voiceFamily !== "grave" && x.voiceFamily !== "aguda") x.voiceFamily = "";
+      if(["baixo","baritono","tenor","contralto","mezzo","soprano"].indexOf(x.voiceType) < 0) x.voiceType = "";
+    });
+    if(typeof s.filter !== "boolean") s.filter = true;
+    if(!s.singers.some(function(x){return x.id===s.selectedSingerId;})) s.selectedSingerId = s.singers[0].id;
+    return s;
+  }catch(e){ return defaultState(); }
+}
+function saveState(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){} }
+function singerById(id){ return state.singers.find(function(s){return s.id===id;}) || state.singers[0]; }
+function selectedSinger(){ return singerById(state.selectedSingerId); }
+
+function getApiKey(){
+  try{ return cleanKey(localStorage.getItem(API_KEY_STORE) || ""); }catch(e){ return ""; }
+}
+function cleanKey(k){ return String(k||"").trim().replace(/^["']+|["']+$/g,"").replace(/\s+/g,""); }
+function setApiKey(k){
+  try{
+    if(k) localStorage.setItem(API_KEY_STORE, k); else localStorage.removeItem(API_KEY_STORE);
+  }catch(e){}
+}
+
+/* ---------- Limpeza de título (só exibição) ---------- */
+var GENRES = ["piseiro","pisadinha","arrocha","sertanejo","sofrencia","modao","pagode","samba","forro","funk","rock","mpb","gospel","axe","reggae","pop","bossa nova","vaquejada","brega","tecnobrega","bolero","country","blues","jazz","rap","trap","eletronica","romantico","infantil","natal","junina","carnaval"];
+var GENRE_LABEL = {sofrencia:"Sofrência",modao:"Modão",forro:"Forró",axe:"Axé",mpb:"MPB",eletronica:"Eletrônica",romantico:"Romântico",junina:"Junina"};
+var SMALL = {"de":1,"da":1,"do":1,"das":1,"dos":1,"e":1,"em":1,"a":1,"o":1,"as":1,"os":1,"um":1,"uma":1,"pra":1,"pro":1,"com":1,"sem":1,"ao":1,"à":1,"na":1,"no":1};
+var KEEP_UPPER = {"mpb":1,"dj":1,"mc":1,"dvd":1,"cd":1,"tv":1};
+
+function normText(t){
+  return String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+}
+function isAllCaps(t){
+  var letters = String(t).replace(/[^A-Za-zÀ-ÖØ-öø-ÿ]/g,"");
+  return letters.length >= 3 && letters === letters.toUpperCase();
+}
+function prettyCase(text){
+  if(!isAllCaps(text)) return text;
+  return text.toLowerCase().split(/(\s+|-)/).map(function(part,i){
+    if(!part.trim() || part === "-") return part;
+    if(KEEP_UPPER[part]) return part.toUpperCase();
+    if(i > 0 && SMALL[part]) return part;
+    if(part === "feat" || part === "ft") return "feat.";
+    return part.charAt(0).toUpperCase() + part.slice(1);
+  }).join("");
+}
+function stripNoise(seg){
+  return seg
+    .replace(/\((?:[^)]*karaok[^)]*)\)/gi," ")
+    .replace(/\[(?:[^\]]*karaok[^\]]*)\]/gi," ")
+    .replace(/#\S+/g," ")
+    .replace(/\bkaraok[eê]\b/gi," ")
+    .replace(/\binstrumental\s+com\s+letra\b/gi," ")
+    .replace(/\bcom\s+letra\b/gi," ")
+    .replace(/\bplayback\b/gi," ")
+    .replace(/\s{2,}/g," ")
+    .replace(/^[\s\-–—|·:]+|[\s\-–—|·:]+$/g,"")
+    .trim();
+}
+function cleanTitle(rawTitle, channel){
+  var channelNorm = normText(channel);
+  var segments = String(rawTitle||"").split(/\s+[-–—|]\s+/).map(function(s){return s.trim();}).filter(Boolean);
+  var genre = "", sawMarker = false, kept = [];
+  segments.forEach(function(segment){
+    var n = normText(segment);
+    if(!n) return;
+    if(n.indexOf("karaok") === 0) sawMarker = true;
+    if(channelNorm && (n === channelNorm || (channelNorm.indexOf(n) >= 0 && n.length >= 4))) return;
+    if(channelNorm && n.indexOf(channelNorm) >= 0){
+      var rest = stripNoise(segment.replace(new RegExp(channel.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"i")," "));
+      if(rest) kept.push(rest);
+      return;
+    }
+    var g = GENRES.find(function(x){ return n === x || n === "karaoke " + x || n === "karaoke de " + x; });
+    if(g){ genre = GENRE_LABEL[g] || prettyCase(g.toUpperCase()); return; }
+    var cleaned = stripNoise(segment);
+    if(!cleaned) return;
+    var cn = normText(cleaned).replace(/^de /,"");
+    var late = GENRES.find(function(x){ return cn === x; });
+    if(late){ genre = GENRE_LABEL[late] || prettyCase(late.toUpperCase()); return; }
+    kept.push(cleaned);
+  });
+  if(!kept.length) return {title: prettyCase(stripNoise(rawTitle)) || rawTitle, artist:"", genre:genre};
+  var structured = sawMarker || segments.length > kept.length;
+  if(kept.length >= 2 && structured){
+    var title = kept[0], artist = kept[1], extra = kept.slice(2).join(" - ");
+    return {title: prettyCase(extra ? title + " - " + extra : title), artist: prettyCase(artist), genre:genre};
+  }
+  return {title: prettyCase(kept.join(" - ")), artist:"", genre:genre};
+}
+function fmtDuration(sec){
+  if(!sec && sec !== 0) return "";
+  sec = Math.round(sec);
+  var h = Math.floor(sec/3600), m = Math.floor((sec%3600)/60), s = sec%60;
+  var mm = h ? String(m).padStart(2,"0") : String(m);
+  return (h ? h + ":" : "") + mm + ":" + String(s).padStart(2,"0");
+}
+function parseISODuration(iso){
+  var m = /PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(iso||"");
+  if(!m) return 0;
+  return (+(m[1]||0))*3600 + (+(m[2]||0))*60 + (+(m[3]||0));
+}
+
+/* ---------- Ícones ---------- */
+function icon(paths){ return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">' + paths + '</svg>'; }
+var IC = {
+  play: icon('<path d="M7 4.5v15l13-7.5z"/>'),
+  plus: icon('<path d="M12 5v14M5 12h14"/>'),
+  check: icon('<path d="m4 12.5 5 5L20 6.5"/>'),
+  music: icon('<path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/>'),
+  spark: icon('<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.9 2.6L22.5 18.5l-2.6.9L19 22l-.9-2.6-2.6-.9 2.6-.9z"/>'),
+  x: icon('<path d="M6 6l12 12M18 6 6 18"/>'),
+  up: icon('<path d="m6 14 6-6 6 6"/>'),
+  down: icon('<path d="m6 10 6 6 6-6"/>'),
+  pencil: icon('<path d="M16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1 1-4z"/>'),
+  trophy: icon('<path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4M12 14v3M8.5 21h7M12 17a4 4 0 0 1 4 4H8a4 4 0 0 1 4-4z"/>'),
+  mic: icon('<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/>'),
+  micOff: icon('<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3M4 4l16 16"/>'),
+  pause: icon('<path d="M8 5v14M16 5v14"/>'),
+  bulb: icon('<path d="M9 18h6M10 21h4M12 3a6 6 0 0 1 3.5 10.9c-.7.5-1 1.2-1 2.1h-5c0-.9-.3-1.6-1-2.1A6 6 0 0 1 12 3z"/>'),
+  users: icon('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 5.5a3.5 3.5 0 0 1 0 6.4M17.5 14.2A6.5 6.5 0 0 1 21.5 20"/>')
+};
+
+var toastTimer = null;
+function toast(msg){
+  var t = $("toast"); t.textContent = msg; t.classList.add("on");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("on"); }, 3600);
+}
+
+/* ---------- Quem canta ---------- */
+function renderWho(){
+  var html = '<span class="label">Quem canta</span>';
+  state.singers.forEach(function(s){
+    var sel = s.id === state.selectedSingerId;
+    html += '<button type="button" class="singer-chip' + (sel ? " selected" : "") + '" data-singer="' + esc(s.id) + '" aria-pressed="' + sel + '">'
+      + '<span class="avatar" aria-hidden="true">' + esc(s.avatar) + '</span>' + esc(s.name)
+      + '<svg class="ic check" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg></button>';
+  });
+  html += '<button type="button" class="chip-add" id="who-add">' + IC.plus + 'Cantor</button>';
+  $("who-row").innerHTML = html;
+  $("who-row").querySelectorAll("[data-singer]").forEach(function(b){
+    b.addEventListener("click", function(){
+      state.selectedSingerId = b.getAttribute("data-singer");
+      saveState(); renderWho();
+    });
+  });
+  $("who-add").addEventListener("click", function(){ openSingerDialog(null); });
+}
+
+/* ---------- Coluna principal: recomendações / resultados ---------- */
+var view = { mode:"home", query:"", results:[], searching:false, error:"" };
+var justQueued = {}; // videoId -> timestamp, feedback visual
+
+function songRow(song, opts){
+  opts = opts || {};
+  var c = cleanTitle(song.title, song.channel);
+  var meta = [];
+  if(c.artist) meta.push(c.artist);
+  if(song.channel) meta.push(song.channel);
+  if(c.genre) meta.push(c.genre);
+  if(song.durationSec) meta.push(fmtDuration(song.durationSec));
+  var added = justQueued[song.videoId] && (Date.now() - justQueued[song.videoId] < 4000);
+  var thumb = song.thumb
+    ? '<img class="thumb" src="' + esc(song.thumb) + '" alt="Miniatura de ' + esc(c.title) + '" loading="lazy">'
+    : '<div class="thumb-fallback" aria-hidden="true">' + IC.music + '</div>';
+  return '<div class="song-row">' + thumb
+    + '<div class="song-info"><div class="song-title">' + esc(c.title) + '</div>'
+    + '<div class="song-meta">' + esc(meta.join(" · ")) + '</div></div>'
+    + '<div class="song-actions">'
+    + '<button type="button" class="btn-queue' + (added ? " added" : "") + '" data-queue="' + esc(song.videoId) + '">'
+    + (added ? IC.check + "Na fila" : IC.plus + "Fila") + '</button>'
+    + '<button type="button" class="btn-play" data-now="' + esc(song.videoId) + '" aria-label="Tocar agora: ' + esc(c.title) + '" title="Tocar agora">' + IC.play + '</button>'
+    + '</div></div>';
+}
+function bindSongActions(container, songs){
+  container.querySelectorAll("[data-queue]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var song = songs.find(function(s){ return s.videoId === b.getAttribute("data-queue"); });
+      if(song) enqueue(song);
+    });
+  });
+  container.querySelectorAll("[data-now]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var song = songs.find(function(s){ return s.videoId === b.getAttribute("data-now"); });
+      if(song) playNow(song);
+    });
+  });
+}
+
+function renderMain(){
+  var notice = $("main-notice"), content = $("main-content");
+  notice.innerHTML = "";
+  if(!getApiKey() && view.mode === "home"){
+    notice.innerHTML = '<div class="notice">Pra buscar músicas, cola sua chave da API do YouTube em '
+      + '<button type="button" id="notice-settings">Ajustes</button>. Sem chave, dá pra '
+      + '<button type="button" id="notice-link">colar o link do vídeo</button> direto.</div>';
+    $("notice-settings").addEventListener("click", openSettings);
+    $("notice-link").addEventListener("click", openLinkDialog);
+  }
+  if(view.error){
+    notice.innerHTML += '<div class="notice error" role="alert">' + esc(view.error) + '</div>';
+  }
+
+  if(view.mode === "results"){
+    var html = '<div class="section-head"><h2>Resultados para “' + esc(view.query) + '”</h2>'
+      + '<button type="button" class="btn-ghost" id="clear-search">' + IC.x + 'Limpar busca</button></div>'
+      + '<p class="section-sub">Enfileira quantas quiser sem perder os resultados — a fila fica ali do lado.</p>';
+    if(view.searching) html += '<p class="empty">Buscando no YouTube…</p>';
+    else if(!view.results.length && !view.error) html += '<p class="empty">Nada encontrado pra essa busca. Tenta outro nome ou artista.</p>';
+    else html += '<div class="song-list">' + view.results.map(function(s){ return songRow(s); }).join("") + '</div>';
+    content.innerHTML = html;
+    $("clear-search").addEventListener("click", function(){
+      view = {mode:"home", query:"", results:[], searching:false, error:""};
+      $("search-input").value = "";
+      renderMain();
+    });
+    bindSongActions(content, view.results);
+    return;
+  }
+
+  // Home: recomendações do histórico + atalhos populares
+  var seen = {}, recs = [];
+  state.history.slice().reverse().forEach(function(h){
+    if(seen[h.videoId]) return;
+    seen[h.videoId] = 1;
+    recs.push({videoId:h.videoId, title:h.title, channel:h.channel, thumb:h.thumb, durationSec:h.durationSec});
+  });
+  recs = recs.slice(0, 10);
+  var last = state.history[state.history.length - 1];
+  var html2 = '<div class="section-head"><h2>' + IC.spark + 'Pra cantar em seguida</h2></div>'
+    + '<p class="section-sub">' + (last
+        ? "Porque você cantou " + esc(cleanTitle(last.title, last.channel).title)
+        : "Populares pra começar a resenha") + '</p>'
+    + '<div class="shortcuts">' + POPULAR.map(function(p){
+        return '<button type="button" class="shortcut" data-popular="' + esc(p) + '">' + IC.music + esc(p) + '</button>';
+      }).join("") + '</div>';
+  if(recs.length){
+    html2 += '<div class="song-list">' + recs.map(function(s){ return songRow(s); }).join("") + '</div>';
+  } else {
+    html2 += '<p class="empty">Busca uma música aí em cima ou toca num atalho. O que você cantar aparece aqui depois pra repetir fácil.</p>';
+  }
+  content.innerHTML = html2;
+  content.querySelectorAll("[data-popular]").forEach(function(b){
+    b.addEventListener("click", function(){
+      $("search-input").value = b.getAttribute("data-popular");
+      doSearch(b.getAttribute("data-popular"));
+    });
+  });
+  bindSongActions(content, recs);
+}
+
+/* ---------- Fila / cantores / placar ---------- */
+function queueItemHtml(item, i){
+  var c = cleanTitle(item.title, item.channel);
+  var sg = singerById(item.singerId);
+  var thumb = item.thumb
+    ? '<img class="thumb" src="' + esc(item.thumb) + '" alt="Miniatura de ' + esc(c.title) + '" loading="lazy">'
+    : '<div class="thumb-fallback" aria-hidden="true">' + IC.music + '</div>';
+  return '<div class="queue-item"><div class="pos">' + (i+1) + '</div>' + thumb
+    + '<div class="queue-info"><div class="queue-title">' + esc(c.title) + '</div>'
+    + '<div class="queue-meta"><span class="avatar" aria-hidden="true">' + esc(sg.avatar) + '</span>' + esc(sg.name)
+    + (item.durationSec ? ' · ' + fmtDuration(item.durationSec) : '') + '</div></div>'
+    + '<button type="button" class="queue-play" data-play-queue="' + i + '" aria-label="Tocar agora da fila: ' + esc(c.title) + '" title="Tocar esta música">' + IC.play + '</button>'
+    + '<div class="queue-btns">'
+    + '<button type="button" class="mini-btn" data-up="' + i + '" aria-label="Subir na fila: ' + esc(c.title) + '">' + IC.up + '</button>'
+    + '<button type="button" class="mini-btn" data-down="' + i + '" aria-label="Descer na fila: ' + esc(c.title) + '">' + IC.down + '</button>'
+    + '<button type="button" class="mini-btn danger" data-remove="' + i + '" aria-label="Remover da fila: ' + esc(c.title) + '">' + IC.x + '</button>'
+    + '</div></div>';
+}
+function bindQueueActions(panel){
+  panel.querySelectorAll("[data-play-queue]").forEach(function(b){
+    b.addEventListener("click", function(){
+      playFromQueue(+b.getAttribute("data-play-queue"), panel.id === "drawer-list");
+    });
+  });
+  panel.querySelectorAll("[data-up]").forEach(function(b){ b.addEventListener("click", function(){ moveQueue(+b.getAttribute("data-up"), -1); }); });
+  panel.querySelectorAll("[data-down]").forEach(function(b){ b.addEventListener("click", function(){ moveQueue(+b.getAttribute("data-down"), 1); }); });
+  panel.querySelectorAll("[data-remove]").forEach(function(b){
+    b.addEventListener("click", function(){
+      state.queue.splice(+b.getAttribute("data-remove"), 1);
+      saveState(); renderQueue();
+    });
+  });
+}
+function renderQueue(){
+  $("queue-count").textContent = state.queue.length;
+  document.querySelectorAll(".queue-count-num").forEach(function(el){ el.textContent = state.queue.length; });
+  $("btn-shuffle").disabled = state.queue.length < 2;
+  var items = state.queue.map(queueItemHtml).join("");
+  var panel = $("panel-queue");
+  if(!state.queue.length){
+    panel.innerHTML = '<p class="empty">Fila vazia por enquanto. Busca uma música e põe na fila.</p>';
+  } else {
+    panel.innerHTML = '<button type="button" class="btn-primary queue-call" id="queue-call-next">'
+      + IC.play + 'Chamar próximo</button>' + items;
+    $("queue-call-next").addEventListener("click", callNextFromQueue);
+    bindQueueActions(panel);
+  }
+  var freeCall = $("stage-free-call"), freeText = $("stage-free-text");
+  if(freeCall && freeText){
+    if(state.queue.length){
+      var first = state.queue[0];
+      freeText.textContent = "Próxima: " + cleanTitle(first.title, first.channel).title
+        + " — " + singerById(first.singerId).name;
+      freeCall.innerHTML = IC.play + "Chamar próximo";
+      freeCall.hidden = false;
+      freeCall.onclick = callNextFromQueue;
+    } else {
+      freeText.textContent = "Busca uma música e põe na fila pra começar.";
+      freeCall.hidden = true;
+      freeCall.onclick = null;
+    }
+  }
+  var drawer = $("drawer-list");
+  drawer.innerHTML = state.queue.length ? items
+    : '<p class="empty">Fila vazia depois dessa. Quando acabar, é só escolher outra música.</p>';
+  bindQueueActions(drawer);
+  renderSideNext();
+}
+function callNextFromQueue(){
+  var next = state.queue.shift();
+  if(!next) return;
+  saveState(); renderQueue();
+  openPrep(next, "queue", 0);
+}
+function playFromQueue(i, fromDrawer){
+  var item = state.queue[i];
+  if(!item) return;
+  state.queue.splice(i, 1);
+  saveState();
+  if(fromDrawer && current){
+    // Tocou play na gaveta durante uma música: encerra a atual sem nota e prepara a escolhida.
+    recordHistory(null);
+    stopMic();
+    clearInterval(timeTimer); timeTimer = null;
+    current = null;
+    closeDrawer();
+  }
+  renderQueue();
+  openPrep(item, "queue", i);
+}
+function moveQueue(i, dir){
+  var j = i + dir;
+  if(j < 0 || j >= state.queue.length) return;
+  var tmp = state.queue[i]; state.queue[i] = state.queue[j]; state.queue[j] = tmp;
+  saveState(); renderQueue();
+}
+
+function renderSingers(){
+  var panel = $("panel-singers");
+  var html = state.singers.map(function(s){
+    var sung = state.history.filter(function(h){ return h.singerId === s.id; }).length;
+    var voiceSub = s.voiceType ? " · " + VOICE_TYPE_LABELS[s.voiceType]
+      : (s.voiceFamily === "grave" ? " · compara com baixo/barítono/tenor"
+      : s.voiceFamily === "aguda" ? " · compara com contralto/mezzo/soprano" : "");
+    return '<div class="singer-row"><span class="avatar" aria-hidden="true">' + esc(s.avatar) + '</span>'
+      + '<div class="name">' + esc(s.name) + '<div class="sub">' + (sung ? sung + (sung === 1 ? " música cantada" : " músicas cantadas") : "ainda não cantou") + esc(voiceSub) + '</div></div>'
+      + '<button type="button" class="mini-btn" data-edit-singer="' + esc(s.id) + '" aria-label="Editar cantor ' + esc(s.name) + '">' + IC.pencil + '</button></div>';
+  }).join("");
+  html += '<button type="button" class="btn-ghost btn-wide" id="singers-add">' + IC.plus + 'Adicionar cantor</button>';
+  panel.innerHTML = html;
+  panel.querySelectorAll("[data-edit-singer]").forEach(function(b){
+    b.addEventListener("click", function(){ openSingerDialog(b.getAttribute("data-edit-singer")); });
+  });
+  $("singers-add").addEventListener("click", function(){ openSingerDialog(null); });
+}
+
+function renderScore(){
+  var panel = $("panel-score");
+  var scored = state.history.filter(function(h){ return typeof h.score === "number"; });
+  if(!state.history.length){
+    panel.innerHTML = '<p class="empty">Ninguém cantou ainda nesta noite. O placar aparece aqui depois da primeira música.</p>';
+    return;
+  }
+  var bySinger = {};
+  scored.forEach(function(h){
+    var a = bySinger[h.singerId] || (bySinger[h.singerId] = {total:0, count:0, best:0});
+    a.total += h.score; a.count++; a.best = Math.max(a.best, h.score);
+  });
+  var ranking = Object.keys(bySinger).map(function(id){
+    var a = bySinger[id];
+    return {singer:singerById(id), avg:Math.round(a.total/a.count), count:a.count, best:a.best};
+  }).sort(function(x,y){ return y.avg - x.avg || y.best - x.best; });
+
+  var html = "";
+  if(ranking.length){
+    html += '<div class="panel-title">' + IC.trophy + 'Placar da noite</div>';
+    html += ranking.map(function(r, i){
+      return '<div class="rank-row' + (i === 0 ? " champion" : "") + '">'
+        + '<span class="avatar" aria-hidden="true">' + esc(r.singer.avatar) + '</span>'
+        + '<div class="name">' + esc(r.singer.name) + (i === 0 ? ' · campeão da resenha' : '')
+        + '<div class="sub">média de ' + r.count + (r.count === 1 ? " música" : " músicas") + ' · melhor nota ' + r.best + '</div></div>'
+        + '<div class="rank-score">' + r.avg + '</div></div>';
+    }).join("");
+  } else {
+    html += '<p class="empty">Músicas cantadas sem nota por enquanto — encerra com “Encerrar e dar nota” pra entrar no placar.</p>';
+  }
+  html += '<div class="panel-title">' + IC.music + 'Histórico da noite</div>';
+  html += state.history.slice().reverse().map(function(h){
+    var s = singerById(h.singerId);
+    return '<div class="history-item"><div class="h-title">' + esc(cleanTitle(h.title, h.channel).title) + '</div>'
+      + '<div class="h-meta">' + esc(s.avatar) + ' ' + esc(s.name)
+      + (typeof h.score === "number" ? ' · nota ' + h.score : ' · sem nota') + '</div></div>';
+  }).join("");
+  html += '<button type="button" class="btn-ghost btn-wide" id="score-clear">Limpar placar e histórico</button>';
+  panel.innerHTML = html;
+  $("score-clear").addEventListener("click", function(){
+    state.history = []; saveState(); renderScore(); renderSingers(); renderMain();
+    toast("Placar limpo. Começa uma noite nova!");
+  });
+}
+
+function renderAll(){ renderWho(); renderMain(); renderQueue(); renderSingers(); renderScore(); }
+</script>
+
+<script>
+"use strict";
+/* ---------- YouTube Data API (direto do navegador, chave do usuário) ---------- */
+function googleFriendlyError(status, body){
+  var err = (body && body.error) || {};
+  var reason = "";
+  if(err.details) { var d = err.details.find(function(x){ return x && x.reason; }); if(d) reason = d.reason; }
+  if(!reason && err.errors && err.errors[0]) reason = err.errors[0].reason || "";
+  var msg = err.message || "";
+  var detail = "HTTP " + status + (reason ? " · " + reason : "");
+  if(/quota|dailyLimit|rateLimit/i.test(reason))
+    return "A cota diária da sua chave do YouTube acabou por hoje. Ela renova à meia-noite no horário do Pacífico — até lá, cola o link do vídeo direto. (" + detail + ")";
+  if(/API_KEY_INVALID|keyInvalid/i.test(reason) || (status === 400 && /api key/i.test(msg)))
+    return "O Google recusou essa chave como inválida. Confere se copiou a chave inteira, sem espaços, em Ajustes. (" + detail + ")";
+  if(/REFERRER|referer|IP_ADDRESS|ipReferer/i.test(reason))
+    return "A chave tem restrição de origem que bloqueia este aparelho. No Google Cloud, deixa “Restrições de aplicativo” em Nenhuma (mantém só a restrição pra YouTube Data API v3). (" + detail + ")";
+  if(/SERVICE_DISABLED|accessNotConfigured/i.test(reason) || /not been used|is disabled/i.test(msg))
+    return "A YouTube Data API v3 não está ativada no projeto dessa chave. Ativa ela no Google Cloud e tenta de novo em alguns minutos. (" + detail + ")";
+  if(status === 403)
+    return "O Google recusou a busca com essa chave (permissão ou restrição). Confere a configuração no Google Cloud. (" + detail + ")";
+  return "O YouTube respondeu com erro. Tenta de novo daqui a pouco. (" + detail + (msg ? " · " + msg.slice(0,120) : "") + ")";
+}
+
+function ytFetch(path, params){
+  var key = getApiKey();
+  var qs = Object.keys(params).map(function(k){ return encodeURIComponent(k) + "=" + encodeURIComponent(params[k]); }).join("&");
+  return fetch("https://www.googleapis.com/youtube/v3/" + path + "?" + qs, {
+    headers: { "x-goog-api-key": key }
+  }).then(function(res){
+    return res.json().catch(function(){ return {}; }).then(function(body){
+      if(!res.ok) throw new Error(googleFriendlyError(res.status, body));
+      return body;
+    });
+  }, function(){
+    throw new Error("Não consegui falar com o YouTube. Confere a internet do aparelho e tenta de novo — ou cola o link do vídeo direto.");
+  });
+}
+
+function doSearch(query){
+  query = String(query || "").trim();
+  if(!query) return;
+  if(!getApiKey()){
+    view = {mode:"results", query:query, results:[], searching:false,
+      error:"Pra buscar, cola sua chave da API do YouTube em Ajustes (botão no topo). Sem chave, usa o botão de link pra colar o vídeo direto."};
+    renderMain(); openSettings();
+    return;
+  }
+  view = {mode:"results", query:query, results:[], searching:true, error:""};
+  renderMain();
+  $("search-btn").disabled = true;
+  var q = state.filter ? query + " karaokê instrumental com letra" : query;
+  ytFetch("search", {part:"snippet", type:"video", maxResults:"12", videoEmbeddable:"true", q:q})
+    .then(function(data){
+      var items = (data.items || []).filter(function(it){ return it.id && it.id.videoId; });
+      var songs = items.map(function(it){
+        var sn = it.snippet || {};
+        var th = sn.thumbnails || {};
+        return {
+          videoId: it.id.videoId,
+          title: sn.title || "Sem título",
+          channel: sn.channelTitle || "",
+          thumb: (th.medium && th.medium.url) || (th.default && th.default.url) || "",
+          durationSec: 0
+        };
+      });
+      if(!songs.length) return songs;
+      return ytFetch("videos", {part:"contentDetails", id:songs.map(function(s){return s.videoId;}).join(",")})
+        .then(function(vd){
+          var dur = {};
+          (vd.items || []).forEach(function(v){ dur[v.id] = parseISODuration(v.contentDetails && v.contentDetails.duration); });
+          songs.forEach(function(s){ s.durationSec = dur[s.videoId] || 0; });
+          return songs;
+        })
+        .catch(function(){ return songs; }); // duração é enfeite; busca já valeu
+    })
+    .then(function(songs){
+      view.results = songs; view.searching = false;
+      renderMain();
+    })
+    .catch(function(e){
+      view.searching = false; view.error = e.message || "A busca falhou.";
+      renderMain();
+    })
+    .then(function(){ $("search-btn").disabled = false; });
+}
+
+$("search-form").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  doSearch($("search-input").value);
+});
+
+/* ---------- Fila / tocar ---------- */
+function enqueue(song){
+  var s = selectedSinger();
+  state.queue.push({
+    id: uid(), videoId: song.videoId, title: song.title, channel: song.channel || "",
+    thumb: song.thumb || "", durationSec: song.durationSec || 0, singerId: s.id
+  });
+  justQueued[song.videoId] = Date.now();
+  saveState(); renderQueue(); renderMain();
+  toast("“" + cleanTitle(song.title, song.channel).title + "” na fila pra " + s.name + ".");
+  setTimeout(renderMain, 4200);
+}
+function playNow(song){
+  var s = selectedSinger();
+  openPrep({
+    id: uid(), videoId: song.videoId, title: song.title, channel: song.channel || "",
+    thumb: song.thumb || "", durationSec: song.durationSec || 0, singerId: s.id
+  }, "now");
+}
+
+$("btn-shuffle").addEventListener("click", function(){
+  for(var i = state.queue.length - 1; i > 0; i--){
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = state.queue[i]; state.queue[i] = state.queue[j]; state.queue[j] = t;
+  }
+  saveState(); renderQueue();
+  toast("Ordem sorteada! Que comece a resenha.");
+});
+
+/* ---------- Telas ---------- */
+function setScreen(name){ document.body.setAttribute("data-screen", name); }
+function moveStageTo(slotId){
+  var stage = $("stage"), slot = $(slotId);
+  if(stage && slot && stage.parentNode !== slot) slot.appendChild(stage);
+}
+function activateTab(name){
+  document.querySelectorAll(".tabs [data-tab]").forEach(function(x){
+    x.classList.toggle("active", x.getAttribute("data-tab") === name);
+    x.setAttribute("aria-selected", x.getAttribute("data-tab") === name ? "true" : "false");
+  });
+  ["queue","singers","score"].forEach(function(t){
+    $("panel-" + t).classList.toggle("on", t === name);
+  });
+}
+function goHome(tab){
+  if(!current){
+    moveStageTo("home-stage-slot");
+    $("stage-free").style.display = "";
+    var holder = $("player-holder");
+    if(holder) holder.style.display = "none";
+  }
+  setScreen("home");
+  renderAll();
+  if(tab) activateTab(tab);
+}
+
+/* ---------- Player oficial do YouTube ----------
+   Embed direto (funciona abrindo o arquivo local, sem depender do
+   script da IFrame API) + comandos por postMessage (enablejsapi=1).
+   Se o YouTube não responder, os controles seguem respondendo na tela
+   e aparece o fallback discreto "Abrir no YouTube". */
+var current = null;        // item no palco agora
+var currentMode = "mic";   // "mic" | "vote"
+var isPlaying = false, scoringPaused = false, timeTimer = null, resumeAfterConfirm = false;
+var ytFrame = null;
+var ytInfo = { time:0, duration:0, state:-1, at:0 };
+var ytFallbackTimer = null, ytHandshakeTimer = null;
+var playClock = { startedAt:0, accum:0, running:false };
+
+function embedUrl(videoId){
+  var params = "autoplay=1&playsinline=1&rel=0&enablejsapi=1";
+  if(location.protocol === "http:" || location.protocol === "https:")
+    params += "&origin=" + encodeURIComponent(location.origin);
+  return "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(videoId) + "?" + params;
+}
+function sendPlayerCmd(func, args){
+  try{
+    if(ytFrame && ytFrame.contentWindow)
+      ytFrame.contentWindow.postMessage(
+        JSON.stringify({event:"command", func:func, args:args || []}), "*");
+  }catch(e){}
+}
+function sendListening(){
+  try{
+    if(ytFrame && ytFrame.contentWindow)
+      ytFrame.contentWindow.postMessage(
+        JSON.stringify({event:"listening", id:"karaoke-stage", channel:"widget"}), "*");
+  }catch(e){}
+}
+function clockStart(){
+  if(!playClock.running){ playClock.startedAt = performance.now(); playClock.running = true; }
+}
+function clockPause(){
+  if(playClock.running){
+    playClock.accum += (performance.now() - playClock.startedAt) / 1000;
+    playClock.running = false;
+  }
+}
+function clockReset(){ playClock.accum = 0; playClock.startedAt = performance.now(); }
+function startEmbed(item){
+  var holder = $("player-holder");
+  holder.style.display = "";
+  ytInfo = { time:0, duration:0, state:-1, at:0 };
+  clockReset(); playClock.running = true;
+  $("embed-fallback").classList.remove("on");
+  $("embed-fallback-link").href = "https://www.youtube.com/watch?v=" + item.videoId;
+  holder.innerHTML = '<iframe id="yt-frame" src="' + esc(embedUrl(item.videoId)) + '"'
+    + ' title="Player do YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen"'
+    + ' allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+  ytFrame = $("yt-frame");
+  ytFrame.addEventListener("load", function(){
+    sendListening();
+    clearInterval(ytHandshakeTimer);
+    var tries = 0;
+    ytHandshakeTimer = setInterval(function(){
+      sendListening();
+      if(++tries >= 8 || ytInfo.at) clearInterval(ytHandshakeTimer);
+    }, 600);
+  });
+  clearTimeout(ytFallbackTimer);
+  ytFallbackTimer = setTimeout(function(){
+    if(current && document.body.getAttribute("data-screen") === "stage" && !ytInfo.at)
+      $("embed-fallback").classList.add("on");
+  }, 6000);
+}
+function stopPlayer(){
+  clearTimeout(ytFallbackTimer); clearInterval(ytHandshakeTimer);
+  sendPlayerCmd("stopVideo");
+  ytFrame = null;
+  ytInfo = { time:0, duration:0, state:-1, at:0 };
+  playClock.running = false; playClock.accum = 0;
+  var holder = $("player-holder");
+  if(holder){ holder.innerHTML = ""; holder.style.display = "none"; }
+  $("embed-fallback").classList.remove("on");
+}
+window.addEventListener("message", function(ev){
+  if(!ytFrame || ev.source !== ytFrame.contentWindow) return;
+  var data = ev.data;
+  if(typeof data === "string"){ try{ data = JSON.parse(data); }catch(e){ return; } }
+  if(!data || typeof data !== "object") return;
+  if(data.event === "onReady"){ ytInfo.at = performance.now(); sendListening(); }
+  if(data.event === "infoDelivery" && data.info){
+    ytInfo.at = performance.now();
+    if(typeof data.info.currentTime === "number") ytInfo.time = data.info.currentTime;
+    if(typeof data.info.duration === "number" && data.info.duration > 0) ytInfo.duration = data.info.duration;
+    if(typeof data.info.playerState === "number") onPlayerState(data.info.playerState);
+  }
+  if(data.event === "onStateChange" && typeof data.info === "number"){
+    ytInfo.at = performance.now();
+    onPlayerState(data.info);
+  }
+  if(data.event === "onError"){
+    $("embed-fallback").classList.add("on");
+  }
+});
+function onPlayerState(stateCode){
+  if(stateCode === ytInfo.state) return;
+  ytInfo.state = stateCode;
+  if(stateCode === 0){ // terminou
+    isPlaying = false; scoringPaused = false; clockPause(); updatePauseBtn();
+    if(current && document.body.getAttribute("data-screen") === "stage") finishSong(true);
+  } else if(stateCode === 1){ // tocando
+    isPlaying = true; scoringPaused = false; clockStart(); updatePauseBtn();
+    $("embed-fallback").classList.remove("on");
+  } else if(stateCode === 2){ // pausado
+    isPlaying = false; scoringPaused = true; clockPause(); updatePauseBtn();
+  }
+}
+function playPlayer(){
+  if(!ytFrame && current){ startEmbed(current); }
+  else sendPlayerCmd("playVideo");
+  isPlaying = true; scoringPaused = false; clockStart(); updatePauseBtn();
+}
+function pausePlayer(){
+  sendPlayerCmd("pauseVideo");
+  isPlaying = false; scoringPaused = true; clockPause(); updatePauseBtn();
+}
+function seekPlayer(sec){
+  sendPlayerCmd("seekTo", [sec, true]);
+  ytInfo.time = sec;
+  playClock.accum = sec; playClock.startedAt = performance.now();
+}
+function playerTime(){
+  if(ytInfo.at && performance.now() - ytInfo.at < 3000)
+    return ytInfo.time + (ytInfo.state === 1 ? (performance.now() - ytInfo.at) / 1000 : 0);
+  return playClock.accum + (playClock.running ? (performance.now() - playClock.startedAt) / 1000 : 0);
+}
+function playerDuration(){
+  return ytInfo.duration || (current ? current.durationSec : 0) || 0;
+}
+function updatePauseBtn(){
+  var b = $("btn-pause");
+  b.innerHTML = isPlaying ? IC.pause : IC.play;
+  b.setAttribute("aria-label", isPlaying ? "Pausar" : "Continuar");
+  b.title = isPlaying ? "Pausar" : "Continuar";
+}
+function updateDockTime(){
+  $("dock-time").textContent = fmtDuration(playerTime()) + " / " + fmtDuration(playerDuration());
+}
+function recordHistory(score){
+  if(!current) return;
+  state.history.push({
+    videoId: current.videoId, title: current.title, channel: current.channel,
+    thumb: current.thumb, durationSec: current.durationSec,
+    singerId: current.singerId, score: (typeof score === "number" ? score : null),
+    at: Date.now()
+  });
+  saveState();
+}
+function stopStageToHome(){
+  current = null;
+  isPlaying = false; scoringPaused = false;
+  clearInterval(timeTimer); timeTimer = null;
+  stopPlayer();
+  stopMic();
+  closeDrawer(); closeStageMenu();
+  moveStageTo("home-stage-slot");
+  $("stage-free").style.display = "";
+  var holder = $("player-holder");
+  if(holder) holder.style.display = "none";
+}
+function advanceToNextOrHome(msg){
+  stopMic();
+  clearInterval(timeTimer); timeTimer = null;
+  current = null;
+  if(msg) toast(msg);
+  if(state.queue.length){
+    var next = state.queue.shift();
+    saveState(); renderQueue();
+    openPrep(next, "queue", 0);
+  } else {
+    stopStageToHome();
+    goHome();
+  }
+}
+
+/* ---------- Preparação ---------- */
+var prepItem = null, prepOrigin = "now", prepMode = "mic", prepQueueIndex = 0;
+function openPrep(item, origin, queueIndex){
+  prepItem = item; prepOrigin = origin || "now";
+  prepQueueIndex = typeof queueIndex === "number" ? queueIndex : 0;
+  prepMode = state.mode === "vote" ? "vote" : "mic";
+  var sg = singerById(item.singerId);
+  var c = cleanTitle(item.title, item.channel);
+  var thumb = item.thumb || ("https://i.ytimg.com/vi/" + item.videoId + "/hqdefault.jpg");
+  $("prep-thumb-holder").innerHTML = '<img class="prep-thumb" src="' + esc(thumb) + '" alt="Prévia de ' + esc(c.title) + '">';
+  $("prep-singer-line").innerHTML = '<span class="avatar-md" aria-hidden="true">' + esc(sg.avatar) + '</span>'
+    + '<span><strong>' + esc(sg.name) + '</strong> é o próximo a cantar</span>';
+  var after = state.queue[0];
+  $("prep-after").innerHTML = after
+    ? '<span><strong>Depois:</strong> ' + esc(cleanTitle(after.title, after.channel).title)
+      + ' — ' + esc(singerById(after.singerId).name) + '</span>'
+    : "";
+  $("prep-avatar").textContent = sg.avatar;
+  $("prep-heading").textContent = "Prepara a voz, " + sg.name;
+  $("prep-singer-sub").textContent = "É a sua vez no palco";
+  $("prep-song-title").textContent = c.title;
+  var meta = [];
+  if(c.artist) meta.push(c.artist);
+  if(item.channel) meta.push(item.channel);
+  if(item.durationSec) meta.push(fmtDuration(item.durationSec));
+  $("prep-song-meta").textContent = meta.join(" · ");
+  if(!(mic.on && mic.purpose === "test")){
+    setPrepMicStatus("Testa o microfone antes de começar pra garantir que sua voz chega.", "", "idle");
+    updateMeters(0);
+  }
+  renderPrepMode();
+  setScreen("prep");
+}
+function renderPrepMode(){
+  document.querySelectorAll(".mode-opt").forEach(function(b){
+    var sel = b.getAttribute("data-mode") === prepMode;
+    b.classList.toggle("sel", sel);
+    b.setAttribute("aria-checked", sel ? "true" : "false");
+  });
+  $("prep-mic-card").hidden = prepMode !== "mic";
+  $("prep-vote-card").hidden = prepMode !== "vote";
+  if(prepMode === "vote" && mic.on && mic.purpose === "test"){
+    stopMic();
+    setPrepMicStatus("Testa o microfone antes de começar pra garantir que sua voz chega.", "", "idle");
+  }
+}
+document.querySelectorAll(".mode-opt").forEach(function(b){
+  b.addEventListener("click", function(){
+    prepMode = b.getAttribute("data-mode");
+    state.mode = prepMode; saveState();
+    renderPrepMode();
+  });
+});
+$("prep-back").addEventListener("click", function(){
+  stopMic();
+  if(prepItem && prepOrigin === "queue"){
+    state.queue.splice(Math.min(prepQueueIndex, state.queue.length), 0, prepItem);
+    saveState();
+  }
+  prepItem = null;
+  goHome();
+});
+$("btn-test-mic").addEventListener("click", function(){
+  if(mic.on && mic.purpose === "test"){
+    stopMic();
+    setPrepMicStatus("Microfone desligado. Testa de novo quando quiser.", "", "off");
+  } else {
+    startMic("test");
+  }
+});
+$("prep-start").addEventListener("click", function(){
+  if(prepItem) beginPerformance(prepItem, prepMode);
+});
+
+/* ---------- Palco ---------- */
+function beginPerformance(item, mode){
+  current = item; currentMode = mode; prepItem = null;
+  state.mode = mode; saveState();
+  setScreen("stage");
+  moveStageTo("stage-slot");
+  $("stage-free").style.display = "none";
+  var holder = $("player-holder");
+  if(holder) holder.style.display = "";
+  var sg = singerById(item.singerId);
+  var c = cleanTitle(item.title, item.channel);
+  $("stage-avatar").textContent = sg.avatar;
+  $("stage-who").textContent = sg.name + " canta" + (item.channel ? " · " + item.channel : "");
+  $("stage-song").textContent = c.title;
+  $("menu-youtube").href = "https://www.youtube.com/watch?v=" + item.videoId;
+  $("side-mic").hidden = mode !== "mic";
+  $("side-vote").hidden = mode !== "vote";
+  resetScoring();
+  renderQueue();
+  isPlaying = true; scoringPaused = false; // autoplay logo após o toque em "Começar a cantar"
+  updatePauseBtn(); updateDockTime();
+  clearInterval(timeTimer);
+  timeTimer = setInterval(updateDockTime, 500);
+  startEmbed(item);
+  if(mode === "mic"){
+    if(mic.on){ mic.purpose = "sing"; resetScoring(); }
+    else startMic("sing");
+  } else {
+    stopMic();
+  }
+}
+function renderSideNext(){
+  var el = $("side-next");
+  if(!el) return;
+  var next = state.queue[0];
+  if(!next){
+    el.innerHTML = '<div class="next-label">Depois dessa</div>'
+      + '<div class="next-title">Fila vazia</div>'
+      + '<div class="next-who">Escolhe a próxima na festa.</div>';
+    return;
+  }
+  var sg = singerById(next.singerId);
+  el.innerHTML = '<div class="next-label">Próxima música</div>'
+    + '<div class="next-title">' + esc(cleanTitle(next.title, next.channel).title) + '</div>'
+    + '<div class="next-who"><span class="avatar" aria-hidden="true">' + esc(sg.avatar) + '</span>'
+    + esc(sg.name) + (next.durationSec ? ' · ' + fmtDuration(next.durationSec) : '') + '</div>';
+}
+function closeDrawer(){ $("queue-drawer").classList.remove("on"); }
+function toggleDrawer(){ renderQueue(); $("queue-drawer").classList.toggle("on"); }
+function closeStageMenu(){ $("stage-menu").classList.remove("on"); }
+
+$("btn-festa").addEventListener("click", function(){
+  if(current) recordHistory(null);
+  stopStageToHome();
+  goHome();
+  toast("Voltou pra festa. A fila continua aí.");
+});
+$("btn-pause").addEventListener("click", function(){
+  if(!current) return;
+  if(isPlaying) pausePlayer(); else playPlayer();
+});
+$("btn-restart").addEventListener("click", function(){
+  if(!current) return;
+  if(ytInfo.at){ seekPlayer(0); playPlayer(); }
+  else { startEmbed(current); isPlaying = true; scoringPaused = false; updatePauseBtn(); }
+  resetScoring();
+  toast("Do começo! Valendo a nota de novo.");
+});
+$("btn-skip").addEventListener("click", function(){
+  if(!current) return;
+  recordHistory(null);
+  advanceToNextOrHome("Pulou. Próxima!");
+});
+$("btn-end").addEventListener("click", function(){
+  if(!current) return;
+  var remaining = playerDuration() - playerTime();
+  if(remaining > 6){
+    resumeAfterConfirm = isPlaying;
+    if(isPlaying) pausePlayer();
+    openOverlay("ov-confirm-end");
+  } else {
+    finishSong(false);
+  }
+});
+$("btn-confirm-continue").addEventListener("click", function(){
+  closeOverlay("ov-confirm-end");
+  if(resumeAfterConfirm) playPlayer();
+});
+$("btn-confirm-end").addEventListener("click", function(){
+  closeOverlay("ov-confirm-end");
+  finishSong(false);
+});
+$("btn-stage-expand").addEventListener("click", function(){
+  var stage = $("stage");
+  if(document.fullscreenElement) document.exitFullscreen();
+  else if(stage.requestFullscreen) stage.requestFullscreen().catch(function(){ toast("Tela cheia não rolou neste navegador."); });
+});
+$("btn-panel-toggle").addEventListener("click", function(){
+  var body = $("stage-body");
+  var hidden = body.classList.toggle("panel-hidden");
+  this.setAttribute("aria-expanded", hidden ? "false" : "true");
+  this.setAttribute("aria-label", hidden ? "Mostrar painel de pontuação" : "Recolher painel de pontuação");
+});
+$("btn-stage-queue").addEventListener("click", toggleDrawer);
+$("btn-open-queue").addEventListener("click", toggleDrawer);
+$("btn-drawer-close").addEventListener("click", closeDrawer);
+$("btn-stage-menu").addEventListener("click", function(ev){
+  ev.stopPropagation();
+  $("stage-menu").classList.toggle("on");
+});
+document.addEventListener("click", function(ev){
+  var menu = $("stage-menu");
+  if(menu.classList.contains("on") && !menu.contains(ev.target)) closeStageMenu();
+});
+
+/* ---------- Pontuação com microfone ---------- */
+var mic = { on:false, stream:null, ctx:null, analyser:null, sourceNode:null, raf:0, purpose:null, denied:false };
+var sing = null, lastFrameAt = 0, lastVoicedAt = 0, prepStatusKey = "";
+function emptySeg(){ return { totalTime:0, voicedTime:0, rmsSum:0, rmsFrames:0 }; }
+function resetScoring(){
+  sing = {
+    frames:0, voiced:0, scoreSum:0, pitchClasses:{}, minMidi:127, maxMidi:0,
+    lastNote:"", silentStreak:0,
+    totalTime:0, voicedTime:0, rmsSum:0, rmsFrames:0, hist:{}, centsSum:0,
+    varSum:0, varCount:0, lastMidi:null, segs:[emptySeg(), emptySeg(), emptySeg()]
+  };
+  lastFrameAt = 0; lastVoicedAt = 0;
+  $("live-num").textContent = "––";
+  $("live-note").textContent = "––";
+  setSeal(mic.denied ? "Microfone sem permissão" : "Sem voz, chegue mais perto do tablet",
+          mic.denied ? "denied" : "");
+  showMicVoteFallback(!!mic.denied);
+  updateMeters(0);
+}
+function setSeal(text, cls){
+  var el = $("live-seal");
+  if(el.textContent !== text) el.textContent = text;
+  el.className = "status-seal" + (cls ? " " + cls : "");
+}
+function setPrepMicStatus(text, cls, key){
+  if(key && key === prepStatusKey) return;
+  prepStatusKey = key || "";
+  var el = $("prep-mic-status");
+  el.textContent = text;
+  el.className = "mic-status" + (cls ? " " + cls : "");
+}
+function levelFromRms(rms){ return Math.min(1, Math.sqrt(Math.max(0, rms) / 0.25)); }
+function updateMeters(level){
+  var pct = Math.round(level * 100) + "%";
+  $("prep-meter-fill").style.width = pct;
+  $("stage-meter-fill").style.width = pct;
+}
+function setTestBtn(testing){
+  $("btn-test-mic").innerHTML = IC.mic + (testing ? "Parar teste" : "Testar microfone");
+}
+function micBlockedContextMessage(){
+  return "Aberto pelo gerenciador de arquivos (content://), o navegador bloqueia o microfone sem nem perguntar — "
+    + "liberar no cadeado não resolve aqui. Abre o arquivo por um endereço https ou digitando o caminho "
+    + "file:// no Chrome, ou segue no modo Votação.";
+}
+function micContextProblem(){
+  var proto = (window.location && window.location.protocol) || "";
+  var opaqueOrigin = !window.location || !window.location.origin || window.location.origin === "null";
+  var noMicApi = !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia;
+  if(proto === "content:" || noMicApi
+     || (proto !== "file:" && (opaqueOrigin || !window.isSecureContext))){
+    return micBlockedContextMessage();
+  }
+  return "";
+}
+function ensureAudioCtx(){
+  // Criar/resumir DENTRO do toque do usuário: no Android, AudioContext
+  // criado depois do getUserMedia nasce suspenso e o medidor fica zerado.
+  if(!mic.ctx){
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if(AC) mic.ctx = new AC();
+  }
+  if(mic.ctx && mic.ctx.state === "suspended")
+    mic.ctx.resume().catch(function(){});
+  return mic.ctx;
+}
+function showMicVoteFallback(show){
+  var prepBtn = $("prep-mic-vote"), stageBtn = $("btn-switch-vote");
+  if(prepBtn) prepBtn.hidden = !show;
+  if(stageBtn) stageBtn.hidden = !show;
+}
+function micErrorMessage(err){
+  var name = (err && err.name) || "";
+  var problem = micContextProblem();
+  if(problem && (name === "NotAllowedError" || name === "SecurityError")) return problem;
+  if(name === "NotAllowedError" || name === "SecurityError")
+    return "Permissão do microfone negada. Libera assim: no Chrome, toca no cadeado/ícone ao lado do endereço (ou em Configurações do site) e permite o Microfone; se abriu por outro app, abre o arquivo direto no Chrome. Ou segue no modo Votação.";
+  if(name === "NotFoundError" || name === "OverconstrainedError")
+    return "Nenhum microfone disponível neste aparelho agora. Confere se ele não está desligado/bloqueado, ou segue no modo Votação.";
+  if(name === "NotReadableError" || name === "AbortError")
+    return "O microfone está ocupado por outro app ou não respondeu. Fecha o app que estiver usando ele e testa de novo, ou segue no modo Votação.";
+  return "Não consegui ativar o microfone (" + (name || "erro desconhecido") + "). Abre o arquivo direto no Chrome e testa de novo, ou segue no modo Votação.";
+}
+function startMic(purpose){
+  ensureAudioCtx(); // ainda dentro do gesto do toque
+  var problem = micContextProblem();
+  if(problem){
+    mic.denied = true;
+    showMicVoteFallback(true);
+    if(purpose === "test") setPrepMicStatus(problem, "err", "insecure");
+    else { setSeal("Microfone indisponível aqui", "denied"); toast(problem); }
+    return;
+  }
+  if(purpose === "test"){
+    setPrepMicStatus("Aguardando permissão do microfone… toca em Permitir no aviso do navegador.", "warn", "waiting");
+    $("btn-test-mic").innerHTML = IC.mic + "Aguardando permissão…";
+  }
+  var attempts = [
+    {audio:{echoCancellation:false, noiseSuppression:false, autoGainControl:false}},
+    {audio:true}
+  ];
+  function tryAttempt(i){
+    return navigator.mediaDevices.getUserMedia(attempts[i]).catch(function(err){
+      if(i + 1 < attempts.length
+         && err && (err.name === "OverconstrainedError" || err.name === "NotReadableError"))
+        return tryAttempt(i + 1);
+      throw err;
+    });
+  }
+  tryAttempt(0)
+    .then(function(stream){
+      var ctx = ensureAudioCtx();
+      if(!ctx) throw new Error("AudioContext indisponível");
+      mic.stream = stream;
+      if(mic.sourceNode){ try{ mic.sourceNode.disconnect(); }catch(e){} }
+      mic.sourceNode = ctx.createMediaStreamSource(stream);
+      mic.analyser = ctx.createAnalyser();
+      mic.analyser.fftSize = 2048;
+      mic.sourceNode.connect(mic.analyser);
+      mic.on = true; mic.denied = false; mic.purpose = purpose;
+      showMicVoteFallback(false);
+      lastFrameAt = 0;
+      var track = stream.getAudioTracks()[0];
+      if(track) track.addEventListener("ended", function(){
+        if(!mic.on) return;
+        mic.on = false;
+        showMicVoteFallback(true);
+        if(mic.purpose === "test"){
+          setTestBtn(false);
+          setPrepMicStatus("O microfone foi desligado pelo aparelho. Testa de novo ou segue no modo Votação.", "err", "ended");
+        } else setSeal("Microfone desligado", "denied");
+      });
+      if(ctx.state === "suspended"){
+        ctx.resume().then(function(){
+          if(purpose === "test")
+            setPrepMicStatus("Microfone ligado — fala ou canta um trecho pra testar.", "", "test-silent");
+        }).catch(function(){
+          if(purpose === "test")
+            setPrepMicStatus("Microfone ligado, mas o áudio ficou pausado. Toca em Testar microfone de novo.", "warn", "ctx-suspended");
+        });
+      }
+      if(purpose === "test"){
+        setTestBtn(true);
+        if(ctx.state !== "suspended")
+          setPrepMicStatus("Sem voz por aqui — fala ou canta um trecho pra testar.", "", "test-silent");
+      }
+      micLoop();
+    })
+    .catch(function(err){
+      mic.denied = true;
+      showMicVoteFallback(true);
+      setTestBtn(false);
+      var msg = micErrorMessage(err);
+      if(purpose === "test") setPrepMicStatus(msg, "err", "denied-" + ((err && err.name) || ""));
+      else { setSeal("Microfone sem permissão", "denied"); toast(msg); }
+    });
+}
+function stopMic(){
+  mic.on = false; mic.purpose = null;
+  cancelAnimationFrame(mic.raf);
+  if(mic.stream) mic.stream.getTracks().forEach(function(t){ t.stop(); });
+  if(mic.sourceNode){ try{ mic.sourceNode.disconnect(); }catch(e){} }
+  // mantém o AudioContext vivo pra reusar no próximo toque (sem nascer suspenso)
+  mic.stream = null; mic.sourceNode = null; mic.analyser = null;
+  updateMeters(0);
+  setTestBtn(false);
+}
+$("prep-mic-vote").addEventListener("click", function(){
+  prepMode = "vote"; state.mode = "vote"; saveState();
+  renderPrepMode();
+  toast("Modo Votação: a galera vota de 0 a 10 no encerramento.");
+});
+$("btn-switch-vote").addEventListener("click", function(){
+  if(!current) return;
+  currentMode = "vote"; state.mode = "vote"; saveState();
+  stopMic();
+  $("side-mic").hidden = true;
+  $("side-vote").hidden = false;
+  showMicVoteFallback(false);
+  toast("Modo Votação: a galera vota de 0 a 10 no encerramento.");
+});
+
+/* Autocorrelação pra detectar a nota cantada. */
+function detectPitch(buf, sampleRate){
+  var SIZE = buf.length, rms = 0, i;
+  for(i = 0; i < SIZE; i++) rms += buf[i] * buf[i];
+  rms = Math.sqrt(rms / SIZE);
+  if(rms < 0.012) return {freq:-1, rms:rms}; // silêncio / sem voz
+  var r1 = 0, r2 = SIZE - 1, thres = 0.2;
+  for(i = 0; i < SIZE/2; i++) if(Math.abs(buf[i]) < thres){ r1 = i; break; }
+  for(i = 1; i < SIZE/2; i++) if(Math.abs(buf[SIZE-i]) < thres){ r2 = SIZE - i; break; }
+  buf = buf.slice(r1, r2);
+  SIZE = buf.length;
+  var c = new Array(SIZE).fill(0), j;
+  for(i = 0; i < SIZE; i++) for(j = 0; j < SIZE - i; j++) c[i] += buf[j] * buf[j+i];
+  var d = 0;
+  while(d < SIZE - 1 && c[d] > c[d+1]) d++;
+  var maxval = -1, maxpos = -1;
+  for(i = d; i < SIZE; i++) if(c[i] > maxval){ maxval = c[i]; maxpos = i; }
+  var T0 = maxpos;
+  if(T0 <= 0) return {freq:-1, rms:rms};
+  var x1 = c[T0-1] || 0, x2 = c[T0], x3 = c[T0+1] || 0;
+  var a = (x1 + x3 - 2*x2) / 2, b = (x3 - x1) / 2;
+  if(a) T0 = T0 - b / (2*a);
+  return {freq: sampleRate / T0, rms:rms};
+}
+
+var NOTE_NAMES = ["Dó","Dó#","Ré","Ré#","Mi","Fá","Fá#","Sol","Sol#","Lá","Lá#","Si"];
+function noteNameOf(midi){ return NOTE_NAMES[((midi % 12) + 12) % 12] + (Math.floor(midi/12) - 1); }
+function segmentIndex(){
+  var dur = playerDuration();
+  var progress = dur > 0 ? playerTime() / dur
+    : (current && current.durationSec ? sing.totalTime / current.durationSec : 0);
+  progress = Math.max(0, Math.min(0.999, progress || 0));
+  return Math.floor(progress * 3);
+}
+function micLoop(){
+  if(!mic.on || !mic.analyser) return;
+  mic.raf = requestAnimationFrame(micLoop);
+  var now = performance.now();
+  var dt = lastFrameAt ? Math.min(0.1, (now - lastFrameAt) / 1000) : 1/60;
+  if(dt <= 0) dt = 1/60;
+  lastFrameAt = now;
+  var buf = new Float32Array(mic.analyser.fftSize);
+  mic.analyser.getFloatTimeDomainData(buf);
+  if(document.body.getAttribute("data-screen") === "stage") drawWave(buf);
+  var res = detectPitch(buf, mic.ctx.sampleRate);
+  updateMeters(levelFromRms(res.rms));
+  var hasPitch = res.freq > 60 && res.freq < 1200;
+
+  if(mic.purpose === "test"){
+    if(hasPitch) setPrepMicStatus("Microfone pronto — sua voz tá chegando. Pode começar!", "ok", "test-ready");
+    else if(res.rms >= 0.006) setPrepMicStatus("Voz fraca — chega mais perto do tablet.", "warn", "test-weak");
+    else setPrepMicStatus("Sem voz por aqui — fala ou canta um trecho pra testar.", "", "test-silent");
+    return;
+  }
+  if(mic.purpose !== "sing" || !current) return;
+  if(scoringPaused){
+    setSeal("Pausado", "weak");
+    return;
+  }
+
+  sing.frames++;
+  sing.totalTime += dt;
+  sing.rmsSum += res.rms; sing.rmsFrames++;
+  var seg = sing.segs[segmentIndex()];
+  seg.totalTime += dt; seg.rmsSum += res.rms; seg.rmsFrames++;
+
+  if(hasPitch){
+    var midiFloat = 69 + 12 * Math.log2(res.freq / 440);
+    var midi = Math.round(midiFloat);
+    var cents = Math.abs(midiFloat - midi) * 100; // 0 = afinado, 50 = no meio do caminho
+    // Nota generosa de festa: perto da nota já rende bem. (fórmula preservada)
+    var frameScore = Math.max(35, 100 - cents * 1.1);
+    sing.voiced++;
+    sing.scoreSum += frameScore;
+    sing.silentStreak = 0;
+    sing.voicedTime += dt;
+    sing.centsSum += cents;
+    sing.hist[midi] = (sing.hist[midi] || 0) + dt;
+    seg.voicedTime += dt;
+    if(sing.lastMidi !== null){
+      sing.varSum += Math.min(12, Math.abs(midi - sing.lastMidi));
+      sing.varCount++;
+    }
+    sing.lastMidi = midi;
+    lastVoicedAt = now;
+    var pc = ((midi % 12) + 12) % 12;
+    sing.pitchClasses[pc] = (sing.pitchClasses[pc] || 0) + 1;
+    sing.minMidi = Math.min(sing.minMidi, midi);
+    sing.maxMidi = Math.max(sing.maxMidi, midi);
+    sing.lastNote = noteNameOf(midi);
+  } else {
+    sing.silentStreak++;
+    if(now - lastVoicedAt > 350) sing.lastMidi = null;
+  }
+
+  var recentVoice = now - lastVoicedAt < 700 && sing.voiced > 0;
+  $("live-note").textContent = recentVoice ? sing.lastNote : "––";
+  if(recentVoice) setSeal("Cantando", "singing");
+  else if(res.rms >= 0.006) setSeal("Voz fraca, chegue mais perto do tablet", "weak");
+  else setSeal("Sem voz, chegue mais perto do tablet", "");
+
+  if(sing.voiced > 20){
+    var presence = Math.min(1, sing.voiced / Math.max(1, sing.frames) * 1.6);
+    var avg = sing.scoreSum / sing.voiced;
+    var live = Math.round(Math.min(100, avg * (0.55 + 0.45 * presence)));
+    $("live-num").textContent = live;
+  }
+}
+function drawWave(buf){
+  var canvas = $("wave"), ctx = canvas.getContext("2d");
+  var W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+  ctx.strokeStyle = "#2fd66f"; ctx.lineWidth = 3; ctx.beginPath();
+  var step = Math.ceil(buf.length / W);
+  for(var x = 0; x < W; x++){
+    var v = buf[x * step] || 0;
+    var y = H/2 + v * H * 1.6;
+    if(x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+}
+function presenceRatio(){
+  if(!sing || !sing.frames) return 0;
+  return Math.min(1, sing.voiced / Math.max(1, sing.frames) * 1.6);
+}
+function micFinalScore(){
+  if(!sing || sing.voiced < 40) return null; // cantou pouco / sem microfone
+  var presence = presenceRatio();
+  var avg = sing.scoreSum / sing.voiced;
+  return Math.round(Math.max(0, Math.min(100, avg * (0.55 + 0.45 * presence))));
+}
+function predominantNote(){
+  var best = -1, bestCount = 0;
+  Object.keys(sing.pitchClasses).forEach(function(pc){
+    if(sing.pitchClasses[pc] > bestCount){ bestCount = sing.pitchClasses[pc]; best = +pc; }
+  });
+  return best >= 0 ? NOTE_NAMES[best] : "";
+}
+
+/* ---------- Tipo vocal: classificação (função isolada e testável) ---------- */
+/* VOICE-CLASSIFY-START */
+var VOICE_CFG = {
+  MIN_SINGING_SEC: 10,          // abaixo disso não dá pra identificar a voz
+  LOW_CONF_SINGING_SEC: 45,     // menos que isso cantando = confiança baixa
+  LOW_CONF_PRESENCE: 0.40,      // presença abaixo disso = confiança baixa
+  HIGH_CONF_PERFORMANCES: 4,    // 4+ músicas analisadas...
+  HIGH_CONF_SINGING_SEC: 180,   // ...e 3+ minutos de voz somados = confiança alta
+  // Faixas típicas aproximadas (MIDI), só referência — não é regra rígida:
+  TYPICAL_RANGES: {
+    baixo:[40,64],     // Mi2–Mi4
+    baritono:[45,69],  // Lá2–Lá4
+    tenor:[48,72],     // Dó3–Dó5
+    contralto:[53,77], // Fá3–Fá5
+    mezzo:[57,81],     // Lá3–Lá5
+    soprano:[60,84]    // Dó4–Dó6
+  }
+};
+var VOICE_TYPE_LABELS = {
+  baixo:"Baixo", baritono:"Barítono", tenor:"Tenor",
+  contralto:"Contralto", mezzo:"Mezzo-soprano", soprano:"Soprano"
+};
+/* Bandas neutras pelo centro da voz (mediana + tessitura + predominante).
+   max = centro máximo (exclusivo) da banda. */
+var VOICE_BANDS = [
+  { max:43,  label:"Voz muito grave",  tendency:"Tendência a baixo ou barítono grave",   recKeys:["baixo"],             adjective:"muito grave" },
+  { max:53,  label:"Voz grave",        tendency:"Tendência a baixo ou barítono",         recKeys:["baritono"],          adjective:"grave" },
+  { max:59,  label:"Voz média grave",  tendency:"Tendência a tenor ou contralto",        recKeys:["tenor","contralto"], adjective:"média grave" },
+  { max:61,  label:"Voz média",        tendency:"Tendência a tenor agudo ou mezzo-soprano", recKeys:["mezzo"],          adjective:"média" },
+  { max:64,  label:"Voz média aguda",  tendency:"Tendência a mezzo-soprano ou soprano",  recKeys:["mezzo"],             adjective:"média aguda" },
+  { max:999, label:"Voz aguda",        tendency:"Tendência a soprano",                   recKeys:["soprano"],           adjective:"aguda" }
+];
+function histStats(hist){
+  var midis = Object.keys(hist || {}).map(Number).filter(function(m){ return hist[m] > 0; })
+    .sort(function(a,b){ return a - b; });
+  var total = midis.reduce(function(acc,m){ return acc + hist[m]; }, 0);
+  if(!midis.length || total <= 0) return null;
+  function percentile(p){
+    var target = total * p, acc = 0;
+    for(var i = 0; i < midis.length; i++){
+      acc += hist[midis[i]];
+      if(acc >= target) return midis[i];
+    }
+    return midis[midis.length - 1];
+  }
+  var predominant = midis[0];
+  midis.forEach(function(m){ if(hist[m] > hist[predominant]) predominant = m; });
+  return {
+    total: total, predominant: predominant,
+    median: percentile(0.50),
+    p10: percentile(0.10), p90: percentile(0.90),   // faixa vocal útil
+    p25: percentile(0.25), p75: percentile(0.75)    // tessitura central
+  };
+}
+function voiceConfidence(performances, singingSec, presence){
+  var level;
+  if(performances >= VOICE_CFG.HIGH_CONF_PERFORMANCES
+     && singingSec >= VOICE_CFG.HIGH_CONF_SINGING_SEC
+     && presence >= VOICE_CFG.LOW_CONF_PRESENCE) level = "alta";
+  else if(performances >= 2
+     && singingSec >= VOICE_CFG.LOW_CONF_SINGING_SEC
+     && presence >= VOICE_CFG.LOW_CONF_PRESENCE) level = "media";
+  else level = "baixa";
+  var label;
+  if(level === "baixa" && performances <= 1) label = "Confiança baixa nesta música";
+  else label = "Confiança " + (level === "media" ? "média" : level)
+    + " · " + performances + (performances === 1 ? " música analisada" : " músicas analisadas");
+  return { level: level, label: label };
+}
+/* input: {hist, singingSec, presence (0–1), performances, family, manualType} */
+function classifyVoice(input){
+  var stats = histStats(input.hist);
+  var conf = voiceConfidence(input.performances || 0, input.singingSec || 0, input.presence || 0);
+  var manual = input.manualType && VOICE_TYPE_LABELS[input.manualType] ? input.manualType : "";
+  if(!stats || (input.singingSec || 0) < VOICE_CFG.MIN_SINGING_SEC){
+    return {
+      insufficient: true, manual: !!manual, stats: stats,
+      label: manual ? VOICE_TYPE_LABELS[manual] : "",
+      tendency: manual ? "Tipo ajustado manualmente" : "",
+      confidence: conf.level, confidenceLabel: conf.label,
+      recKeys: manual ? [manual] : [], recTitle: "Pra testar sua voz"
+    };
+  }
+  var tessCenter = (stats.p25 + stats.p75) / 2;
+  var center = 0.5 * stats.median + 0.3 * tessCenter + 0.2 * stats.predominant;
+  var band = VOICE_BANDS.find(function(b){ return center < b.max; }) || VOICE_BANDS[VOICE_BANDS.length - 1];
+  var label, tendency, recKeys;
+  if(manual){
+    label = VOICE_TYPE_LABELS[manual];
+    tendency = "Tipo ajustado manualmente";
+    recKeys = [manual];
+  } else if(input.family === "grave"){
+    var typeG = center < 48 ? "baixo" : center < 55 ? "baritono" : "tenor";
+    label = VOICE_TYPE_LABELS[typeG];
+    tendency = "Comparando com baixo, barítono e tenor";
+    recKeys = [typeG];
+  } else if(input.family === "aguda"){
+    var typeA = center < 59 ? "contralto" : center < 63 ? "mezzo" : "soprano";
+    label = VOICE_TYPE_LABELS[typeA];
+    tendency = "Comparando com contralto, mezzo-soprano e soprano";
+    recKeys = [typeA];
+  } else {
+    label = band.label;
+    tendency = band.tendency;
+    recKeys = band.recKeys.slice();
+  }
+  return {
+    insufficient: false, manual: !!manual, stats: stats, center: center,
+    label: label, tendency: tendency,
+    confidence: conf.level, confidenceLabel: conf.label,
+    recKeys: recKeys,
+    recTitle: conf.level === "baixa" ? "Pra testar sua voz " + band.adjective : "Pra testar sua voz"
+  };
+}
+function runVoiceClassificationTests(){
+  function around(centerMidi, totalSec){
+    var hist = {}, weights = [1,3,6,10,6,3,1], sum = 30;
+    weights.forEach(function(w,i){ hist[centerMidi - 3 + i] = totalSec * w / sum; });
+    return hist;
+  }
+  var cases = [];
+  function check(name, input, expect){
+    var out = classifyVoice(input);
+    var pass = Object.keys(expect).every(function(k){ return out[k] === expect[k]; });
+    cases.push({ name:name, pass:pass, label:out.label, tendency:out.tendency,
+                 confidenceLabel:out.confidenceLabel, insufficient:out.insufficient });
+    if(!pass && typeof console !== "undefined") console.warn("Teste de voz falhou:", name, out);
+    return out;
+  }
+  // Exemplo obrigatório: predominante Lá2 (45), faixa útil Sol2 (43) a Fá#3 (54), 41s, 32%
+  check("voz grave (exemplo obrigatório)",
+    { hist:{43:5,45:12,47:10,48:0,50:8,54:6}, singingSec:41, presence:0.32, performances:1 },
+    { label:"Voz grave", tendency:"Tendência a baixo ou barítono",
+      confidenceLabel:"Confiança baixa nesta música", insufficient:false });
+  check("voz média grave (mediana Lá3)",
+    { hist:around(57,120), singingSec:120, presence:0.7, performances:2 },
+    { label:"Voz média grave", tendency:"Tendência a tenor ou contralto", insufficient:false });
+  check("voz média (mediana Dó4)",
+    { hist:around(60,200), singingSec:200, presence:0.8, performances:4 },
+    { label:"Voz média", insufficient:false });
+  check("voz aguda (mediana Mi4)",
+    { hist:around(64,90), singingSec:90, presence:0.75, performances:2 },
+    { label:"Voz aguda", tendency:"Tendência a soprano", insufficient:false });
+  check("dados insuficientes",
+    { hist:around(50,5), singingSec:5, presence:0.2, performances:1 },
+    { insufficient:true, label:"" });
+  check("tipo ajustado manualmente",
+    { hist:around(47,120), singingSec:120, presence:0.7, performances:2, manualType:"soprano" },
+    { label:"Soprano", tendency:"Tipo ajustado manualmente", insufficient:false });
+  check("família grave vira barítono",
+    { hist:around(50,120), singingSec:120, presence:0.7, performances:3, family:"grave" },
+    { label:"Barítono", insufficient:false });
+  return cases;
+}
+if(typeof window !== "undefined"){
+  window.KaraokeVoice = { classifyVoice:classifyVoice, histStats:histStats, runTests:runVoiceClassificationTests };
+  if(/[?&]test-voz/.test(window.location.search)){
+    var voiceTests = runVoiceClassificationTests();
+    if(console.table) console.table(voiceTests); else console.log(voiceTests);
+  }
+}
+/* VOICE-CLASSIFY-END */
+
+/* Resumo da performance guardado por cantor (só números, sem áudio). */
+function summarizePerformance(){
+  var hist = {};
+  Object.keys(sing.hist).forEach(function(m){ hist[m] = Math.round(sing.hist[m] * 100) / 100; });
+  return {
+    at: Date.now(),
+    singingSec: Math.round(sing.voicedTime * 10) / 10,
+    totalSec: Math.round(sing.totalTime * 10) / 10,
+    presence: Math.round(presenceRatio() * 1000) / 1000,
+    hist: hist,
+    sufficient: sing.voicedTime >= VOICE_CFG.MIN_SINGING_SEC
+  };
+}
+function combineSummaries(list){
+  var hist = {}, singingSec = 0, presenceWeighted = 0, totalSec = 0;
+  (list || []).forEach(function(sm){
+    singingSec += sm.singingSec || 0;
+    totalSec += sm.totalSec || 0;
+    presenceWeighted += (sm.presence || 0) * (sm.totalSec || 0);
+    Object.keys(sm.hist || {}).forEach(function(m){ hist[m] = (hist[m] || 0) + sm.hist[m]; });
+  });
+  return {
+    hist: hist, singingSec: singingSec, performances: (list || []).length,
+    presence: totalSec > 0 ? presenceWeighted / totalSec : 0
+  };
+}
+
+/* Músicas brasileiras de referência por região da voz (pra experimentar,
+   não é sentença sobre o tom de cada artista nem da versão de karaokê). */
+var VOICE_RECS = {
+  baixo: [
+    {title:"Azul da Cor do Mar", artist:"Tim Maia", phrase:"Boa pra testar voz grave"},
+    {title:"As Rosas Não Falam", artist:"Cartola", phrase:"Grave confortável, sem forçar"},
+    {title:"A Volta do Boêmio", artist:"Nelson Gonçalves", phrase:"Pra soltar o grave com presença"},
+    {title:"Me Dê Motivo", artist:"Tim Maia", phrase:"Refrão grave e marcante"}
+  ],
+  baritono: [
+    {title:"Detalhes", artist:"Roberto Carlos", phrase:"Refrão confortável pra voz média grave"},
+    {title:"Chão de Giz", artist:"Zé Ramalho", phrase:"Boa pra testar voz grave com brilho"},
+    {title:"Maluco Beleza", artist:"Raul Seixas", phrase:"Pra cantar solto, sem apertar"},
+    {title:"Borbulhas de Amor", artist:"Fagner", phrase:"Média grave com emoção no refrão"}
+  ],
+  tenor: [
+    {title:"Oceano", artist:"Djavan", phrase:"Boa pra testar voz média grave"},
+    {title:"Planeta Água", artist:"Guilherme Arantes", phrase:"Refrão que sobe sem gritar"},
+    {title:"Sozinho", artist:"Caetano Veloso", phrase:"Confortável pra voz média"},
+    {title:"Fora da Lei", artist:"Ed Motta", phrase:"Pra testar brilho na voz média"}
+  ],
+  contralto: [
+    {title:"Não Deixe o Samba Morrer", artist:"Alcione", phrase:"Boa pra testar voz média grave"},
+    {title:"Resposta ao Tempo", artist:"Nana Caymmi", phrase:"Grave elegante, sem forçar"},
+    {title:"Explode Coração", artist:"Maria Bethânia", phrase:"Presença na região média grave"},
+    {title:"Você Me Vira a Cabeça", artist:"Alcione", phrase:"Refrão confortável e marcante"}
+  ],
+  mezzo: [
+    {title:"Como Nossos Pais", artist:"Elis Regina", phrase:"Refrão confortável pra voz média"},
+    {title:"Águas de Março", artist:"Elis Regina", phrase:"Boa pra testar voz média com leveza"},
+    {title:"Ainda Bem", artist:"Marisa Monte", phrase:"Média aguda sem apertar"},
+    {title:"Na Sua Estante", artist:"Pitty", phrase:"Pra testar energia na voz média"}
+  ],
+  soprano: [
+    {title:"Chuva de Prata", artist:"Gal Costa", phrase:"Boa pra testar voz aguda"},
+    {title:"Baby", artist:"Gal Costa", phrase:"Aguda leve e confortável"},
+    {title:"Divino Maravilhoso", artist:"Gal Costa", phrase:"Pra brilhar na região aguda"},
+    {title:"Nada Por Mim", artist:"Paula Toller", phrase:"Refrão agudo sem gritar"}
+  ]
+};
+function pickRecs(classification, singerId, currentTitle){
+  if(!classification || !classification.recKeys.length) return [];
+  var offset = ((state.voiceHistory[singerId] || []).length + state.history.length);
+  var currentNorm = normText(cleanTitle(currentTitle || "", "").title);
+  function rotated(key, count){
+    var list = VOICE_RECS[key] || [], out = [];
+    for(var i = 0; i < list.length && out.length < count; i++){
+      var rec = list[(offset + i) % list.length];
+      if(normText(rec.title) === currentNorm) continue;
+      out.push({ title:rec.title, artist:rec.artist, phrase:rec.phrase, typeKey:key });
+    }
+    return out;
+  }
+  if(classification.recKeys.length === 2)
+    return rotated(classification.recKeys[0], 2).concat(rotated(classification.recKeys[1], 2));
+  return rotated(classification.recKeys[0], 3);
+}
+
+/* ---------- Resultado ---------- */
+function verdict(score){
+  if(score >= 95) return "Lenda da resenha!";
+  if(score >= 88) return "Show de bola!";
+  if(score >= 78) return "Mandou muito bem!";
+  if(score >= 65) return "A resenha aprovou!";
+  if(score >= 50) return "Valeu a coragem!";
+  return "O importante é participar!";
+}
+function fmtClock(sec){
+  sec = Math.max(0, Math.round(sec || 0));
+  return Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0");
+}
+function computeMetrics(){
+  var presencePct = Math.round(presenceRatio() * 100);
+  var singingSec = sing.voicedTime;
+  var silenceSec = Math.max(0, sing.totalTime - sing.voicedTime);
+  var stability = sing.voiced
+    ? Math.max(0, Math.min(100, Math.round(100 - (sing.centsSum / sing.voiced) * 2))) : 0;
+  var variation = sing.varCount ? sing.varSum / sing.varCount : 0;
+  var volumePct = sing.rmsFrames
+    ? Math.round(levelFromRms(sing.rmsSum / sing.rmsFrames) * 100) : 0;
+  var force = sing.segs.map(function(seg){
+    if(!seg.totalTime) return 0;
+    var vol = seg.rmsFrames ? levelFromRms(seg.rmsSum / seg.rmsFrames) : 0;
+    return Math.round(100 * (0.6 * (seg.voicedTime / seg.totalTime) + 0.4 * vol));
+  });
+  var tip;
+  if(presencePct < 45) tip = { title:"Canta mais trechos",
+    text:"A presença de voz foi o que mais segurou a nota. Entra nos versos também, não só no refrão — silêncio não pontua." };
+  else if(volumePct < 35) tip = { title:"Chega mais perto do tablet",
+    text:"Sua voz chegou fraquinha no microfone. Canta mais perto e um pouco mais alto pra nota acompanhar." };
+  else if(stability < 55) tip = { title:"Segura as notas longas",
+    text:"As notas oscilaram bastante. Nas partes longas, sustenta a nota até o fim da frase sem deixar cair." };
+  else if(variation < 1.2) tip = { title:"Explora mais a melodia",
+    text:"Sua voz ficou numa região só. Arriscar os graves e agudos da música deixa a interpretação (e a nota) mais viva." };
+  else if(force[2] < force[0] - 20) tip = { title:"Guarda fôlego pro final",
+    text:"Você começou forte e o final perdeu força. Respira nos versos pra fechar a música com a mesma energia." };
+  else tip = { title:"Mantém esse embalo",
+    text:"Presença, volume e estabilidade equilibrados. Escolhe uma música um pouquinho mais difícil pra próxima." };
+  return { presencePct:presencePct, singingSec:singingSec, silenceSec:silenceSec,
+           stability:stability, variation:variation, volumePct:volumePct, force:force, tip:tip };
+}
+
+var resultCtx = null;
+function finishSong(endedNaturally){
+  if(!current) return;
+  if(document.body.getAttribute("data-screen") === "result") return;
+  pausePlayer();
+  clearInterval(timeTimer); timeTimer = null;
+  closeDrawer(); closeStageMenu();
+  var item = current, sg = singerById(item.singerId);
+  var score = null, classification = null, metrics = null;
+  if(currentMode === "mic"){
+    score = micFinalScore();
+    metrics = computeMetrics();
+    var summary = summarizePerformance();
+    var list = state.voiceHistory[item.singerId] || (state.voiceHistory[item.singerId] = []);
+    if(summary.sufficient){ list.push(summary); saveState(); }
+    var combined = combineSummaries(list);
+    if(combined.performances > 0){
+      classification = classifyVoice({
+        hist: combined.hist, singingSec: combined.singingSec, presence: combined.presence,
+        performances: combined.performances, family: sg.voiceFamily, manualType: sg.voiceType
+      });
+    } else {
+      classification = classifyVoice({
+        hist: summary.hist, singingSec: summary.singingSec, presence: summary.presence,
+        performances: summary.singingSec > 0 ? 1 : 0, family: sg.voiceFamily, manualType: sg.voiceType
+      });
+    }
+  }
+  stopMic();
+  resultCtx = { item:item, mode:currentMode, score:score, vote:null,
+                registered:false, classification:classification, metrics:metrics };
+  setScreen("result");
+  renderResult();
+}
+function pianoHtml(stats){
+  var LO = 43, HI = 72; // Sol2 a Dó5
+  function pct(midi){ return Math.max(0, Math.min(100, (midi - LO) / (HI - LO) * 100)); }
+  return '<div class="piano" aria-hidden="true">'
+    + '<div class="piano-range" style="left:' + pct(stats.p10) + '%;width:' + Math.max(2, pct(stats.p90) - pct(stats.p10)) + '%"></div>'
+    + '<div class="piano-tess" style="left:' + pct(stats.p25) + '%;width:' + Math.max(2, pct(stats.p75) - pct(stats.p25)) + '%"></div>'
+    + '<div class="piano-marker" style="left:' + pct(stats.predominant) + '%"></div>'
+    + '</div>'
+    + '<div class="piano-labels"><span>Grave</span><span>Média grave</span><span>Média</span><span>Aguda</span></div>';
+}
+function vocalCardHtml(cl){
+  var html = '<div class="card"><div class="card-title">' + IC.mic + 'Seu tipo de voz provável'
+    + '<button type="button" class="help-btn" data-help aria-label="Como o tipo de voz é estimado" style="margin-left:auto">?</button></div>'
+    + '<div class="help-text" style="margin-bottom:8px">A estimativa usa a mediana, a tessitura central e a faixa útil das notas detectadas — e vai ficando mais confiável a cada música cantada. A melodia escolhida pode puxar sua voz pra uma região que não é a sua, por isso a confiança importa.</div>';
+  if(cl.insufficient && !cl.manual){
+    html += '<div class="vocal-label" style="font-size:22px">Ainda não deu pra identificar sua voz</div>'
+      + '<div class="vocal-range-line">Cante um trecho mais longo e mais perto do tablet na próxima.</div>';
+  } else {
+    html += '<div class="vocal-label">' + esc(cl.label) + '</div>'
+      + '<div class="vocal-tendency">' + esc(cl.tendency) + '</div>'
+      + '<span class="vocal-conf ' + cl.confidence + '">' + esc(cl.confidenceLabel) + '</span>';
+    if(cl.stats){
+      html += pianoHtml(cl.stats)
+        + '<div class="vocal-range-line">Faixa detectada: <strong>'
+        + noteNameOf(cl.stats.p10) + ' a ' + noteNameOf(cl.stats.p90) + '</strong>'
+        + ' · nota predominante <strong>' + noteNameOf(cl.stats.predominant) + '</strong>'
+        + ' · onde sua voz mora: ' + noteNameOf(cl.stats.p25) + ' a ' + noteNameOf(cl.stats.p75)
+        + '</div>';
+    } else if(cl.insufficient){
+      html += '<div class="vocal-range-line">Ainda não deu pra identificar sua voz nesta música — cante um trecho mais longo e mais perto do tablet na próxima.</div>';
+    }
+  }
+  return html + '</div>';
+}
+function recsCardHtml(cl, singerId, currentTitle){
+  var recs = pickRecs(cl, singerId, currentTitle);
+  if(!recs.length) return "";
+  var html = '<div class="card"><div class="card-title">' + IC.music + esc(cl.recTitle) + '</div>';
+  html += recs.map(function(r, i){
+    return '<div class="rec-row"><div class="rec-info">'
+      + '<div class="rec-title">' + esc(r.title) + '</div>'
+      + '<div class="rec-meta">' + esc(r.artist) + ' · ' + esc(r.phrase) + '</div></div>'
+      + '<button type="button" class="btn-ghost rec-btn" data-rec="' + i + '">Buscar karaokê</button></div>';
+  }).join("");
+  html += '</div>';
+  return { html: html, recs: recs };
+}
+function metricHtml(label, value, sub, signal){
+  return '<div class="metric ' + (signal || "") + '"><div class="m-label"><span class="dot"></span>'
+    + esc(label) + '</div><div class="m-value">' + esc(value) + '</div>'
+    + '<div class="m-sub">' + esc(sub) + '</div></div>';
+}
+function signalFor(value, good, warn){ return value >= good ? "" : value >= warn ? "warn" : "bad"; }
+
+function renderResult(){
+  var ctx = resultCtx, item = ctx.item, sg = singerById(item.singerId);
+  var c = cleanTitle(item.title, item.channel);
+  $("result-avatar").textContent = sg.avatar;
+  $("result-who").textContent = sg.name + " cantou";
+  $("result-song").textContent = c.title;
+
+  var left = "", right = "", recs = [];
+  if(ctx.mode === "mic"){
+    var m = ctx.metrics;
+    left += '<div class="card final-card"><div class="final-num">'
+      + (ctx.score === null ? "––" : ctx.score) + '</div><div>'
+      + '<div class="final-verdict">' + (ctx.score === null ? "Pouca voz detectada" : verdict(ctx.score)) + '</div>'
+      + '<div class="final-sub">Presença vocal de ' + m.presencePct + '% · '
+      + fmtClock(m.singingSec) + ' cantando</div></div></div>';
+    left += vocalCardHtml(ctx.classification);
+    var recCard = recsCardHtml(ctx.classification, item.singerId, item.title);
+    if(recCard){ left += recCard.html; recs = recCard.recs; }
+
+    var singPct = (m.singingSec + m.silenceSec) > 0
+      ? Math.round(m.singingSec / (m.singingSec + m.silenceSec) * 100) : 0;
+    right += '<div class="metrics-grid">'
+      + metricHtml("Presença de voz", m.presencePct + "%", "do tempo com voz detectada", signalFor(m.presencePct, 55, 40))
+      + metricHtml("Estabilidade das notas", m.stability + "%", "notas sustentadas sem oscilar", signalFor(m.stability, 65, 50))
+      + metricHtml("Variação melódica", m.variation.toFixed(1).replace(".", ","),
+                   "semitons de salto médio entre notas", signalFor(m.variation * 10, 18, 10))
+      + metricHtml("Volume médio", m.volumePct + "%", "força da voz no microfone", signalFor(m.volumePct, 45, 30))
+      + '</div>';
+    right += '<div class="card"><div class="card-title">' + IC.music + 'Tempo cantando e silêncio</div>'
+      + '<div class="timeline-bar"><div class="timeline-sing" style="width:' + singPct + '%"></div></div>'
+      + '<div class="timeline-labels"><span>Cantando <strong>' + fmtClock(m.singingSec) + '</strong> (' + singPct + '%)</span>'
+      + '<span>Silêncio <strong>' + fmtClock(m.silenceSec) + '</strong></span></div></div>';
+    var segLabels = ["Começo", "Meio", "Final"];
+    right += '<div class="card"><div class="card-title">' + IC.spark + 'Força por trecho'
+      + '<button type="button" class="help-btn" data-help aria-label="Como a força por trecho é calculada" style="margin-left:auto">?</button></div>'
+      + '<div class="help-text" style="margin-bottom:6px">Combina presença de voz e volume em cada terço da música.</div>'
+      + m.force.map(function(f, i){
+          return '<div class="force-row"><span class="f-label">' + segLabels[i] + '</span>'
+            + '<div class="force-bar"><div class="force-fill" style="width:' + f + '%"></div></div>'
+            + '<span class="f-pct">' + f + '%</span></div>';
+        }).join("")
+      + '</div>';
+    right += '<div class="card tip-card">' + IC.bulb + '<div><div class="tip-title">Dica pra próxima: '
+      + esc(m.tip.title) + '</div><p>' + esc(m.tip.text) + '</p></div></div>';
+    right += '<p class="result-note">Sem melodia de referência: a análise olha presença, variação e estabilidade da sua voz — não sabe se você afinou com a música. Silêncio não pontua.</p>';
+  } else {
+    var v = ctx.vote;
+    left += '<div class="card final-card"><div class="final-num">'
+      + (v === null ? "–" : v) + '</div><div>'
+      + '<div class="final-verdict">' + (v === null ? "Quanto vale essa apresentação?" : verdict(v * 10)) + '</div>'
+      + '<div class="final-sub">' + (v === null
+          ? "A galera toca numa nota de 0 a 10."
+          : "Nota " + v + " de 10 · vira " + (v * 10) + " no placar da noite.")
+      + '</div></div></div>';
+    left += '<div class="card"><div class="card-title">' + IC.users + 'Votação da resenha</div>'
+      + '<div class="vote-grid" id="vote-grid">'
+      + [0,1,2,3,4,5,6,7,8,9,10].map(function(n){
+          return '<button type="button" data-vote="' + n + '" class="' + (v === n ? "sel" : "")
+            + '" aria-pressed="' + (v === n) + '">' + n + '</button>';
+        }).join("")
+      + '</div></div>';
+    right += '<div class="card vote-explain"><div class="card-title">' + IC.users + 'Como funciona</div>'
+      + '<p>Nesta música a pontuação é da galera: <strong>todo mundo vota de 0 a 10</strong> e a nota escolhida entra no placar multiplicada por dez. Sem microfone, sem análise de voz — só o julgamento da resenha.</p></div>';
+    var upcoming = state.queue.slice(0, 3);
+    right += '<div class="card"><div class="card-title">' + IC.music + 'Na fila depois dessa</div>'
+      + (upcoming.length ? upcoming.map(function(q){
+          var qs = singerById(q.singerId);
+          return '<div class="rec-row"><div class="rec-info"><div class="rec-title">'
+            + esc(cleanTitle(q.title, q.channel).title) + '</div>'
+            + '<div class="rec-meta">' + esc(qs.avatar) + ' ' + esc(qs.name) + '</div></div></div>';
+        }).join("")
+        : '<p class="empty" style="padding:4px 0">Fila vazia. Escolhe outra música pra resenha continuar.</p>')
+      + '</div>';
+    right += '<div class="card tip-card">' + IC.bulb + '<div><div class="tip-title">Quer nota do microfone na próxima?</div>'
+      + '<p>Na preparação da próxima música, escolhe o modo Microfone pra ver nota ao vivo, tipo de voz provável e dicas de performance.</p></div></div>';
+  }
+  $("result-left").innerHTML = left;
+  $("result-right").innerHTML = right;
+
+  var next = state.queue[0];
+  if(next){
+    var ns = singerById(next.singerId);
+    $("result-next-info").innerHTML = '<span class="avatar-md" aria-hidden="true">' + esc(ns.avatar) + '</span>'
+      + '<div class="next-text"><div class="next-label">Próximo da fila · ' + esc(ns.name) + '</div>'
+      + '<div class="next-title">' + esc(cleanTitle(next.title, next.channel).title) + '</div></div>';
+    $("btn-result-primary").textContent = "Chamar próximo";
+  } else {
+    $("result-next-info").innerHTML = '<div class="next-text"><div class="next-label">Fila vazia</div>'
+      + '<div class="next-title">Escolhe outra música pra continuar</div></div>';
+    $("btn-result-primary").textContent = "Escolher outra música";
+  }
+
+  var vg = $("vote-grid");
+  if(vg) vg.querySelectorAll("[data-vote]").forEach(function(b){
+    b.addEventListener("click", function(){
+      resultCtx.vote = +b.getAttribute("data-vote");
+      renderResult();
+    });
+  });
+  $("result-left").querySelectorAll("[data-rec]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var rec = recs[+b.getAttribute("data-rec")];
+      if(!rec) return;
+      registerResultOnce();
+      state.selectedSingerId = resultCtx.item.singerId;
+      saveState();
+      current = null;
+      stopStageToHome();
+      goHome();
+      $("search-input").value = rec.title + " " + rec.artist;
+      doSearch(rec.title + " " + rec.artist);
+    });
+  });
+}
+function registerResultOnce(){
+  if(!resultCtx || resultCtx.registered) return;
+  var score = resultCtx.mode === "vote"
+    ? (resultCtx.vote === null ? null : resultCtx.vote * 10)
+    : resultCtx.score;
+  recordHistory(score);
+  resultCtx.registered = true;
+}
+$("btn-result-home").addEventListener("click", function(){
+  registerResultOnce();
+  stopStageToHome();
+  goHome();
+});
+$("btn-result-scoreboard").addEventListener("click", function(){
+  registerResultOnce();
+  stopStageToHome();
+  goHome("score");
+});
+$("btn-result-again").addEventListener("click", function(){
+  if(!resultCtx) return;
+  registerResultOnce();
+  var item = resultCtx.item;
+  var again = { id: uid(), videoId: item.videoId, title: item.title, channel: item.channel,
+                thumb: item.thumb, durationSec: item.durationSec, singerId: item.singerId };
+  current = null;
+  openPrep(again, "again");
+});
+$("btn-result-primary").addEventListener("click", function(){
+  if(!resultCtx) return;
+  registerResultOnce();
+  if(state.queue.length){
+    var next = state.queue.shift();
+    saveState(); renderQueue();
+    current = null;
+    openPrep(next, "queue", 0);
+  } else {
+    state.selectedSingerId = resultCtx.item.singerId;
+    saveState();
+    stopStageToHome();
+    goHome();
+    $("search-input").focus();
+  }
+});
+
+/* ---------- Janelas ---------- */
+function openOverlay(id){ $(id).classList.add("on"); }
+function closeOverlay(id){ $(id).classList.remove("on"); }
+document.querySelectorAll(".overlay").forEach(function(ov){
+  ov.addEventListener("click", function(ev){ if(ev.target === ov) ov.classList.remove("on"); });
+  ov.querySelectorAll("[data-close]").forEach(function(b){
+    b.addEventListener("click", function(){ ov.classList.remove("on"); });
+  });
+});
+document.addEventListener("keydown", function(ev){
+  if(ev.key === "Escape"){
+    document.querySelectorAll(".overlay.on").forEach(function(ov){ ov.classList.remove("on"); });
+    closeDrawer(); closeStageMenu();
+  }
+});
+
+/* Ajustes */
+function openSettings(){
+  $("opt-filter").checked = state.filter;
+  $("key-input").value = getApiKey();
+  var st = $("key-status");
+  st.className = "key-status on " + (getApiKey() ? "ok" : "");
+  st.textContent = getApiKey()
+    ? "Busca do YouTube ativa neste aparelho. Pra trocar, cola a nova chave e salva."
+    : "Nenhuma chave salva ainda — a busca precisa dela (colar link funciona sem).";
+  openOverlay("ov-settings");
+}
+$("btn-settings").addEventListener("click", openSettings);
+$("opt-filter").addEventListener("change", function(){
+  state.filter = $("opt-filter").checked;
+  saveState();
+});
+$("key-save").addEventListener("click", function(){
+  var key = cleanKey($("key-input").value);
+  var st = $("key-status");
+  if(!key){
+    st.className = "key-status on err";
+    st.textContent = "Cola a chave primeiro — o campo tá vazio.";
+    return;
+  }
+  setApiKey(key);
+  $("key-input").value = key;
+  st.className = "key-status on";
+  st.textContent = "Testando a chave com o Google…";
+  ytFetch("search", {part:"snippet", type:"video", maxResults:"1", q:"karaokê"})
+    .then(function(){
+      st.className = "key-status on ok";
+      st.textContent = "Chave funcionando! A busca está ativa neste aparelho.";
+      renderMain();
+    })
+    .catch(function(e){
+      st.className = "key-status on err";
+      st.textContent = e.message;
+    });
+});
+$("key-remove").addEventListener("click", function(){
+  setApiKey("");
+  $("key-input").value = "";
+  var st = $("key-status");
+  st.className = "key-status on";
+  st.textContent = "Chave removida deste aparelho. Colar link continua funcionando.";
+  renderMain();
+});
+$("btn-download").addEventListener("click", function(){
+  var html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+  var blob = new Blob([html], {type:"text/html;charset=utf-8"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "karaoke-da-resenha.html";
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 800);
+  toast("Arquivo baixado! Abre ele no navegador do tablet ou celular.");
+});
+
+/* Colar link */
+function parseYouTubeId(url){
+  url = String(url || "").trim();
+  var m = /(?:youtube\.com\/(?:watch\?[^#]*v=|shorts\/|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/.exec(url);
+  if(m) return m[1];
+  if(/^[A-Za-z0-9_-]{11}$/.test(url)) return url;
+  return "";
+}
+function openLinkDialog(){
+  $("link-singer-name").textContent = selectedSinger().name;
+  $("link-input").value = "";
+  $("link-status").className = "key-status";
+  openOverlay("ov-link");
+  setTimeout(function(){ $("link-input").focus(); }, 60);
+}
+$("btn-link").addEventListener("click", openLinkDialog);
+function submitLink(now){
+  var id = parseYouTubeId($("link-input").value);
+  var st = $("link-status");
+  if(!id){
+    st.className = "key-status on err";
+    st.textContent = "Esse link não parece ser de um vídeo do YouTube. Confere e cola de novo.";
+    return;
+  }
+  st.className = "key-status on";
+  st.textContent = "Buscando o título do vídeo…";
+  var fallback = {
+    videoId: id, title: "Vídeo do YouTube", channel: "",
+    thumb: "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg", durationSec: 0
+  };
+  fetch("https://www.youtube.com/oembed?url=" + encodeURIComponent("https://www.youtube.com/watch?v=" + id) + "&format=json")
+    .then(function(r){ if(!r.ok) throw new Error("oembed"); return r.json(); })
+    .then(function(d){
+      return {videoId:id, title:d.title || fallback.title, channel:d.author_name || "",
+              thumb:d.thumbnail_url || fallback.thumb, durationSec:0};
+    })
+    .catch(function(){ return fallback; })
+    .then(function(song){
+      closeOverlay("ov-link");
+      if(now) playNow(song); else enqueue(song);
+    });
+}
+$("link-queue").addEventListener("click", function(){ submitLink(false); });
+$("link-now").addEventListener("click", function(){ submitLink(true); });
+$("link-input").addEventListener("keydown", function(ev){ if(ev.key === "Enter") submitLink(false); });
+
+/* Cantor: adicionar / editar */
+var editingSingerId = null, pickedAvatar = AVATARS[2];
+function openSingerDialog(id){
+  editingSingerId = id;
+  var s = id ? singerById(id) : null;
+  $("singer-title").textContent = s ? "Editar cantor" : "Novo cantor";
+  $("singer-name").value = s ? s.name : "";
+  $("singer-family").value = s ? (s.voiceFamily || "") : "";
+  $("singer-voice-type").value = s ? (s.voiceType || "") : "";
+  pickedAvatar = s ? s.avatar : AVATARS[Math.floor(Math.random() * AVATARS.length)];
+  $("singer-delete").style.display = s ? "" : "none";
+  renderEmojiGrid();
+  openOverlay("ov-singer");
+  setTimeout(function(){ $("singer-name").focus(); }, 60);
+}
+function renderEmojiGrid(){
+  $("emoji-grid").innerHTML = AVATARS.map(function(a){
+    return '<button type="button" data-avatar="' + a + '" class="' + (a === pickedAvatar ? "sel" : "") + '" aria-label="Avatar ' + a + '">' + a + '</button>';
+  }).join("");
+  $("emoji-grid").querySelectorAll("[data-avatar]").forEach(function(b){
+    b.addEventListener("click", function(){
+      pickedAvatar = b.getAttribute("data-avatar");
+      renderEmojiGrid();
+    });
+  });
+}
+$("singer-save").addEventListener("click", function(){
+  var name = $("singer-name").value.trim();
+  if(!name){ toast("Dá um nome pro cantor primeiro."); return; }
+  if(editingSingerId){
+    var s = singerById(editingSingerId);
+    s.name = name; s.avatar = pickedAvatar;
+    s.voiceFamily = $("singer-family").value;
+    s.voiceType = $("singer-voice-type").value;
+  } else {
+    var novo = {id: uid(), name: name, avatar: pickedAvatar,
+                voiceFamily: $("singer-family").value, voiceType: $("singer-voice-type").value};
+    state.singers.push(novo);
+    state.selectedSingerId = novo.id;
+  }
+  saveState(); closeOverlay("ov-singer"); renderAll();
+});
+$("singer-delete").addEventListener("click", function(){
+  if(!editingSingerId) return;
+  if(state.singers.length <= 1){ toast("Precisa ficar pelo menos um cantor na resenha."); return; }
+  state.singers = state.singers.filter(function(s){ return s.id !== editingSingerId; });
+  if(state.selectedSingerId === editingSingerId) state.selectedSingerId = state.singers[0].id;
+  saveState(); closeOverlay("ov-singer"); renderAll();
+  toast("Cantor removido.");
+});
+
+/* Abas */
+document.querySelectorAll(".tabs [data-tab]").forEach(function(b){
+  b.addEventListener("click", function(){ activateTab(b.getAttribute("data-tab")); });
+});
+
+/* Ajuda contextual (?): abre o texto logo abaixo do botão */
+document.addEventListener("click", function(ev){
+  var btn = ev.target.closest ? ev.target.closest("[data-help]") : null;
+  if(!btn) return;
+  var text = btn.parentNode.querySelector(".help-text")
+    || (btn.nextElementSibling && btn.nextElementSibling.classList.contains("help-text")
+        ? btn.nextElementSibling : null);
+  if(text) text.classList.toggle("on");
+});
+
+/* Início */
+resetScoring();
+updatePauseBtn();
+renderAll();
+</script>
+</body>
+</html>
