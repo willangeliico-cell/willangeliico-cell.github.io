@@ -583,6 +583,128 @@ body:not([data-screen="home"]) main{display:none}
   .final-card .final-num{font-size:60px}
   .score-big{font-size:56px}
 }
+
+/* ---------- Dueto, avatar por foto e identificação ---------- */
+.avatar{position:relative;overflow:hidden}
+.avatar img,.avatar-md img,.avatar-lg img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.avatar-md,.avatar-lg{overflow:hidden;position:relative}
+.avatar-stack{display:inline-flex;align-items:center;flex:none}
+.avatar-stack .avatar,.avatar-stack .avatar-md,.avatar-stack .avatar-lg{border:2px solid var(--surface);flex:none}
+.avatar-stack>*+*{margin-left:-13px}
+.avatar-stack .avatar-md{width:40px;height:40px;font-size:20px}
+.avatar-stack .avatar-lg{width:50px;height:50px;font-size:25px}
+.queue-meta .avatar-stack .avatar{width:24px;height:24px;font-size:13px}
+.queue-meta .avatar-stack>*+*{margin-left:-8px}
+.side-next .next-who .avatar-stack .avatar{width:28px;height:28px}
+.singer-chip{position:relative}
+.singer-chip .sel-badge{
+  position:absolute;top:-7px;right:-4px;width:22px;height:22px;border-radius:50%;
+  background:var(--select);color:#2a1a02;font-size:13px;font-weight:900;
+  display:grid;place-items:center;border:2px solid var(--bg);z-index:1;
+}
+.who-summary{display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex-basis:100%}
+.who-summary .summary-text{font-weight:800;color:var(--select)}
+.who-summary .summary-hint{color:var(--dim);font-size:13.5px}
+.btn-clear-sel{min-height:40px;padding:0 14px;font-size:14px}
+.duet-badge{
+  display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:999px;
+  border:1px solid rgba(242,179,61,.6);color:var(--select);font-size:12px;font-weight:800;
+  background:rgba(242,179,61,.10);vertical-align:middle;white-space:nowrap;
+}
+.duet-badge svg{width:14px;height:14px}
+.history-item .h-meta .avatar{width:20px;height:20px;font-size:12px;display:inline-grid;place-items:center;border-radius:50%;background:var(--surface-2);vertical-align:-5px}
+.history-item .h-meta .avatar-stack>*+*{margin-left:-7px}
+.prep-duet-voices{display:flex;gap:8px;flex-wrap:wrap}
+.prep-duet-voices .voice-chip{
+  display:inline-flex;align-items:center;gap:7px;background:var(--bg-deep);border:1px solid var(--border);
+  border-radius:999px;padding:5px 12px 5px 6px;font-size:13.5px;font-weight:700;
+}
+.prep-duet-voices .voice-chip .avatar{width:26px;height:26px;font-size:14px;display:grid;place-items:center;border-radius:50%;background:var(--surface-2)}
+.prep-duet-voices .voice-chip .vt{color:var(--dim);font-weight:600}
+.calib-box{border-top:1px solid var(--border);padding-top:10px;display:flex;flex-direction:column;gap:8px}
+.calib-status{color:var(--dim);font-size:14px;line-height:1.45}
+.calib-status.ok{color:var(--accent)}
+.calib-status.warn{color:var(--select)}
+.calib-actions{display:flex;gap:8px;flex-wrap:wrap}
+.privacy-note{color:var(--dim);font-size:12.5px;line-height:1.45}
+.duet-id{border:1px solid var(--border);background:var(--bg-deep);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.duet-id .duet-id-label{color:var(--dim);font-weight:700;font-size:13px}
+.duet-id-btns{display:grid;grid-template-columns:1fr auto 1fr;gap:8px}
+.duet-id-btn{
+  min-height:58px;border-radius:14px;border:2px solid var(--border);background:var(--surface);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  font-weight:800;font-size:14px;padding:6px 4px;min-width:0;
+}
+.duet-id-btn .avatar{width:30px;height:30px;font-size:16px;display:grid;place-items:center;border-radius:50%;background:var(--surface-2);flex:none}
+.duet-id-btn .nm{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.duet-id-btn.both{padding:6px 14px}
+.duet-id-btn.active{border-color:var(--select);background:rgba(242,179,61,.14);color:var(--select)}
+.duet-id-row{display:flex;align-items:center;gap:8px}
+.duet-auto-text{flex:1;color:var(--dim);font-size:13.5px;font-weight:700;min-width:0}
+.duet-auto-text strong{color:var(--text)}
+.btn-auto{min-height:40px;padding:0 14px;font-size:13.5px;flex:none}
+.btn-auto.active{border-color:var(--accent);color:var(--accent)}
+.stage-side.duet{padding:14px;gap:9px}
+.stage-side.duet .score-big{font-size:46px}
+.stage-side.duet #wave{height:46px}
+.stage-side.duet .note-value{font-size:27px}
+.stage-side.duet .side-next{padding:9px 12px}
+.stage-side.duet .btn-open-queue{min-height:44px}
+.part-row{display:grid;grid-template-columns:minmax(86px,auto) 1fr 52px;align-items:center;gap:10px;margin:8px 0}
+.part-row .p-name{font-weight:800;display:flex;align-items:center;gap:7px;min-width:0}
+.part-row .p-name .avatar{width:28px;height:28px;font-size:15px;display:grid;place-items:center;border-radius:50%;background:var(--surface-2);flex:none}
+.part-row .p-name .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.part-bar{height:16px;background:var(--surface-2);border-radius:999px;overflow:hidden}
+.part-fill{height:100%;background:var(--accent);border-radius:999px}
+.part-fill.both{background:var(--select)}
+.part-fill.uncertain{background:#7d8894}
+.part-row .p-pct{font-weight:900;text-align:right;font-variant-numeric:tabular-nums}
+.part-note{color:var(--dim);font-size:13px;line-height:1.5;margin-top:6px}
+/* Avatar por foto */
+.avatar-editor-head{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+.avatar-preview-big{
+  width:92px;height:92px;border-radius:50%;background:var(--surface-2);flex:none;overflow:hidden;
+  display:grid;place-items:center;font-size:44px;border:2px solid var(--border);position:relative;
+}
+.avatar-preview-big img{width:100%;height:100%;object-fit:cover;display:block}
+.avatar-options{display:flex;gap:8px;flex-wrap:wrap}
+.avatar-options .btn-ghost{min-height:48px}
+.photo-status{font-size:14px;line-height:1.5;display:none;margin-top:10px}
+.photo-status.on{display:block}
+.photo-status.err{color:var(--danger)}
+.photo-status.ok{color:var(--accent)}
+.camera-wrap{position:relative;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:4/3;margin-bottom:14px}
+.camera-wrap video{width:100%;height:100%;object-fit:cover;display:block;transform:scaleX(-1)}
+.camera-guide{
+  position:absolute;left:50%;top:50%;width:min(62%,300px);aspect-ratio:1;transform:translate(-50%,-50%);
+  border:3px dashed rgba(255,255,255,.75);border-radius:50%;pointer-events:none;
+}
+.photo-stage{
+  width:264px;height:264px;max-width:80vw;aspect-ratio:1;border-radius:50%;overflow:hidden;
+  margin:0 auto 14px;position:relative;background:var(--bg-deep);border:3px solid var(--border);
+  touch-action:none;cursor:grab;
+}
+.photo-stage:active{cursor:grabbing}
+.photo-stage img{position:absolute;left:50%;top:50%;max-width:none;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.photo-controls{display:flex;flex-direction:column;gap:12px}
+.photo-controls .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.photo-controls label{font-weight:700;flex:none}
+.photo-controls input[type="range"]{flex:1;min-width:120px;accent-color:var(--accent);height:40px}
+.filter-btns{display:flex;gap:8px;flex-wrap:wrap}
+.filter-btns button{min-height:46px;padding:0 16px;border-radius:999px;border:2px solid var(--border);background:var(--bg-deep);font-weight:700}
+.filter-btns button.sel{border-color:var(--select);color:var(--select);background:rgba(242,179,61,.10)}
+@media (max-width:767px){
+  .duet-id-btns{grid-template-columns:1fr auto 1fr}
+  .avatar-editor-head{align-items:flex-start}
+}
+
+/* Preparação de dueto compacta pra caber em 1280x800 sem rolar */
+.prep-panel.duet{gap:10px;padding:16px 20px}
+.prep-panel.duet .mode-opt{min-height:86px;padding:10px 12px}
+.prep-panel.duet .mic-card{gap:8px;padding:12px 14px}
+.prep-panel.duet .calib-box{gap:6px;padding-top:8px}
+.prep-panel.duet .calib-status{font-size:13px;line-height:1.4}
+.prep-panel.duet .btn-start{min-height:54px}
 </style>
 </head>
 <body data-screen="home">
@@ -679,6 +801,7 @@ body:not([data-screen="home"]) main{display:none}
         <div class="prep-song-title" id="prep-song-title"></div>
         <div class="prep-song-meta" id="prep-song-meta"></div>
       </div>
+      <div class="prep-duet-voices" id="prep-duet-voices" hidden></div>
       <div class="prep-question">Como vai pontuar?</div>
       <div class="mode-grid" role="radiogroup" aria-label="Modo de pontuação">
         <button type="button" class="mode-opt" data-mode="mic" role="radio" aria-checked="true">
@@ -705,6 +828,14 @@ body:not([data-screen="home"]) main{display:none}
           <div class="meter-label">mínimo pra pontuar</div>
         </div>
         <button type="button" class="btn-ghost btn-mic-vote" id="prep-mic-vote" hidden>Seguir no modo Votação</button>
+        <div class="calib-box" id="calib-box" hidden>
+          <div class="calib-status" id="calib-status" role="status"></div>
+          <div class="calib-actions">
+            <button type="button" class="btn-ghost" id="btn-calibrate">Calibrar vozes</button>
+            <button type="button" class="btn-ghost" id="btn-calibrate-skip" hidden>Pular calibração</button>
+          </div>
+          <p class="privacy-note">Só características desta sessão, neste aparelho. Sem áudio gravado ou enviado.</p>
+        </div>
         <button type="button" class="btn-ghost btn-test" id="btn-test-mic">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg>
           Testar microfone
@@ -791,6 +922,14 @@ body:not([data-screen="home"]) main{display:none}
           <span class="note-value" id="live-note">––</span>
         </div>
         <div style="margin-top:10px"><span class="status-seal" id="live-seal" role="status">Sem voz</span></div>
+        <div class="duet-id" id="duet-id" hidden style="margin-top:12px">
+          <div class="duet-id-label">Quem tá cantando? <span style="font-weight:600">(estimativa com um microfone só)</span></div>
+          <div class="duet-id-btns" id="duet-id-btns"></div>
+          <div class="duet-id-row">
+            <div class="duet-auto-text" id="duet-auto-text" role="status">Não deu pra saber</div>
+            <button type="button" class="btn-ghost btn-auto active" id="btn-duet-auto">Automático</button>
+          </div>
+        </div>
         <canvas id="wave" width="640" height="144" aria-hidden="true" style="margin-top:12px"></canvas>
         <button type="button" class="btn-ghost btn-mic-vote" id="btn-switch-vote" hidden style="margin-top:12px;width:100%;justify-content:center">Seguir no modo Votação</button>
         <div style="margin-top:12px">
@@ -917,6 +1056,20 @@ body:not([data-screen="home"]) main{display:none}
     </div>
     <div class="field">
       <label>Avatar</label>
+      <div class="avatar-editor-head">
+        <span class="avatar-preview-big" id="singer-photo-preview" aria-hidden="true"></span>
+        <div>
+          <div class="avatar-options">
+            <button type="button" class="btn-ghost" id="btn-photo-camera">📷 Tirar foto agora</button>
+            <button type="button" class="btn-ghost" id="btn-photo-file">Escolher imagem</button>
+            <button type="button" class="btn-ghost" id="btn-photo-emoji">Usar emoji</button>
+            <button type="button" class="btn-ghost btn-danger-ghost" id="btn-photo-remove" hidden>Apagar foto</button>
+          </div>
+          <div class="photo-status" id="photo-status" role="status"></div>
+          <p class="privacy-note" style="margin-top:8px">A foto fica somente neste aparelho. Nada é enviado pra servidor e não há reconhecimento facial.</p>
+        </div>
+      </div>
+      <input type="file" id="photo-file-input" accept="image/*" hidden>
       <div class="emoji-grid" id="emoji-grid"></div>
     </div>
     <div class="field">
@@ -959,6 +1112,55 @@ body:not([data-screen="home"]) main{display:none}
   </div>
 </div>
 
+
+<!-- Câmera do avatar -->
+<div class="overlay" id="ov-camera" role="dialog" aria-modal="true" aria-labelledby="camera-title">
+  <div class="dialog">
+    <h2 id="camera-title">Tirar foto do cantor</h2>
+    <p>Enquadra o rosto dentro do círculo. A foto fica somente neste aparelho.</p>
+    <div class="camera-wrap">
+      <video id="camera-video" autoplay playsinline muted></video>
+      <div class="camera-guide" aria-hidden="true"></div>
+    </div>
+    <div class="photo-status" id="camera-status" role="status"></div>
+    <div class="dialog-actions">
+      <button class="btn-primary" id="btn-camera-capture" type="button">Capturar foto</button>
+      <button class="btn-ghost" id="btn-camera-cancel" type="button">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Editor da foto do avatar -->
+<div class="overlay" id="ov-photo-editor" role="dialog" aria-modal="true" aria-labelledby="photo-editor-title">
+  <div class="dialog">
+    <h2 id="photo-editor-title">Ajustar foto</h2>
+    <p>Arrasta pra centralizar, usa o zoom (ou pinça com dois dedos) e escolhe um visual. A imagem final é comprimida e salva só neste aparelho.</p>
+    <div class="photo-stage" id="photo-stage">
+      <img id="photo-editor-img" alt="Prévia circular da foto do cantor">
+    </div>
+    <div class="photo-controls">
+      <div class="row">
+        <label for="photo-zoom">Zoom</label>
+        <input type="range" id="photo-zoom" min="1" max="3" step="0.01" value="1">
+        <button type="button" class="btn-ghost" id="btn-photo-rotate">Girar 90°</button>
+      </div>
+      <div class="row">
+        <label>Visual</label>
+        <div class="filter-btns" id="photo-filters">
+          <button type="button" data-filter="normal" class="sel">Normal</button>
+          <button type="button" data-filter="neon">Neon</button>
+          <button type="button" data-filter="palco">Palco</button>
+        </div>
+      </div>
+    </div>
+    <div class="dialog-actions" style="margin-top:16px">
+      <button class="btn-primary" id="btn-photo-use" type="button">Usar esta foto</button>
+      <button class="btn-ghost" id="btn-photo-retake" type="button" hidden>Tirar outra</button>
+      <button class="btn-ghost" id="btn-photo-cancel" type="button">Cancelar</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -979,12 +1181,13 @@ var state = loadState();
 function defaultState(){
   return {
     singers:[
-      {id:"willian",name:"Willian",avatar:"🎸",voiceFamily:"",voiceType:""},
-      {id:"carol",name:"Carol",avatar:"🦁",voiceFamily:"",voiceType:""}
+      {id:"willian",name:"Willian",avatar:"🎸",photo:"",voiceFamily:"",voiceType:""},
+      {id:"carol",name:"Carol",avatar:"🦁",photo:"",voiceFamily:"",voiceType:""}
     ],
-    selectedSingerId:"willian",
-    queue:[],          // {id,videoId,title,channel,thumb,durationSec,singerId}
-    history:[],        // {videoId,title,channel,thumb,durationSec,singerId,score,at}
+    selectedSingerId:"willian",   // compat: primeiro selecionado
+    selectedSingerIds:["willian"], // 1 = solo, 2 = dueto
+    queue:[],          // {id,videoId,title,channel,thumb,durationSec,singerId,singerIds[]}
+    history:[],        // {videoId,title,channel,thumb,durationSec,singerId,singerIds[],score,at}
     voiceHistory:{},   // singerId -> [resumos de performance p/ tipo vocal, sem áudio]
     mode:"mic",        // último modo de pontuação escolhido: "mic" | "vote"
     filter:true
@@ -1003,15 +1206,111 @@ function loadState(){
     s.singers.forEach(function(x){
       if(x.voiceFamily !== "grave" && x.voiceFamily !== "aguda") x.voiceFamily = "";
       if(["baixo","baritono","tenor","contralto","mezzo","soprano"].indexOf(x.voiceType) < 0) x.voiceType = "";
+      if(typeof x.photo !== "string" || x.photo.indexOf("data:image/") !== 0) x.photo = "";
+      if(!x.avatar) x.avatar = "🎤";
     });
     if(typeof s.filter !== "boolean") s.filter = true;
-    if(!s.singers.some(function(x){return x.id===s.selectedSingerId;})) s.selectedSingerId = s.singers[0].id;
+    // Migração: seleção antiga (um cantor) -> lista de 1 ou 2 (dueto)
+    var validIds = {};
+    s.singers.forEach(function(x){ validIds[x.id] = 1; });
+    function normIds(item){
+      var ids = [];
+      var raw = Array.isArray(item.singerIds) ? item.singerIds
+        : (item.singerId ? [item.singerId] : []);
+      raw.forEach(function(id){
+        if(validIds[id] && ids.indexOf(id) < 0 && ids.length < 2) ids.push(id);
+      });
+      if(!ids.length && item.singerId) ids = [item.singerId]; // histórico de cantor removido
+      item.singerIds = ids;
+      if(ids.length) item.singerId = ids[0];
+      return ids;
+    }
+    s.queue.forEach(normIds);
+    s.history.forEach(normIds);
+    var sel = [];
+    (Array.isArray(s.selectedSingerIds) ? s.selectedSingerIds : [s.selectedSingerId])
+      .forEach(function(id){
+        if(validIds[id] && sel.indexOf(id) < 0 && sel.length < 2) sel.push(id);
+      });
+    if(!sel.length) sel = [s.singers[0].id];
+    s.selectedSingerIds = sel;
+    s.selectedSingerId = sel[0];
     return s;
   }catch(e){ return defaultState(); }
 }
-function saveState(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){} }
+var saveWarned = false;
+function saveState(){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
+  catch(e){
+    if(!saveWarned && typeof toast === "function"){
+      saveWarned = true;
+      toast("O armazenamento do aparelho encheu — fotos/histórico podem não ficar salvos. Apaga uma foto ou limpa o placar.");
+    }
+  }
+}
 function singerById(id){ return state.singers.find(function(s){return s.id===id;}) || state.singers[0]; }
 function selectedSinger(){ return singerById(state.selectedSingerId); }
+function selectedSingerIds(){
+  return (state.selectedSingerIds || []).filter(function(id){
+    return state.singers.some(function(x){ return x.id === id; });
+  }).slice(0, 2);
+}
+function selectedSingers(){ return selectedSingerIds().map(singerById); }
+function setSelection(ids){
+  var out = [];
+  (ids || []).forEach(function(id){
+    if(state.singers.some(function(x){ return x.id === id; })
+       && out.indexOf(id) < 0 && out.length < 2) out.push(id);
+  });
+  state.selectedSingerIds = out;
+  if(out.length) state.selectedSingerId = out[0];
+  return out;
+}
+function toggleSingerSelection(id){
+  var ids = selectedSingerIds();
+  var i = ids.indexOf(id);
+  if(i >= 0) ids.splice(i, 1);
+  else if(ids.length < 2) ids.push(id);
+  else ids = [ids[0], id]; // já tinha dueto: troca o segundo
+  return setSelection(ids);
+}
+function selectionSummary(){
+  var list = selectedSingers();
+  if(!list.length) return "Ninguém selecionado";
+  if(list.length === 1) return "Solo: " + list[0].name;
+  return "Dueto: " + list[0].name + " e " + list[1].name;
+}
+function itemSingerIds(item){
+  if(!item) return [];
+  var ids = [];
+  var raw = Array.isArray(item.singerIds) && item.singerIds.length
+    ? item.singerIds : (item.singerId ? [item.singerId] : []);
+  raw.forEach(function(id){ if(id && ids.indexOf(id) < 0 && ids.length < 2) ids.push(id); });
+  return ids;
+}
+function itemSingers(item){ return itemSingerIds(item).map(singerById); }
+function isDuetItem(item){ return itemSingerIds(item).length > 1; }
+function singersNames(list){
+  return list.map(function(x){ return x.name; }).join(" e ");
+}
+function avatarHtml(singer, cls){
+  cls = cls || "avatar";
+  if(singer && singer.photo)
+    return '<span class="' + cls + '" aria-hidden="true"><img src="' + esc(singer.photo)
+      + '" alt=""></span>';
+  return '<span class="' + cls + '" aria-hidden="true">'
+    + esc(singer ? singer.avatar : "🎤") + '</span>';
+}
+function avatarsHtml(list, cls){
+  cls = cls || "avatar";
+  if(!list || !list.length) return avatarHtml(null, cls);
+  if(list.length === 1) return avatarHtml(list[0], cls);
+  return '<span class="avatar-stack" aria-hidden="true">'
+    + list.map(function(x){ return avatarHtml(x, cls); }).join("") + '</span>';
+}
+function duetBadgeHtml(){
+  return ' <span class="duet-badge">' + icon('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 5.5a3.5 3.5 0 0 1 0 6.4M17.5 14.2A6.5 6.5 0 0 1 21.5 20"/>') + 'Dueto</span>';
+}
 
 function getApiKey(){
   try{ return cleanKey(localStorage.getItem(API_KEY_STORE) || ""); }catch(e){ return ""; }
@@ -1132,22 +1431,34 @@ function toast(msg){
 
 /* ---------- Quem canta ---------- */
 function renderWho(){
+  var selIds = selectedSingerIds();
   var html = '<span class="label">Quem canta</span>';
   state.singers.forEach(function(s){
-    var sel = s.id === state.selectedSingerId;
-    html += '<button type="button" class="singer-chip' + (sel ? " selected" : "") + '" data-singer="' + esc(s.id) + '" aria-pressed="' + sel + '">'
-      + '<span class="avatar" aria-hidden="true">' + esc(s.avatar) + '</span>' + esc(s.name)
-      + '<svg class="ic check" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg></button>';
+    var pos = selIds.indexOf(s.id);
+    var sel = pos >= 0;
+    html += '<button type="button" class="singer-chip' + (sel ? " selected" : "") + '" data-singer="' + esc(s.id) + '" aria-pressed="' + sel + '" aria-label="'
+      + esc(s.name) + (sel ? " selecionado, posição " + (pos + 1) : "") + '">'
+      + avatarHtml(s, "avatar") + esc(s.name)
+      + (sel ? '<span class="sel-badge" aria-hidden="true">' + (pos + 1) + '</span>' : '')
+      + '</button>';
   });
   html += '<button type="button" class="chip-add" id="who-add">' + IC.plus + 'Cantor</button>';
+  html += '<div class="who-summary"><span class="summary-text">' + esc(selectionSummary()) + '</span>'
+    + '<span class="summary-hint">Toca num segundo cantor pra fazer dueto; toca de novo pra remover.</span>'
+    + (selIds.length ? '<button type="button" class="btn-ghost btn-clear-sel" id="who-clear">Limpar seleção</button>' : '')
+    + '</div>';
   $("who-row").innerHTML = html;
   $("who-row").querySelectorAll("[data-singer]").forEach(function(b){
     b.addEventListener("click", function(){
-      state.selectedSingerId = b.getAttribute("data-singer");
+      toggleSingerSelection(b.getAttribute("data-singer"));
       saveState(); renderWho();
     });
   });
   $("who-add").addEventListener("click", function(){ openSingerDialog(null); });
+  var clear = $("who-clear");
+  if(clear) clear.addEventListener("click", function(){
+    setSelection([]); saveState(); renderWho();
+  });
 }
 
 /* ---------- Coluna principal: recomendações / resultados ---------- */
@@ -1255,13 +1566,13 @@ function renderMain(){
 /* ---------- Fila / cantores / placar ---------- */
 function queueItemHtml(item, i){
   var c = cleanTitle(item.title, item.channel);
-  var sg = singerById(item.singerId);
+  var sgs = itemSingers(item);
   var thumb = item.thumb
     ? '<img class="thumb" src="' + esc(item.thumb) + '" alt="Miniatura de ' + esc(c.title) + '" loading="lazy">'
     : '<div class="thumb-fallback" aria-hidden="true">' + IC.music + '</div>';
   return '<div class="queue-item"><div class="pos">' + (i+1) + '</div>' + thumb
-    + '<div class="queue-info"><div class="queue-title">' + esc(c.title) + '</div>'
-    + '<div class="queue-meta"><span class="avatar" aria-hidden="true">' + esc(sg.avatar) + '</span>' + esc(sg.name)
+    + '<div class="queue-info"><div class="queue-title">' + esc(c.title) + (sgs.length > 1 ? duetBadgeHtml() : '') + '</div>'
+    + '<div class="queue-meta">' + avatarsHtml(sgs, "avatar") + esc(singersNames(sgs))
     + (item.durationSec ? ' · ' + fmtDuration(item.durationSec) : '') + '</div></div>'
     + '<button type="button" class="queue-play" data-play-queue="' + i + '" aria-label="Tocar agora da fila: ' + esc(c.title) + '" title="Tocar esta música">' + IC.play + '</button>'
     + '<div class="queue-btns">'
@@ -1304,7 +1615,7 @@ function renderQueue(){
     if(state.queue.length){
       var first = state.queue[0];
       freeText.textContent = "Próxima: " + cleanTitle(first.title, first.channel).title
-        + " — " + singerById(first.singerId).name;
+        + " — " + singersNames(itemSingers(first));
       freeCall.innerHTML = IC.play + "Chamar próximo";
       freeCall.hidden = false;
       freeCall.onclick = callNextFromQueue;
@@ -1352,12 +1663,16 @@ function moveQueue(i, dir){
 function renderSingers(){
   var panel = $("panel-singers");
   var html = state.singers.map(function(s){
-    var sung = state.history.filter(function(h){ return h.singerId === s.id; }).length;
+    var sung = state.history.filter(function(h){ return itemSingerIds(h).indexOf(s.id) >= 0; }).length;
+    var duets = state.history.filter(function(h){
+      var ids = itemSingerIds(h); return ids.length > 1 && ids.indexOf(s.id) >= 0;
+    }).length;
     var voiceSub = s.voiceType ? " · " + VOICE_TYPE_LABELS[s.voiceType]
       : (s.voiceFamily === "grave" ? " · compara com baixo/barítono/tenor"
       : s.voiceFamily === "aguda" ? " · compara com contralto/mezzo/soprano" : "");
-    return '<div class="singer-row"><span class="avatar" aria-hidden="true">' + esc(s.avatar) + '</span>'
-      + '<div class="name">' + esc(s.name) + '<div class="sub">' + (sung ? sung + (sung === 1 ? " música cantada" : " músicas cantadas") : "ainda não cantou") + esc(voiceSub) + '</div></div>'
+    return '<div class="singer-row">' + avatarHtml(s, "avatar")
+      + '<div class="name">' + esc(s.name) + '<div class="sub">' + (sung ? sung + (sung === 1 ? " música cantada" : " músicas cantadas") : "ainda não cantou")
+      + (duets ? " · " + duets + (duets === 1 ? " dueto" : " duetos") : "") + esc(voiceSub) + '</div></div>'
       + '<button type="button" class="mini-btn" data-edit-singer="' + esc(s.id) + '" aria-label="Editar cantor ' + esc(s.name) + '">' + IC.pencil + '</button></div>';
   }).join("");
   html += '<button type="button" class="btn-ghost btn-wide" id="singers-add">' + IC.plus + 'Adicionar cantor</button>';
@@ -1377,8 +1692,11 @@ function renderScore(){
   }
   var bySinger = {};
   scored.forEach(function(h){
-    var a = bySinger[h.singerId] || (bySinger[h.singerId] = {total:0, count:0, best:0});
-    a.total += h.score; a.count++; a.best = Math.max(a.best, h.score);
+    // Dueto: a nota vale inteira pra cada um dos dois.
+    itemSingerIds(h).forEach(function(id){
+      var a = bySinger[id] || (bySinger[id] = {total:0, count:0, best:0});
+      a.total += h.score; a.count++; a.best = Math.max(a.best, h.score);
+    });
   });
   var ranking = Object.keys(bySinger).map(function(id){
     var a = bySinger[id];
@@ -1390,7 +1708,7 @@ function renderScore(){
     html += '<div class="panel-title">' + IC.trophy + 'Placar da noite</div>';
     html += ranking.map(function(r, i){
       return '<div class="rank-row' + (i === 0 ? " champion" : "") + '">'
-        + '<span class="avatar" aria-hidden="true">' + esc(r.singer.avatar) + '</span>'
+        + avatarHtml(r.singer, "avatar")
         + '<div class="name">' + esc(r.singer.name) + (i === 0 ? ' · campeão da resenha' : '')
         + '<div class="sub">média de ' + r.count + (r.count === 1 ? " música" : " músicas") + ' · melhor nota ' + r.best + '</div></div>'
         + '<div class="rank-score">' + r.avg + '</div></div>';
@@ -1398,11 +1716,34 @@ function renderScore(){
   } else {
     html += '<p class="empty">Músicas cantadas sem nota por enquanto — encerra com “Encerrar e dar nota” pra entrar no placar.</p>';
   }
+  // Estatísticas das duplas (uma performance de dueto conta uma vez só aqui)
+  var byPair = {};
+  scored.forEach(function(h){
+    var ids = itemSingerIds(h);
+    if(ids.length < 2) return;
+    var key = ids.slice().sort().join("|");
+    var pr = byPair[key] || (byPair[key] = {ids:ids, total:0, count:0, best:0});
+    pr.total += h.score; pr.count++; pr.best = Math.max(pr.best, h.score);
+  });
+  var pairs = Object.keys(byPair).map(function(k){ return byPair[k]; })
+    .sort(function(a,b){ return b.count - a.count || b.best - a.best; });
+  if(pairs.length){
+    html += '<div class="panel-title">' + IC.users + 'Duplas</div>';
+    html += pairs.map(function(pr){
+      var list = pr.ids.map(singerById);
+      return '<div class="rank-row">' + avatarsHtml(list, "avatar")
+        + '<div class="name">' + esc(singersNames(list)) + duetBadgeHtml()
+        + '<div class="sub">' + pr.count + (pr.count === 1 ? " dueto juntos" : " duetos juntos")
+        + ' · média ' + Math.round(pr.total / pr.count) + ' · melhor nota ' + pr.best + '</div></div>'
+        + '<div class="rank-score">' + Math.round(pr.total / pr.count) + '</div></div>';
+    }).join("");
+  }
   html += '<div class="panel-title">' + IC.music + 'Histórico da noite</div>';
   html += state.history.slice().reverse().map(function(h){
-    var s = singerById(h.singerId);
-    return '<div class="history-item"><div class="h-title">' + esc(cleanTitle(h.title, h.channel).title) + '</div>'
-      + '<div class="h-meta">' + esc(s.avatar) + ' ' + esc(s.name)
+    var list = itemSingers(h);
+    return '<div class="history-item"><div class="h-title">' + esc(cleanTitle(h.title, h.channel).title)
+      + (list.length > 1 ? duetBadgeHtml() : '') + '</div>'
+      + '<div class="h-meta">' + avatarsHtml(list, "avatar") + ' ' + esc(singersNames(list))
       + (typeof h.score === "number" ? ' · nota ' + h.score : ' · sem nota') + '</div></div>';
   }).join("");
   html += '<button type="button" class="btn-ghost btn-wide" id="score-clear">Limpar placar e histórico</button>';
@@ -1508,23 +1849,31 @@ $("search-form").addEventListener("submit", function(ev){
 });
 
 /* ---------- Fila / tocar ---------- */
-function enqueue(song){
-  var s = selectedSinger();
-  state.queue.push({
+function makeQueueItem(song){
+  var ids = selectedSingerIds();
+  if(!ids.length){
+    toast("Seleciona quem vai cantar primeiro — um cantor pro solo ou dois pro dueto.");
+    return null;
+  }
+  return {
     id: uid(), videoId: song.videoId, title: song.title, channel: song.channel || "",
-    thumb: song.thumb || "", durationSec: song.durationSec || 0, singerId: s.id
-  });
+    thumb: song.thumb || "", durationSec: song.durationSec || 0,
+    singerId: ids[0], singerIds: ids.slice()
+  };
+}
+function enqueue(song){
+  var item = makeQueueItem(song);
+  if(!item) return;
+  state.queue.push(item);
   justQueued[song.videoId] = Date.now();
   saveState(); renderQueue(); renderMain();
-  toast("“" + cleanTitle(song.title, song.channel).title + "” na fila pra " + s.name + ".");
+  toast("“" + cleanTitle(song.title, song.channel).title + "” na fila pra "
+    + singersNames(itemSingers(item)) + (item.singerIds.length > 1 ? " (dueto)" : "") + ".");
   setTimeout(renderMain, 4200);
 }
 function playNow(song){
-  var s = selectedSinger();
-  openPrep({
-    id: uid(), videoId: song.videoId, title: song.title, channel: song.channel || "",
-    thumb: song.thumb || "", durationSec: song.durationSec || 0, singerId: s.id
-  }, "now");
+  var item = makeQueueItem(song);
+  if(item) openPrep(item, "now");
 }
 
 $("btn-shuffle").addEventListener("click", function(){
@@ -1706,14 +2055,18 @@ function updatePauseBtn(){
 function updateDockTime(){
   $("dock-time").textContent = fmtDuration(playerTime()) + " / " + fmtDuration(playerDuration());
 }
-function recordHistory(score){
+function recordHistory(score, extra){
   if(!current) return;
-  state.history.push({
+  var ids = itemSingerIds(current);
+  var entry = {
     videoId: current.videoId, title: current.title, channel: current.channel,
     thumb: current.thumb, durationSec: current.durationSec,
-    singerId: current.singerId, score: (typeof score === "number" ? score : null),
+    singerId: ids[0], singerIds: ids.slice(),
+    score: (typeof score === "number" ? score : null),
     at: Date.now()
-  });
+  };
+  if(extra) Object.keys(extra).forEach(function(k){ entry[k] = extra[k]; });
+  state.history.push(entry);
   saveState();
 }
 function stopStageToHome(){
@@ -1749,20 +2102,32 @@ function openPrep(item, origin, queueIndex){
   prepItem = item; prepOrigin = origin || "now";
   prepQueueIndex = typeof queueIndex === "number" ? queueIndex : 0;
   prepMode = state.mode === "vote" ? "vote" : "mic";
-  var sg = singerById(item.singerId);
+  resetCalibration();
+  var sgs = itemSingers(item), sg = sgs[0], duet = sgs.length > 1;
   var c = cleanTitle(item.title, item.channel);
   var thumb = item.thumb || ("https://i.ytimg.com/vi/" + item.videoId + "/hqdefault.jpg");
   $("prep-thumb-holder").innerHTML = '<img class="prep-thumb" src="' + esc(thumb) + '" alt="Prévia de ' + esc(c.title) + '">';
-  $("prep-singer-line").innerHTML = '<span class="avatar-md" aria-hidden="true">' + esc(sg.avatar) + '</span>'
-    + '<span><strong>' + esc(sg.name) + '</strong> é o próximo a cantar</span>';
+  $("prep-singer-line").innerHTML = avatarsHtml(sgs, "avatar-md")
+    + '<span><strong>' + esc(singersNames(sgs)) + '</strong> '
+    + (duet ? "são os próximos a cantar" : "é o próximo a cantar")
+    + (duet ? duetBadgeHtml() : "") + '</span>';
   var after = state.queue[0];
   $("prep-after").innerHTML = after
     ? '<span><strong>Depois:</strong> ' + esc(cleanTitle(after.title, after.channel).title)
-      + ' — ' + esc(singerById(after.singerId).name) + '</span>'
+      + ' — ' + esc(singersNames(itemSingers(after))) + '</span>'
     : "";
-  $("prep-avatar").textContent = sg.avatar;
-  $("prep-heading").textContent = "Prepara a voz, " + sg.name;
-  $("prep-singer-sub").textContent = "É a sua vez no palco";
+  $("prep-avatar").outerHTML = avatarsHtml(sgs, "avatar-lg").replace('class="avatar', 'id="prep-avatar" class="avatar');
+  $("prep-heading").textContent = "Prepara a voz, " + singersNames(sgs);
+  $("prep-singer-sub").textContent = duet ? "Dueto · é a vez de vocês no palco" : "É a sua vez no palco";
+  document.querySelector(".prep-panel").classList.toggle("duet", duet);
+  var voicesEl = $("prep-duet-voices");
+  if(duet){
+    voicesEl.hidden = false;
+    voicesEl.innerHTML = sgs.map(function(x){
+      return '<span class="voice-chip">' + avatarHtml(x, "avatar") + esc(x.name)
+        + ' <span class="vt">' + esc(singerVoiceLabel(x)) + '</span></span>';
+    }).join("");
+  } else voicesEl.hidden = true;
   $("prep-song-title").textContent = c.title;
   var meta = [];
   if(c.artist) meta.push(c.artist);
@@ -1784,6 +2149,7 @@ function renderPrepMode(){
   });
   $("prep-mic-card").hidden = prepMode !== "mic";
   $("prep-vote-card").hidden = prepMode !== "vote";
+  renderCalibrationBox();
   if(prepMode === "vote" && mic.on && mic.purpose === "test"){
     stopMic();
     setPrepMicStatus("Testa o microfone antes de começar pra garantir que sua voz chega.", "", "idle");
@@ -1826,14 +2192,17 @@ function beginPerformance(item, mode){
   $("stage-free").style.display = "none";
   var holder = $("player-holder");
   if(holder) holder.style.display = "";
-  var sg = singerById(item.singerId);
+  var sgs = itemSingers(item);
   var c = cleanTitle(item.title, item.channel);
-  $("stage-avatar").textContent = sg.avatar;
-  $("stage-who").textContent = sg.name + " canta" + (item.channel ? " · " + item.channel : "");
+  $("stage-avatar").outerHTML = avatarsHtml(sgs, "avatar-md").replace('class="avatar', 'id="stage-avatar" class="avatar');
+  $("stage-who").innerHTML = esc(singersNames(sgs)) + (sgs.length > 1 ? " cantam" : " canta")
+    + (sgs.length > 1 ? duetBadgeHtml() : "")
+    + (item.channel ? " · " + esc(item.channel) : "");
   $("stage-song").textContent = c.title;
   $("menu-youtube").href = "https://www.youtube.com/watch?v=" + item.videoId;
   $("side-mic").hidden = mode !== "mic";
   $("side-vote").hidden = mode !== "vote";
+  setupDuetStage(item, mode);
   resetScoring();
   renderQueue();
   isPlaying = true; scoringPaused = false; // autoplay logo após o toque em "Começar a cantar"
@@ -1858,11 +2227,11 @@ function renderSideNext(){
       + '<div class="next-who">Escolhe a próxima na festa.</div>';
     return;
   }
-  var sg = singerById(next.singerId);
+  var sgs = itemSingers(next);
   el.innerHTML = '<div class="next-label">Próxima música</div>'
     + '<div class="next-title">' + esc(cleanTitle(next.title, next.channel).title) + '</div>'
-    + '<div class="next-who"><span class="avatar" aria-hidden="true">' + esc(sg.avatar) + '</span>'
-    + esc(sg.name) + (next.durationSec ? ' · ' + fmtDuration(next.durationSec) : '') + '</div>';
+    + '<div class="next-who">' + avatarsHtml(sgs, "avatar")
+    + esc(singersNames(sgs)) + (next.durationSec ? ' · ' + fmtDuration(next.durationSec) : '') + '</div>';
 }
 function closeDrawer(){ $("queue-drawer").classList.remove("on"); }
 function toggleDrawer(){ renderQueue(); $("queue-drawer").classList.toggle("on"); }
@@ -1944,6 +2313,7 @@ function resetScoring(){
     varSum:0, varCount:0, lastMidi:null, segs:[emptySeg(), emptySeg(), emptySeg()]
   };
   lastFrameAt = 0; lastVoicedAt = 0;
+  resetDuetTrack();
   $("live-num").textContent = "––";
   $("live-note").textContent = "––";
   setSeal(mic.denied ? "Microfone sem permissão" : "Sem voz, chegue mais perto do tablet",
@@ -2022,6 +2392,7 @@ function startMic(purpose){
     mic.denied = true;
     showMicVoteFallback(true);
     if(purpose === "test") setPrepMicStatus(problem, "err", "insecure");
+    else if(purpose === "calibrate") calibrationFailed(problem);
     else { setSeal("Microfone indisponível aqui", "denied"); toast(problem); }
     return;
   }
@@ -2078,6 +2449,7 @@ function startMic(purpose){
         if(ctx.state !== "suspended")
           setPrepMicStatus("Sem voz por aqui — fala ou canta um trecho pra testar.", "", "test-silent");
       }
+      if(purpose === "calibrate") beginCalibrationSequence();
       micLoop();
     })
     .catch(function(err){
@@ -2085,11 +2457,13 @@ function startMic(purpose){
       showMicVoteFallback(true);
       setTestBtn(false);
       var msg = micErrorMessage(err);
-      if(purpose === "test") setPrepMicStatus(msg, "err", "denied-" + ((err && err.name) || ""));
+      if(purpose === "calibrate") calibrationFailed(msg);
+      else if(purpose === "test") setPrepMicStatus(msg, "err", "denied-" + ((err && err.name) || ""));
       else { setSeal("Microfone sem permissão", "denied"); toast(msg); }
     });
 }
 function stopMic(){
+  cancelCalibrationTimers();
   mic.on = false; mic.purpose = null;
   cancelAnimationFrame(mic.raf);
   if(mic.stream) mic.stream.getTracks().forEach(function(t){ t.stop(); });
@@ -2110,6 +2484,8 @@ $("btn-switch-vote").addEventListener("click", function(){
   stopMic();
   $("side-mic").hidden = true;
   $("side-vote").hidden = false;
+  $("duet-id").hidden = true;
+  document.querySelector(".stage-side").classList.remove("duet");
   showMicVoteFallback(false);
   toast("Modo Votação: a galera vota de 0 a 10 no encerramento.");
 });
@@ -2161,6 +2537,13 @@ function micLoop(){
   var res = detectPitch(buf, mic.ctx.sampleRate);
   updateMeters(levelFromRms(res.rms));
   var hasPitch = res.freq > 60 && res.freq < 1200;
+  var frameMidi = null, frameCentroid = 0;
+  if(mic.purpose === "calibrate" || (mic.purpose === "sing" && duetActive()))
+    frameCentroid = spectralCentroid();
+  if(mic.purpose === "calibrate"){
+    collectCalibrationFrame(dt, res, hasPitch, frameCentroid);
+    return;
+  }
 
   if(mic.purpose === "test"){
     if(hasPitch) setPrepMicStatus("Microfone pronto — sua voz tá chegando. Pode começar!", "ok", "test-ready");
@@ -2183,6 +2566,7 @@ function micLoop(){
   if(hasPitch){
     var midiFloat = 69 + 12 * Math.log2(res.freq / 440);
     var midi = Math.round(midiFloat);
+    frameMidi = midiFloat;
     var cents = Math.abs(midiFloat - midi) * 100; // 0 = afinado, 50 = no meio do caminho
     // Nota generosa de festa: perto da nota já rende bem. (fórmula preservada)
     var frameScore = Math.max(35, 100 - cents * 1.1);
@@ -2221,6 +2605,8 @@ function micLoop(){
     var live = Math.round(Math.min(100, avg * (0.55 + 0.45 * presence)));
     $("live-num").textContent = live;
   }
+  if(duetActive())
+    updateDuetAttribution(dt, hasPitch, frameMidi, frameCentroid);
 }
 function drawWave(buf){
   var canvas = $("wave"), ctx = canvas.getContext("2d");
@@ -2552,11 +2938,16 @@ function finishSong(endedNaturally){
   pausePlayer();
   clearInterval(timeTimer); timeTimer = null;
   closeDrawer(); closeStageMenu();
-  var item = current, sg = singerById(item.singerId);
-  var score = null, classification = null, metrics = null;
+  var item = current, sgs = itemSingers(item), sg = sgs[0];
+  var duet = sgs.length > 1;
+  var score = null, classification = null, metrics = null, participation = null;
   if(currentMode === "mic"){
     score = micFinalScore();
     metrics = computeMetrics();
+    if(duet){
+      // Dueto NÃO alimenta o tipo vocal individual de nenhum dos dois.
+      participation = duetParticipation();
+    } else {
     var summary = summarizePerformance();
     var list = state.voiceHistory[item.singerId] || (state.voiceHistory[item.singerId] = []);
     if(summary.sufficient){ list.push(summary); saveState(); }
@@ -2572,10 +2963,12 @@ function finishSong(endedNaturally){
         performances: summary.singingSec > 0 ? 1 : 0, family: sg.voiceFamily, manualType: sg.voiceType
       });
     }
+    }
   }
   stopMic();
   resultCtx = { item:item, mode:currentMode, score:score, vote:null,
-                registered:false, classification:classification, metrics:metrics };
+                registered:false, classification:classification, metrics:metrics,
+                participation:participation };
   setScreen("result");
   renderResult();
 }
@@ -2633,11 +3026,36 @@ function metricHtml(label, value, sub, signal){
 }
 function signalFor(value, good, warn){ return value >= good ? "" : value >= warn ? "warn" : "bad"; }
 
+function participationCardHtml(ctx, sgs){
+  var part = ctx.participation;
+  if(!part) return "";
+  function row(label, avatarSinger, pct, sec, cls){
+    return '<div class="part-row"><span class="p-name">'
+      + (avatarSinger ? avatarHtml(avatarSinger, "avatar") : '<span class="avatar" aria-hidden="true">' + (cls === "both" ? "👥" : "❔") + '</span>')
+      + '<span class="nm">' + esc(label) + '</span></span>'
+      + '<div class="part-bar"><div class="part-fill ' + cls + '" style="width:' + pct + '%"></div></div>'
+      + '<span class="p-pct">' + pct + '%</span></div>';
+  }
+  var html = '<div class="card"><div class="card-title">' + IC.users + 'Participação no dueto</div>'
+    + row(sgs[0].name, sgs[0], part.one, part.oneSec, "")
+    + row(sgs[1].name, sgs[1], part.two, part.twoSec, "")
+    + row("Juntos", null, part.both, part.bothSec, "both")
+    + row("Incerto", null, part.uncertain, part.uncertainSec, "uncertain")
+    + '<p class="part-note">'
+    + (part.manualMajority ? "Participação marcada durante a música."
+                           : "Participação estimada a partir de um microfone só — pode errar trechos.")
+    + ' Tempo juntos: <strong>' + fmtClock(part.bothSec) + '</strong>'
+    + (part.uncertainSec >= 3 ? ' · tempo incerto: <strong>' + fmtClock(part.uncertainSec) + '</strong>' : '')
+    + '.</p></div>';
+  return html;
+}
 function renderResult(){
-  var ctx = resultCtx, item = ctx.item, sg = singerById(item.singerId);
+  var ctx = resultCtx, item = ctx.item, sgs = itemSingers(item), sg = sgs[0];
+  var duet = sgs.length > 1;
   var c = cleanTitle(item.title, item.channel);
-  $("result-avatar").textContent = sg.avatar;
-  $("result-who").textContent = sg.name + " cantou";
+  $("result-avatar").outerHTML = avatarsHtml(sgs, "avatar-md").replace('class="avatar', 'id="result-avatar" class="avatar');
+  $("result-who").innerHTML = esc(singersNames(sgs)) + (duet ? " cantaram" : " cantou")
+    + (duet ? duetBadgeHtml() : "");
   $("result-song").textContent = c.title;
 
   var left = "", right = "", recs = [];
@@ -2646,11 +3064,16 @@ function renderResult(){
     left += '<div class="card final-card"><div class="final-num">'
       + (ctx.score === null ? "––" : ctx.score) + '</div><div>'
       + '<div class="final-verdict">' + (ctx.score === null ? "Pouca voz detectada" : verdict(ctx.score)) + '</div>'
-      + '<div class="final-sub">Presença vocal de ' + m.presencePct + '% · '
+      + '<div class="final-sub">' + (duet ? "Nota compartilhada do dueto · " : "")
+      + 'Presença vocal de ' + m.presencePct + '% · '
       + fmtClock(m.singingSec) + ' cantando</div></div></div>';
-    left += vocalCardHtml(ctx.classification);
-    var recCard = recsCardHtml(ctx.classification, item.singerId, item.title);
-    if(recCard){ left += recCard.html; recs = recCard.recs; }
+    if(duet){
+      left += participationCardHtml(ctx, sgs);
+    } else {
+      left += vocalCardHtml(ctx.classification);
+      var recCard = recsCardHtml(ctx.classification, item.singerId, item.title);
+      if(recCard){ left += recCard.html; recs = recCard.recs; }
+    }
 
     var singPct = (m.singingSec + m.silenceSec) > 0
       ? Math.round(m.singingSec / (m.singingSec + m.silenceSec) * 100) : 0;
@@ -2675,9 +3098,12 @@ function renderResult(){
             + '<span class="f-pct">' + f + '%</span></div>';
         }).join("")
       + '</div>';
-    right += '<div class="card tip-card">' + IC.bulb + '<div><div class="tip-title">Dica pra próxima: '
+    right += '<div class="card tip-card">' + IC.bulb + '<div><div class="tip-title">'
+      + (duet ? "Dica pra dupla: " : "Dica pra próxima: ")
       + esc(m.tip.title) + '</div><p>' + esc(m.tip.text) + '</p></div></div>';
-    right += '<p class="result-note">Sem melodia de referência: a análise olha presença, variação e estabilidade da sua voz — não sabe se você afinou com a música. Silêncio não pontua.</p>';
+    right += '<p class="result-note">Sem melodia de referência: a análise olha presença, variação e estabilidade da voz — não sabe se afinou com a música. Silêncio não pontua.'
+      + (duet ? ' Erros na identificação de quem cantou não mudam a nota compartilhada, e o dueto não altera o tipo vocal individual de nenhum dos dois.' : '')
+      + '</p>';
   } else {
     var v = ctx.vote;
     left += '<div class="card final-card"><div class="final-num">'
@@ -2685,7 +3111,8 @@ function renderResult(){
       + '<div class="final-verdict">' + (v === null ? "Quanto vale essa apresentação?" : verdict(v * 10)) + '</div>'
       + '<div class="final-sub">' + (v === null
           ? "A galera toca numa nota de 0 a 10."
-          : "Nota " + v + " de 10 · vira " + (v * 10) + " no placar da noite.")
+          : "Nota " + v + " de 10 · vira " + (v * 10) + " no placar da noite"
+            + (duet ? ", inteira pra cada um dos dois." : "."))
       + '</div></div></div>';
     left += '<div class="card"><div class="card-title">' + IC.users + 'Votação da resenha</div>'
       + '<div class="vote-grid" id="vote-grid">'
@@ -2695,14 +3122,16 @@ function renderResult(){
         }).join("")
       + '</div></div>';
     right += '<div class="card vote-explain"><div class="card-title">' + IC.users + 'Como funciona</div>'
-      + '<p>Nesta música a pontuação é da galera: <strong>todo mundo vota de 0 a 10</strong> e a nota escolhida entra no placar multiplicada por dez. Sem microfone, sem análise de voz — só o julgamento da resenha.</p></div>';
+      + '<p>Nesta música a pontuação é da galera: <strong>todo mundo vota de 0 a 10</strong> e a nota escolhida entra no placar multiplicada por dez'
+      + (duet ? ', valendo inteira pra ' + esc(singersNames(sgs)) : '')
+      + '. Sem microfone, sem análise de voz — só o julgamento da resenha.</p></div>';
     var upcoming = state.queue.slice(0, 3);
     right += '<div class="card"><div class="card-title">' + IC.music + 'Na fila depois dessa</div>'
       + (upcoming.length ? upcoming.map(function(q){
-          var qs = singerById(q.singerId);
+          var qs = itemSingers(q);
           return '<div class="rec-row"><div class="rec-info"><div class="rec-title">'
             + esc(cleanTitle(q.title, q.channel).title) + '</div>'
-            + '<div class="rec-meta">' + esc(qs.avatar) + ' ' + esc(qs.name) + '</div></div></div>';
+            + '<div class="rec-meta">' + esc(singersNames(qs)) + '</div></div></div>';
         }).join("")
         : '<p class="empty" style="padding:4px 0">Fila vazia. Escolhe outra música pra resenha continuar.</p>')
       + '</div>';
@@ -2714,9 +3143,9 @@ function renderResult(){
 
   var next = state.queue[0];
   if(next){
-    var ns = singerById(next.singerId);
-    $("result-next-info").innerHTML = '<span class="avatar-md" aria-hidden="true">' + esc(ns.avatar) + '</span>'
-      + '<div class="next-text"><div class="next-label">Próximo da fila · ' + esc(ns.name) + '</div>'
+    var ns = itemSingers(next);
+    $("result-next-info").innerHTML = avatarsHtml(ns, "avatar-md")
+      + '<div class="next-text"><div class="next-label">Próximo da fila · ' + esc(singersNames(ns)) + '</div>'
       + '<div class="next-title">' + esc(cleanTitle(next.title, next.channel).title) + '</div></div>';
     $("btn-result-primary").textContent = "Chamar próximo";
   } else {
@@ -2737,7 +3166,7 @@ function renderResult(){
       var rec = recs[+b.getAttribute("data-rec")];
       if(!rec) return;
       registerResultOnce();
-      state.selectedSingerId = resultCtx.item.singerId;
+      setSelection(itemSingerIds(resultCtx.item));
       saveState();
       current = null;
       stopStageToHome();
@@ -2752,7 +3181,15 @@ function registerResultOnce(){
   var score = resultCtx.mode === "vote"
     ? (resultCtx.vote === null ? null : resultCtx.vote * 10)
     : resultCtx.score;
-  recordHistory(score);
+  var extra = null;
+  if(resultCtx.participation){
+    var part = resultCtx.participation;
+    extra = { participation: {
+      one: part.one, two: part.two, both: part.both, uncertain: part.uncertain,
+      manualMajority: part.manualMajority
+    }};
+  }
+  recordHistory(score, extra);
   resultCtx.registered = true;
 }
 $("btn-result-home").addEventListener("click", function(){
@@ -2769,8 +3206,10 @@ $("btn-result-again").addEventListener("click", function(){
   if(!resultCtx) return;
   registerResultOnce();
   var item = resultCtx.item;
+  var againIds = itemSingerIds(item);
   var again = { id: uid(), videoId: item.videoId, title: item.title, channel: item.channel,
-                thumb: item.thumb, durationSec: item.durationSec, singerId: item.singerId };
+                thumb: item.thumb, durationSec: item.durationSec,
+                singerId: againIds[0], singerIds: againIds.slice() };
   current = null;
   openPrep(again, "again");
 });
@@ -2783,7 +3222,7 @@ $("btn-result-primary").addEventListener("click", function(){
     current = null;
     openPrep(next, "queue", 0);
   } else {
-    state.selectedSingerId = resultCtx.item.singerId;
+    setSelection(itemSingerIds(resultCtx.item));
     saveState();
     stopStageToHome();
     goHome();
@@ -2875,7 +3314,9 @@ function parseYouTubeId(url){
   return "";
 }
 function openLinkDialog(){
-  $("link-singer-name").textContent = selectedSinger().name;
+  $("link-singer-name").textContent = selectedSingers().length
+    ? singersNames(selectedSingers()) + (selectedSingers().length > 1 ? " (dueto)" : "")
+    : "quem estiver selecionado";
   $("link-input").value = "";
   $("link-status").className = "key-status";
   openOverlay("ov-link");
@@ -2914,6 +3355,7 @@ $("link-input").addEventListener("keydown", function(ev){ if(ev.key === "Enter")
 
 /* Cantor: adicionar / editar */
 var editingSingerId = null, pickedAvatar = AVATARS[2];
+var editingPhoto = "", editingPhotoStyle = "normal";
 function openSingerDialog(id){
   editingSingerId = id;
   var s = id ? singerById(id) : null;
@@ -2922,8 +3364,12 @@ function openSingerDialog(id){
   $("singer-family").value = s ? (s.voiceFamily || "") : "";
   $("singer-voice-type").value = s ? (s.voiceType || "") : "";
   pickedAvatar = s ? s.avatar : AVATARS[Math.floor(Math.random() * AVATARS.length)];
+  editingPhoto = s ? (s.photo || "") : "";
+  editingPhotoStyle = "normal";
+  setPhotoStatus("", "");
   $("singer-delete").style.display = s ? "" : "none";
   renderEmojiGrid();
+  renderSingerPhotoPreview();
   openOverlay("ov-singer");
   setTimeout(function(){ $("singer-name").focus(); }, 60);
 }
@@ -2935,6 +3381,7 @@ function renderEmojiGrid(){
     b.addEventListener("click", function(){
       pickedAvatar = b.getAttribute("data-avatar");
       renderEmojiGrid();
+      renderSingerPhotoPreview();
     });
   });
 }
@@ -2943,14 +3390,14 @@ $("singer-save").addEventListener("click", function(){
   if(!name){ toast("Dá um nome pro cantor primeiro."); return; }
   if(editingSingerId){
     var s = singerById(editingSingerId);
-    s.name = name; s.avatar = pickedAvatar;
+    s.name = name; s.avatar = pickedAvatar; s.photo = editingPhoto || "";
     s.voiceFamily = $("singer-family").value;
     s.voiceType = $("singer-voice-type").value;
   } else {
-    var novo = {id: uid(), name: name, avatar: pickedAvatar,
+    var novo = {id: uid(), name: name, avatar: pickedAvatar, photo: editingPhoto || "",
                 voiceFamily: $("singer-family").value, voiceType: $("singer-voice-type").value};
     state.singers.push(novo);
-    state.selectedSingerId = novo.id;
+    setSelection([novo.id]);
   }
   saveState(); closeOverlay("ov-singer"); renderAll();
 });
@@ -2958,7 +3405,8 @@ $("singer-delete").addEventListener("click", function(){
   if(!editingSingerId) return;
   if(state.singers.length <= 1){ toast("Precisa ficar pelo menos um cantor na resenha."); return; }
   state.singers = state.singers.filter(function(s){ return s.id !== editingSingerId; });
-  if(state.selectedSingerId === editingSingerId) state.selectedSingerId = state.singers[0].id;
+  var remainingSel = selectedSingerIds().filter(function(id){ return id !== editingSingerId; });
+  setSelection(remainingSel.length ? remainingSel : [state.singers[0].id]);
   saveState(); closeOverlay("ov-singer"); renderAll();
   toast("Cantor removido.");
 });
@@ -2977,6 +3425,709 @@ document.addEventListener("click", function(ev){
         ? btn.nextElementSibling : null);
   if(text) text.classList.toggle("on");
 });
+
+
+/* ---------- Tipo vocal provável de um cantor (solo) ---------- */
+function singerVoiceLabel(singer){
+  if(singer.voiceType && VOICE_TYPE_LABELS[singer.voiceType])
+    return VOICE_TYPE_LABELS[singer.voiceType] + " (manual)";
+  var list = state.voiceHistory[singer.id] || [];
+  if(list.length){
+    var combined = combineSummaries(list);
+    var cl = classifyVoice({
+      hist: combined.hist, singingSec: combined.singingSec, presence: combined.presence,
+      performances: combined.performances, family: singer.voiceFamily, manualType: ""
+    });
+    if(!cl.insufficient) return cl.label;
+  }
+  return "tipo vocal ainda não identificado";
+}
+
+/* ---------- Avatar por foto (só neste aparelho) ----------
+   Foto final: canvas no máximo 512x512, JPEG comprimido em dataURL,
+   guardado no mesmo localStorage do app (~30–60 KB por foto).
+   Sem servidor, sem reconhecimento facial. */
+var PHOTO_MAX = 512;
+var PHOTO_FILTERS = {
+  normal: { css:"none", ring:"rgba(255,255,255,.85)" },
+  neon:   { css:"saturate(1.55) contrast(1.12) hue-rotate(-8deg)", ring:"#2fd66f" },
+  palco:  { css:"sepia(.28) saturate(1.25) contrast(1.08) brightness(1.05)", ring:"#f2b33d" }
+};
+function setPhotoStatus(msg, cls){
+  var el = $("photo-status");
+  if(!el) return;
+  el.textContent = msg || "";
+  el.className = "photo-status" + (msg ? " on" : "") + (cls ? " " + cls : "");
+}
+function renderSingerPhotoPreview(){
+  var el = $("singer-photo-preview");
+  if(!el) return;
+  el.innerHTML = editingPhoto
+    ? '<img src="' + esc(editingPhoto) + '" alt="">'
+    : esc(pickedAvatar);
+  $("btn-photo-remove").hidden = !editingPhoto;
+}
+var cameraStream = null;
+function stopCamera(){
+  if(cameraStream) cameraStream.getTracks().forEach(function(t){ t.stop(); });
+  cameraStream = null;
+  var v = $("camera-video");
+  if(v) v.srcObject = null;
+}
+function cameraErrorMessage(err){
+  var name = (err && err.name) || "";
+  if(micContextProblem() && (name === "NotAllowedError" || name === "SecurityError" || !name))
+    return "Neste contexto o navegador bloqueia a câmera sem perguntar (arquivo aberto pelo gerenciador ou página não segura). Abre pelo endereço https do app, escolhe uma imagem do aparelho ou continua com emoji.";
+  if(name === "NotAllowedError" || name === "SecurityError")
+    return "Permissão da câmera negada. Sem problema: escolhe uma imagem do aparelho ou continua com emoji — dá pra tentar a câmera de novo liberando no cadeado do navegador.";
+  if(name === "NotFoundError" || name === "OverconstrainedError")
+    return "Nenhuma câmera disponível neste aparelho agora. Escolhe uma imagem ou continua com emoji.";
+  if(name === "NotReadableError" || name === "AbortError")
+    return "A câmera está ocupada por outro app. Fecha ele e tenta de novo, ou escolhe uma imagem / emoji.";
+  return "Não consegui abrir a câmera (" + (name || "erro desconhecido") + "). Escolhe uma imagem do aparelho ou continua com emoji.";
+}
+function openCamera(){
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || micContextProblem()){
+    setPhotoStatus(cameraErrorMessage({name:"NotAllowedError"}), "err");
+    return;
+  }
+  setPhotoStatus("Abrindo a câmera… aceita o aviso de permissão do navegador.", "");
+  var attempts = [{video:{facingMode:"user"}, audio:false}, {video:true, audio:false}];
+  function tryAttempt(i){
+    return navigator.mediaDevices.getUserMedia(attempts[i]).catch(function(err){
+      if(i + 1 < attempts.length && err
+         && (err.name === "OverconstrainedError" || err.name === "NotFoundError"))
+        return tryAttempt(i + 1);
+      throw err;
+    });
+  }
+  tryAttempt(0).then(function(stream){
+    cameraStream = stream;
+    var v = $("camera-video");
+    v.srcObject = stream;
+    var playPromise = v.play && v.play();
+    if(playPromise && playPromise.catch) playPromise.catch(function(){});
+    $("camera-status").className = "photo-status";
+    setPhotoStatus("", "");
+    openOverlay("ov-camera");
+  }).catch(function(err){
+    stopCamera();
+    setPhotoStatus(cameraErrorMessage(err), "err");
+  });
+}
+$("btn-photo-camera").addEventListener("click", openCamera);
+$("btn-camera-cancel").addEventListener("click", function(){
+  stopCamera(); closeOverlay("ov-camera");
+});
+$("btn-camera-capture").addEventListener("click", function(){
+  var v = $("camera-video");
+  var w = v.videoWidth || 640, h = v.videoHeight || 480;
+  var canvas = document.createElement("canvas");
+  canvas.width = w; canvas.height = h;
+  var ctx = canvas.getContext("2d");
+  if(!ctx){
+    var st = $("camera-status");
+    st.textContent = "Não consegui capturar a foto neste navegador. Escolhe uma imagem do aparelho ou usa emoji.";
+    st.className = "photo-status on err";
+    return;
+  }
+  ctx.translate(w, 0); ctx.scale(-1, 1); // desfaz o espelho da prévia
+  ctx.drawImage(v, 0, 0, w, h);
+  var dataUrl = canvas.toDataURL("image/jpeg", 0.9);
+  stopCamera(); closeOverlay("ov-camera");
+  openPhotoEditor(dataUrl, true);
+});
+$("btn-photo-file").addEventListener("click", function(){ $("photo-file-input").click(); });
+$("photo-file-input").addEventListener("change", function(){
+  var file = this.files && this.files[0];
+  this.value = "";
+  if(!file) return;
+  if(file.type && file.type.indexOf("image/") !== 0){
+    setPhotoStatus("Esse arquivo não é uma imagem. Escolhe uma foto do aparelho ou usa emoji.", "err");
+    return;
+  }
+  var reader = new FileReader();
+  reader.onload = function(){ openPhotoEditor(String(reader.result || ""), false); };
+  reader.onerror = function(){
+    setPhotoStatus("Não consegui ler essa imagem. Tenta outra ou continua com emoji.", "err");
+  };
+  reader.readAsDataURL(file);
+});
+$("btn-photo-emoji").addEventListener("click", function(){
+  editingPhoto = "";
+  renderSingerPhotoPreview();
+  setPhotoStatus("Avatar de emoji escolhido. Toca num emoji abaixo pra trocar.", "ok");
+});
+$("btn-photo-remove").addEventListener("click", function(){
+  editingPhoto = "";
+  renderSingerPhotoPreview();
+  setPhotoStatus("Foto apagada — voltou pro emoji. Histórico, pontos e perfil vocal continuam.", "ok");
+});
+
+/* Editor: arrastar, zoom (slider/pinça), girar, filtros leves */
+var photoEdit = null; // {img, iw, ih, zoom, x, y, rotation, filter, fromCamera}
+function openPhotoEditor(dataUrl, fromCamera){
+  var img = new Image();
+  img.onload = function(){
+    photoEdit = {
+      img: img, iw: img.naturalWidth || img.width || 512,
+      ih: img.naturalHeight || img.height || 512,
+      zoom: 1, x: 0, y: 0, rotation: 0, filter: "normal",
+      fromCamera: !!fromCamera
+    };
+    $("photo-zoom").value = "1";
+    $("btn-photo-retake").hidden = !fromCamera;
+    document.querySelectorAll("#photo-filters [data-filter]").forEach(function(b){
+      b.classList.toggle("sel", b.getAttribute("data-filter") === "normal");
+    });
+    renderPhotoEditor();
+    openOverlay("ov-photo-editor");
+  };
+  img.onerror = function(){
+    setPhotoStatus("Não consegui abrir essa imagem. Tenta outra foto ou usa emoji.", "err");
+  };
+  img.src = dataUrl;
+}
+function photoCoverSize(stageSize){
+  // tamanho exibido cobrindo o círculo, antes do zoom
+  var scale = Math.max(stageSize / photoEdit.iw, stageSize / photoEdit.ih);
+  return { w: photoEdit.iw * scale, h: photoEdit.ih * scale };
+}
+function renderPhotoEditor(){
+  if(!photoEdit) return;
+  var stage = $("photo-stage"), img = $("photo-editor-img");
+  var size = stage.clientWidth || 264;
+  var cover = photoCoverSize(size);
+  img.src = photoEdit.img.src;
+  img.style.width = cover.w + "px";
+  img.style.height = cover.h + "px";
+  img.style.filter = PHOTO_FILTERS[photoEdit.filter].css;
+  img.style.transform = "translate(-50%,-50%) translate(" + photoEdit.x + "px," + photoEdit.y + "px)"
+    + " rotate(" + photoEdit.rotation + "deg) scale(" + photoEdit.zoom + ")";
+  stage.style.borderColor = PHOTO_FILTERS[photoEdit.filter].ring;
+}
+$("photo-zoom").addEventListener("input", function(){
+  if(!photoEdit) return;
+  photoEdit.zoom = Math.max(1, Math.min(3, +this.value || 1));
+  renderPhotoEditor();
+});
+$("btn-photo-rotate").addEventListener("click", function(){
+  if(!photoEdit) return;
+  photoEdit.rotation = (photoEdit.rotation + 90) % 360;
+  renderPhotoEditor();
+});
+document.querySelectorAll("#photo-filters [data-filter]").forEach(function(b){
+  b.addEventListener("click", function(){
+    if(!photoEdit) return;
+    photoEdit.filter = b.getAttribute("data-filter");
+    document.querySelectorAll("#photo-filters [data-filter]").forEach(function(x){
+      x.classList.toggle("sel", x === b);
+    });
+    renderPhotoEditor();
+  });
+});
+(function bindPhotoDrag(){
+  var stage = $("photo-stage");
+  var pointers = {}, lastPinch = 0;
+  stage.addEventListener("pointerdown", function(ev){
+    pointers[ev.pointerId] = {x: ev.clientX, y: ev.clientY};
+    if(stage.setPointerCapture) try{ stage.setPointerCapture(ev.pointerId); }catch(e){}
+  });
+  stage.addEventListener("pointermove", function(ev){
+    if(!photoEdit || !pointers[ev.pointerId]) return;
+    var prev = pointers[ev.pointerId];
+    var ids = Object.keys(pointers);
+    pointers[ev.pointerId] = {x: ev.clientX, y: ev.clientY};
+    if(ids.length === 1){
+      photoEdit.x += ev.clientX - prev.x;
+      photoEdit.y += ev.clientY - prev.y;
+      renderPhotoEditor();
+    } else if(ids.length === 2){
+      var a = pointers[ids[0]], b = pointers[ids[1]];
+      var dist = Math.hypot(a.x - b.x, a.y - b.y);
+      if(lastPinch > 0 && dist > 0){
+        photoEdit.zoom = Math.max(1, Math.min(3, photoEdit.zoom * dist / lastPinch));
+        $("photo-zoom").value = String(photoEdit.zoom);
+        renderPhotoEditor();
+      }
+      lastPinch = dist;
+    }
+  });
+  function endPointer(ev){
+    delete pointers[ev.pointerId];
+    if(Object.keys(pointers).length < 2) lastPinch = 0;
+  }
+  stage.addEventListener("pointerup", endPointer);
+  stage.addEventListener("pointercancel", endPointer);
+})();
+function exportPhoto(){
+  // Desenha o recorte circular em no máximo 512x512 e comprime.
+  var stage = $("photo-stage");
+  var stageSize = stage.clientWidth || 264;
+  var k = PHOTO_MAX / stageSize;
+  var cover = photoCoverSize(stageSize);
+  var canvas = document.createElement("canvas");
+  canvas.width = PHOTO_MAX; canvas.height = PHOTO_MAX;
+  var ctx = canvas.getContext("2d");
+  if(!ctx) return "";
+  ctx.fillStyle = "#272d34";
+  ctx.fillRect(0, 0, PHOTO_MAX, PHOTO_MAX);
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(PHOTO_MAX/2, PHOTO_MAX/2, PHOTO_MAX/2, 0, Math.PI * 2);
+  ctx.clip();
+  try{ ctx.filter = PHOTO_FILTERS[photoEdit.filter].css; }catch(e){}
+  ctx.translate(PHOTO_MAX/2 + photoEdit.x * k, PHOTO_MAX/2 + photoEdit.y * k);
+  ctx.rotate(photoEdit.rotation * Math.PI / 180);
+  ctx.scale(photoEdit.zoom, photoEdit.zoom);
+  var dw = cover.w * k, dh = cover.h * k;
+  ctx.drawImage(photoEdit.img, -dw/2, -dh/2, dw, dh);
+  ctx.restore();
+  if(photoEdit.filter !== "normal"){
+    ctx.save();
+    ctx.strokeStyle = PHOTO_FILTERS[photoEdit.filter].ring;
+    ctx.lineWidth = 14;
+    ctx.shadowColor = PHOTO_FILTERS[photoEdit.filter].ring;
+    ctx.shadowBlur = photoEdit.filter === "neon" ? 26 : 12;
+    ctx.beginPath();
+    ctx.arc(PHOTO_MAX/2, PHOTO_MAX/2, PHOTO_MAX/2 - 10, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+  }
+  var out = canvas.toDataURL("image/jpeg", 0.82);
+  if(out.length > 160000) out = canvas.toDataURL("image/jpeg", 0.62);
+  return out;
+}
+$("btn-photo-use").addEventListener("click", function(){
+  if(!photoEdit) return;
+  var dataUrl = exportPhoto();
+  if(!dataUrl || dataUrl.indexOf("data:image/") !== 0){
+    setPhotoStatus("Não consegui preparar essa foto. Tenta outra imagem ou usa emoji.", "err");
+    closeOverlay("ov-photo-editor");
+    return;
+  }
+  editingPhoto = dataUrl;
+  editingPhotoStyle = photoEdit.filter;
+  photoEdit = null;
+  closeOverlay("ov-photo-editor");
+  renderSingerPhotoPreview();
+  setPhotoStatus("Foto pronta! Ela fica só neste aparelho — salva o cantor pra guardar.", "ok");
+});
+$("btn-photo-cancel").addEventListener("click", function(){
+  photoEdit = null;
+  closeOverlay("ov-photo-editor");
+});
+$("btn-photo-retake").addEventListener("click", function(){
+  photoEdit = null;
+  closeOverlay("ov-photo-editor");
+  openCamera();
+});
+
+/* ---------- Calibração das vozes do dueto (sessão, sem áudio bruto) ---------- */
+var CALIB_SEC = 3;
+var calibration = null; // {singerIds, refs:[ref|null, ref|null], done}
+var calibRun = null;    // {step, collector, timer, deadline}
+function resetCalibration(){
+  cancelCalibrationTimers();
+  calibration = null;
+  calibRun = null;
+}
+function cancelCalibrationTimers(){
+  if(calibRun && calibRun.timer) clearInterval(calibRun.timer);
+  if(calibRun) calibRun.timer = null;
+}
+function prepDuetSingers(){
+  return prepItem ? itemSingers(prepItem) : [];
+}
+function renderCalibrationBox(){
+  var box = $("calib-box");
+  if(!box) return;
+  var sgs = prepDuetSingers();
+  var show = prepMode === "mic" && sgs.length > 1;
+  box.hidden = !show;
+  if(!show) return;
+  var status = $("calib-status");
+  if(calibRun){
+    status.className = "calib-status warn";
+    status.textContent = calibRun.message || "Calibrando…";
+    $("btn-calibrate").hidden = true;
+    $("btn-calibrate-skip").hidden = false;
+  } else if(calibration && calibration.done){
+    status.className = "calib-status ok";
+    status.textContent = "Vozes calibradas pra esta música. A identificação continua sendo uma estimativa — os botões no palco mandam.";
+    $("btn-calibrate").hidden = false;
+    $("btn-calibrate").textContent = "Calibrar de novo";
+    $("btn-calibrate-skip").hidden = true;
+  } else if(calibration && calibration.skipped){
+    status.className = "calib-status";
+    status.textContent = calibration.skipMessage;
+    $("btn-calibrate").hidden = false;
+    $("btn-calibrate").textContent = "Calibrar vozes";
+    $("btn-calibrate-skip").hidden = true;
+  } else {
+    status.className = "calib-status";
+    status.textContent = "Opcional: cada um canta ou fala uns 3 segundos pra ajudar o app a reconhecer quem tá cantando. Sem calibrar, ele usa o histórico solo de cada um — e se não tiver referência, fica no incerto e valem os botões.";
+    $("btn-calibrate").hidden = false;
+    $("btn-calibrate").textContent = "Calibrar vozes";
+    $("btn-calibrate-skip").hidden = true;
+  }
+}
+function calibrationFailed(msg){
+  cancelCalibrationTimers();
+  calibRun = null;
+  var status = $("calib-status");
+  if(status){ status.className = "calib-status warn"; status.textContent = msg; }
+  $("btn-calibrate").hidden = false;
+  $("btn-calibrate-skip").hidden = true;
+  showMicVoteFallback(true);
+}
+function newCalibCollector(){
+  return { hist:{}, voicedSec:0, centroidSum:0, centroidWeight:0 };
+}
+function startCalibration(){
+  var sgs = prepDuetSingers();
+  if(sgs.length < 2) return;
+  ensureAudioCtx();
+  calibration = { singerIds: sgs.map(function(x){ return x.id; }), refs:[null, null], done:false };
+  calibRun = { step:0, collector:newCalibCollector(), timer:null,
+               message:"Preparando o microfone pra calibrar…" };
+  renderCalibrationBox();
+  if(mic.on){
+    mic.purpose = "calibrate";
+    beginCalibrationSequence();
+  } else {
+    startMic("calibrate");
+  }
+}
+function beginCalibrationSequence(){
+  if(!calibRun) return;
+  calibRun.step = 0;
+  calibRun.collector = newCalibCollector();
+  calibRun.deadline = performance.now() + CALIB_SEC * 1000;
+  updateCalibMessage();
+  cancelCalibrationTimers();
+  calibRun.timer = setInterval(calibrationTick, 200);
+}
+function updateCalibMessage(){
+  var sgs = prepDuetSingers();
+  if(!calibRun || !sgs[calibRun.step]) return;
+  var left = Math.max(0, Math.ceil((calibRun.deadline - performance.now()) / 1000));
+  calibRun.message = "Calibrando " + (calibRun.step + 1) + " de 2: " + sgs[calibRun.step].name
+    + ", canta ou fala uma frase… (" + left + "s)";
+  renderCalibrationBox();
+}
+function calibrationTick(){
+  if(!calibRun) return;
+  if(performance.now() >= calibRun.deadline) finishCalibrationStep();
+  else updateCalibMessage();
+}
+function collectCalibrationFrame(dt, res, hasPitch, centroid){
+  if(!calibRun) return;
+  if(hasPitch){
+    var midi = Math.round(69 + 12 * Math.log2(res.freq / 440));
+    var c = calibRun.collector;
+    c.hist[midi] = (c.hist[midi] || 0) + dt;
+    c.voicedSec += dt;
+    if(centroid > 0){
+      c.centroidSum += centroid * dt;
+      c.centroidWeight += dt;
+    }
+  }
+  if(performance.now() >= calibRun.deadline) finishCalibrationStep();
+}
+function refFromCollector(singerId, collector, source){
+  var stats = histStats(collector.hist);
+  if(!stats || collector.voicedSec < 0.6) return null;
+  return {
+    singerId: singerId, source: source,
+    median: stats.median, p25: stats.p25, p75: stats.p75,
+    predominant: stats.predominant,
+    centroid: collector.centroidWeight > 0
+      ? collector.centroidSum / collector.centroidWeight : 0,
+    voicedSec: collector.voicedSec, weight: 1
+  };
+}
+function finishCalibrationStep(){
+  if(!calibRun || !calibration) return;
+  var sgs = prepDuetSingers();
+  var step = calibRun.step;
+  calibration.refs[step] = refFromCollector(
+    sgs[step] ? sgs[step].id : "", calibRun.collector, "calibracao");
+  if(step === 0){
+    calibRun.step = 1;
+    calibRun.collector = newCalibCollector();
+    calibRun.deadline = performance.now() + CALIB_SEC * 1000;
+    updateCalibMessage();
+    return;
+  }
+  cancelCalibrationTimers();
+  var okCount = calibration.refs.filter(Boolean).length;
+  calibration.done = okCount > 0;
+  calibration.skipped = !calibration.done;
+  calibration.skipMessage = "Não deu pra calibrar (pouca voz detectada). A identificação vai usar o histórico solo, se houver — senão fica incerta e valem os botões manuais.";
+  calibRun = null;
+  if(mic.on) mic.purpose = "test";
+  setPrepMicStatus("Microfone pronto — sua voz tá chegando. Pode começar!", "ok", "test-ready");
+  setTestBtn(true);
+  renderCalibrationBox();
+}
+$("btn-calibrate").addEventListener("click", startCalibration);
+$("btn-calibrate-skip").addEventListener("click", function(){
+  cancelCalibrationTimers();
+  calibRun = null;
+  var sgs = prepDuetSingers();
+  calibration = {
+    singerIds: sgs.map(function(x){ return x.id; }), refs:[null, null],
+    done:false, skipped:true,
+    skipMessage:"Calibração pulada. A identificação usa o histórico solo/tipo vocal de cada um — sem referência suficiente, fica incerta e valem os botões manuais."
+  };
+  if(mic.on && mic.purpose === "calibrate") mic.purpose = "test";
+  renderCalibrationBox();
+});
+
+/* Centroide espectral simples (timbre) via AnalyserNode, sem modelo pesado */
+function spectralCentroid(){
+  if(!mic.analyser || !mic.ctx) return 0;
+  var bins = new Uint8Array(mic.analyser.frequencyBinCount);
+  mic.analyser.getByteFrequencyData(bins);
+  var nyquist = mic.ctx.sampleRate / 2;
+  var weighted = 0, total = 0;
+  for(var i = 0; i < bins.length; i++){
+    var freq = i / bins.length * nyquist;
+    if(freq < 80 || freq > 6000) continue;
+    weighted += freq * bins[i];
+    total += bins[i];
+  }
+  return total > 0 ? weighted / total : 0;
+}
+
+/* ---------- Identificação provável de quem canta no dueto ----------
+   Um microfone só: estimativa, nunca certeza. Erros aqui NÃO alteram
+   a pontuação compartilhada. */
+var DUET_CFG = {
+  MIN_SUSTAIN_SEC: 0.45,   // nota sustentada mínima pra atribuir
+  CONF_MIN: 0.62,          // confiança mínima da estimativa
+  MARGIN_MIN: 0.16,        // vantagem mínima sobre a outra voz
+  BOTH_SCORE_MIN: 0.72,    // as duas referências fortes e próximas = "os dois"
+  PITCH_SIGMA: 4.2,        // largura (semitons) da curva de semelhança de pitch
+  CENTROID_WEIGHT: 0.22    // peso do timbre simples na semelhança
+};
+function referenceForSinger(singer){
+  // 1) calibração da sessão
+  if(calibration && calibration.refs){
+    var i = calibration.singerIds.indexOf(singer.id);
+    if(i >= 0 && calibration.refs[i]) return calibration.refs[i];
+  }
+  // 2) histórico solo / tessitura
+  var list = state.voiceHistory[singer.id] || [];
+  if(list.length){
+    var combined = combineSummaries(list);
+    var stats = histStats(combined.hist);
+    if(stats && combined.singingSec >= VOICE_CFG.MIN_SINGING_SEC){
+      return {
+        singerId: singer.id, source: "historico",
+        median: stats.median, p25: stats.p25, p75: stats.p75,
+        predominant: stats.predominant, centroid: 0,
+        voicedSec: combined.singingSec, weight: 0.85
+      };
+    }
+  }
+  // 3) tipo vocal manual (faixa típica) — referência fraca
+  if(singer.voiceType && VOICE_CFG.TYPICAL_RANGES[singer.voiceType]){
+    var range = VOICE_CFG.TYPICAL_RANGES[singer.voiceType];
+    var center = (range[0] + range[1]) / 2 - 6; // centro cantado típico, abaixo do topo da faixa
+    return {
+      singerId: singer.id, source: "tipo-vocal",
+      median: center, p25: center - 4, p75: center + 4,
+      predominant: center, centroid: 0, voicedSec: 0, weight: 0.55
+    };
+  }
+  return null;
+}
+function voiceSimilarity(midi, centroid, ref){
+  if(!ref || midi === null || midi === undefined) return 0;
+  var dist;
+  if(midi >= ref.p25 && midi <= ref.p75) dist = Math.abs(midi - ref.median) * 0.35;
+  else dist = Math.min(Math.abs(midi - ref.p25), Math.abs(midi - ref.p75))
+              + Math.abs(midi - ref.median) * 0.25;
+  var pitchScore = Math.exp(-(dist * dist) / (2 * DUET_CFG.PITCH_SIGMA * DUET_CFG.PITCH_SIGMA));
+  var score = pitchScore;
+  if(centroid > 0 && ref.centroid > 0){
+    var ratio = Math.abs(Math.log2(centroid / ref.centroid));
+    var timbreScore = Math.exp(-ratio * ratio / (2 * 0.55 * 0.55));
+    score = pitchScore * (1 - DUET_CFG.CENTROID_WEIGHT) + timbreScore * DUET_CFG.CENTROID_WEIGHT;
+  }
+  return score * (ref.weight || 1);
+}
+/* frame: {midi, centroid, sustainedSec, voiced}; refs: [ref1, ref2]
+   Retorna {who:"1"|"2"|"both"|"uncertain", confidence, scores:[s1,s2]} */
+function estimateDuetVoice(frame, refs){
+  var uncertain = { who:"uncertain", confidence:0, scores:[0, 0] };
+  if(!frame || !frame.voiced || frame.midi === null || frame.midi === undefined)
+    return uncertain;
+  if((frame.sustainedSec || 0) < DUET_CFG.MIN_SUSTAIN_SEC) return uncertain;
+  if(!refs || !refs[0] || !refs[1]) return uncertain;
+  var s1 = voiceSimilarity(frame.midi, frame.centroid || 0, refs[0]);
+  var s2 = voiceSimilarity(frame.midi, frame.centroid || 0, refs[1]);
+  var top = Math.max(s1, s2), other = Math.min(s1, s2);
+  var margin = top - other;
+  if(s1 >= DUET_CFG.BOTH_SCORE_MIN && s2 >= DUET_CFG.BOTH_SCORE_MIN
+     && margin < DUET_CFG.MARGIN_MIN)
+    return { who:"both", confidence: Math.min(s1, s2), scores:[s1, s2] };
+  if(top < DUET_CFG.CONF_MIN || margin < DUET_CFG.MARGIN_MIN)
+    return { who:"uncertain", confidence: top, scores:[s1, s2] };
+  return {
+    who: s1 > s2 ? "1" : "2",
+    confidence: Math.min(1, top * (0.6 + 0.4 * Math.min(1, margin / 0.35))),
+    scores:[s1, s2]
+  };
+}
+
+var duetTrack = null;
+function resetDuetTrack(){
+  duetTrack = {
+    manualWho: null,          // "1" | "2" | "both" | null (automático)
+    autoWho: "uncertain",
+    totals: { "1":0, "2":0, both:0, uncertain:0 }, // segundos com voz
+    manualSec: 0, autoSec: 0,
+    segments: [],             // {who, origin, start, end}
+    sustainedMidi: null, sustainedSec: 0, silenceSec: 0
+  };
+}
+resetDuetTrack();
+var duetRefs = [null, null];
+function duetActive(){
+  return !!(current && currentMode === "mic" && itemSingerIds(current).length > 1);
+}
+function setupDuetStage(item, mode){
+  var sgs = itemSingers(item);
+  var isDuet = sgs.length > 1 && mode === "mic";
+  duetRefs = isDuet ? sgs.map(referenceForSinger) : [null, null];
+  resetDuetTrack();
+  var panel = $("duet-id");
+  panel.hidden = !isDuet;
+  document.querySelector(".stage-side").classList.toggle("duet", isDuet);
+  if(!isDuet) return;
+  $("duet-id-btns").innerHTML =
+    '<button type="button" class="duet-id-btn" data-duet-who="1" aria-pressed="false">'
+    + avatarHtml(sgs[0], "avatar") + '<span class="nm">' + esc(sgs[0].name) + '</span></button>'
+    + '<button type="button" class="duet-id-btn both" data-duet-who="both" aria-pressed="false">'
+    + '<span class="nm">Ambos</span></button>'
+    + '<button type="button" class="duet-id-btn" data-duet-who="2" aria-pressed="false">'
+    + avatarHtml(sgs[1], "avatar") + '<span class="nm">' + esc(sgs[1].name) + '</span></button>';
+  $("duet-id-btns").querySelectorAll("[data-duet-who]").forEach(function(b){
+    b.addEventListener("click", function(){
+      setDuetManual(b.getAttribute("data-duet-who"));
+    });
+  });
+  renderDuetIdState();
+}
+function setDuetManual(who){
+  duetTrack.manualWho = who;
+  renderDuetIdState();
+}
+$("btn-duet-auto").addEventListener("click", function(){
+  duetTrack.manualWho = null;
+  renderDuetIdState();
+});
+function duetWhoLabel(who){
+  var sgs = current ? itemSingers(current) : [];
+  if(who === "1" && sgs[0]) return sgs[0].name;
+  if(who === "2" && sgs[1]) return sgs[1].name;
+  if(who === "both") return "os dois";
+  return "";
+}
+function renderDuetIdState(){
+  var btns = $("duet-id-btns");
+  if(btns) btns.querySelectorAll("[data-duet-who]").forEach(function(b){
+    var active = duetTrack.manualWho === b.getAttribute("data-duet-who");
+    b.classList.toggle("active", active);
+    b.setAttribute("aria-pressed", active ? "true" : "false");
+  });
+  var autoBtn = $("btn-duet-auto");
+  if(autoBtn) autoBtn.classList.toggle("active", !duetTrack.manualWho);
+  var el = $("duet-auto-text");
+  if(!el) return;
+  var auto = duetTrack.autoWho;
+  var autoText = auto === "uncertain"
+    ? "Não deu pra saber"
+    : "Parece: <strong>" + esc(duetWhoLabel(auto)) + "</strong>";
+  el.innerHTML = duetTrack.manualWho
+    ? "Marcado: <strong>" + esc(duetWhoLabel(duetTrack.manualWho)) + "</strong> · " + autoText
+    : autoText;
+}
+function updateDuetAttribution(dt, hasPitch, midi, centroid){
+  if(!duetTrack) resetDuetTrack();
+  if(hasPitch && midi !== null){
+    if(duetTrack.sustainedMidi !== null
+       && Math.abs(midi - duetTrack.sustainedMidi) <= 1.5){
+      duetTrack.sustainedSec += dt;
+      duetTrack.sustainedMidi = duetTrack.sustainedMidi * 0.8 + midi * 0.2;
+    } else {
+      duetTrack.sustainedMidi = midi;
+      duetTrack.sustainedSec = dt;
+    }
+    duetTrack.silenceSec = 0;
+  } else {
+    duetTrack.silenceSec += dt;
+    if(duetTrack.silenceSec > 0.35){
+      duetTrack.sustainedMidi = null;
+      duetTrack.sustainedSec = 0;
+    }
+  }
+  var estimate = estimateDuetVoice(
+    { midi: midi, centroid: centroid, sustainedSec: duetTrack.sustainedSec, voiced: hasPitch },
+    duetRefs);
+  if(estimate.who !== duetTrack.autoWho){
+    duetTrack.autoWho = estimate.who;
+    renderDuetIdState();
+  }
+  if(!hasPitch) return; // participação conta só tempo com voz
+  var who, origin;
+  if(duetTrack.manualWho){ who = duetTrack.manualWho; origin = "manual"; }
+  else { who = estimate.who; origin = who === "uncertain" ? "incerta" : "automatica"; }
+  duetTrack.totals[who] += dt;
+  if(origin === "manual") duetTrack.manualSec += dt; else duetTrack.autoSec += dt;
+  var elapsed = sing ? sing.totalTime : 0;
+  var last = duetTrack.segments[duetTrack.segments.length - 1];
+  if(last && last.who === who && last.origin === origin && elapsed - last.end < 0.6){
+    last.end = elapsed;
+  } else if(duetTrack.segments.length < 400){
+    duetTrack.segments.push({ who: who, origin: origin, start: elapsed, end: elapsed });
+  }
+}
+function duetParticipation(track){
+  track = track || duetTrack;
+  var t = track.totals;
+  var total = t["1"] + t["2"] + t.both + t.uncertain;
+  function pct(sec){ return total > 0 ? Math.round(sec / total * 100) : 0; }
+  var parts = {
+    one: pct(t["1"]), two: pct(t["2"]), both: pct(t.both), uncertain: pct(t.uncertain),
+    oneSec: t["1"], twoSec: t["2"], bothSec: t.both, uncertainSec: t.uncertain,
+    totalSec: total,
+    manualMajority: track.manualSec > track.autoSec && track.manualSec > 0
+  };
+  // Ajusta arredondamento pra somar 100 quando houve voz
+  if(total > 0){
+    var diff = 100 - (parts.one + parts.two + parts.both + parts.uncertain);
+    var biggest = ["one", "two", "both", "uncertain"].reduce(function(a, b){
+      return parts[b] > parts[a] ? b : a;
+    }, "one");
+    parts[biggest] += diff;
+  }
+  return parts;
+}
+
+if(typeof window !== "undefined"){
+  window.KaraokeDuet = {
+    estimateDuetVoice: estimateDuetVoice,
+    duetParticipation: duetParticipation,
+    toggleSingerSelection: toggleSingerSelection,
+    selectionSummary: selectionSummary,
+    itemSingerIds: itemSingerIds,
+    DUET_CFG: DUET_CFG
+  };
+}
 
 /* Início */
 resetScoring();
