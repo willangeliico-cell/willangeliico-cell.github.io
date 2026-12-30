@@ -1057,6 +1057,64 @@ body.reduced-motion .bt-meter-fill{transition:none}
 .prep-panel.bt-on .privacy-note{display:none}
 .prep-panel.bt-on .btn-start{min-height:52px}
 .bt-box .btn-ghost{min-height:44px}
+
+/* ---------- Correções de interface 1280x800 ---------- */
+/* 1) hidden sempre vence display:flex/inline-flex das classes */
+[hidden]{display:none!important}
+/* 5) área de toque mínima da fila */
+.mini-btn{width:44px;height:44px;min-width:44px;min-height:44px}
+/* 2) Preparação: área central rola, rodapé com Começar sempre visível */
+.prep-panel{overflow:hidden}
+.prep-scroll{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:14px;padding-right:4px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.22) transparent}
+.prep-scroll::-webkit-scrollbar{width:6px}
+.prep-scroll::-webkit-scrollbar-thumb{background:rgba(255,255,255,.22);border-radius:999px}
+.prep-foot{flex:none;padding-top:2px}
+.prep-foot .btn-start{margin-top:0}
+.fold-toggle{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:0 4px;font-weight:800;font-size:14.5px;color:var(--text);text-align:left}
+.fold-toggle .fold-arrow{margin-left:auto;color:var(--dim);transition:transform var(--anim-micro) ease;flex:none}
+.fold-toggle[aria-expanded="true"] .fold-arrow{transform:rotate(180deg)}
+.fold-body{display:flex;flex-direction:column;gap:8px}
+.voice-diag .fold-toggle{min-height:36px;font-size:12.5px;color:var(--dim)}
+/* 3) Palco: miolo rola, próxima fila + abrir fila fixos no rodapé do painel */
+.stage-side{overflow:hidden}
+#side-mic,#side-vote{flex:1;min-height:0;overflow-y:auto;padding-right:4px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.22) transparent}
+#side-mic::-webkit-scrollbar,#side-vote::-webkit-scrollbar{width:6px}
+#side-mic::-webkit-scrollbar-thumb,#side-vote::-webkit-scrollbar-thumb{background:rgba(255,255,255,.22);border-radius:999px}
+.stage-side .side-next{margin-top:0;flex:none}
+.stage-side .btn-open-queue{flex:none}
+/* diagnóstico ligado substitui a waveform em vez de empilhar */
+.stage-side.voice-diag-on #wave{display:none}
+.stage-side.voice-diag-on #note-trail{display:none}
+/* 4) Resultado: colunas rolam por dentro, card da nota não encolhe */
+.result-left,.result-right{overflow-y:auto;min-height:0;padding-right:4px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.22) transparent}
+.result-left::-webkit-scrollbar,.result-right::-webkit-scrollbar{width:6px}
+.result-left::-webkit-scrollbar-thumb,.result-right::-webkit-scrollbar-thumb{background:rgba(255,255,255,.22);border-radius:999px}
+.result-left>.card,.result-right>.card,.result-right>.metrics-grid{flex:none}
+.final-card{flex:none;min-height:136px}
+.final-card .final-ring-wrap{flex:none}
+.final-card>div:last-child{min-width:0}
+.result-note{flex:none;padding-bottom:6px}
+/* 6) Instrução da chave da API */
+.api-help{border:1px solid var(--border);background:var(--bg-deep);border-radius:16px;margin-bottom:16px}
+.api-help summary{cursor:pointer;font-weight:800;font-size:15.5px;padding:14px 16px;min-height:52px;display:flex;align-items:center;gap:8px;list-style:none}
+.api-help summary::-webkit-details-marker{display:none}
+.api-help summary .fold-arrow{margin-left:auto;color:var(--dim);transition:transform var(--anim-micro) ease;flex:none}
+.api-help[open ] summary .fold-arrow{transform:rotate(180deg)}
+.api-help-body{padding:0 16px 16px;color:var(--dim);font-size:14.5px;line-height:1.55}
+.api-help-body p{margin-bottom:12px;color:var(--dim)}
+.api-help-body ol{margin:0 0 12px 20px;display:flex;flex-direction:column;gap:7px}
+.api-help-body strong{color:var(--text)}
+.api-help-links{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.api-help-links a{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;border-radius:999px;border:1px solid rgba(47,214,111,.55);color:var(--accent);font-weight:700;text-decoration:none;background:var(--surface)}
+.key-status .key-help-link{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;padding:0 16px;border-radius:999px;border:1px solid rgba(47,214,111,.55);color:var(--accent);font-weight:800;text-decoration:none;background:var(--surface)}
+.notice .notice-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.notice .notice-actions button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--border);background:var(--bg-deep);color:var(--text);font-weight:700;text-decoration:none}
+.notice .notice-actions button.primary{border-color:rgba(47,214,111,.55);color:var(--accent)}
+@media (max-width:1023px){
+  .prep-scroll{overflow:visible}
+  #side-mic,#side-vote{overflow:visible}
+  .result-left,.result-right{overflow:visible}
+}
 </style>
 </head>
 <body data-screen="home">
@@ -1150,6 +1208,7 @@ body.reduced-motion .bt-meter-fill{transition:none}
       <div class="prep-line prep-after" id="prep-after"></div>
     </div>
     <div class="prep-panel">
+      <div class="prep-scroll scroll" id="prep-scroll">
       <button type="button" class="btn-ghost prep-back" id="prep-back">
         <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
         Voltar / trocar música
@@ -1194,15 +1253,20 @@ body.reduced-motion .bt-meter-fill{transition:none}
         </div>
         <button type="button" class="btn-ghost btn-mic-vote" id="prep-mic-vote" hidden>Seguir no modo Votação</button>
         <div class="calib-box" id="calib-box" hidden>
+          <button type="button" class="fold-toggle" data-fold="calib-body" aria-expanded="false">Calibração das vozes<span class="fold-arrow" aria-hidden="true">▾</span></button>
           <div class="calib-status" id="calib-status" role="status"></div>
+          <div class="fold-body" id="calib-body" hidden>
           <div class="calib-actions">
             <button type="button" class="btn-ghost" id="btn-calibrate">Calibrar vozes</button>
             <button type="button" class="btn-ghost" id="btn-calibrate-skip" hidden>Pular calibração</button>
           </div>
           <p class="privacy-note">Só características desta sessão, neste aparelho. Sem áudio gravado ou enviado.</p>
+          </div>
         </div>
         <div class="bt-box" id="prep-bt-box">
+          <button type="button" class="fold-toggle" data-fold="prep-bt-body" aria-expanded="false">Modo Caixa Bluetooth<span class="fold-arrow" aria-hidden="true">▾</span></button>
           <div class="bt-status" id="prep-bt-status" role="status"></div>
+          <div class="fold-body" id="prep-bt-body" hidden>
           <div class="bt-meters" id="prep-bt-meters" hidden>
             <div class="bt-meter-row"><span>Ruído da sala</span><div class="bt-meter"><div class="bt-meter-fill" id="prep-bt-noise-fill"></div><div class="bt-meter-mark" id="prep-bt-noise-mark"></div></div><span class="bt-meter-val" id="prep-bt-noise-val">—</span></div>
             <div class="bt-meter-row"><span>Vazamento da caixa</span><div class="bt-meter"><div class="bt-meter-fill leak" id="prep-bt-leak-fill"></div><div class="bt-meter-mark" id="prep-bt-leak-mark"></div></div><span class="bt-meter-val" id="prep-bt-leak-val">—</span></div>
@@ -1212,11 +1276,14 @@ body.reduced-motion .bt-meter-fill{transition:none}
           <div class="bt-actions">
             <button type="button" class="btn-ghost" id="btn-bt-calibrate-prep">Calibrar caixa</button>
           </div>
+          </div>
         </div>
         <div class="voice-diag" id="prep-voice-diag" hidden aria-label="Diagnóstico de voz">
-          <div class="voice-diag-head"><span>Diagnóstico de voz</span><span class="voice-diag-state" id="prep-diag-state">Instrumental</span></div>
-          <div class="voice-diag-row"><span>Voz cantada</span><div class="bt-meter"><div class="bt-meter-fill" id="prep-diag-prob-fill"></div></div><span class="bt-meter-val" id="prep-diag-prob">0%</span></div>
+          <button type="button" class="fold-toggle" data-fold="prep-diag-body" aria-expanded="false">Diagnóstico de voz<span class="voice-diag-state" id="prep-diag-state">Instrumental</span><span class="fold-arrow" aria-hidden="true">▾</span></button>
+          <div class="fold-body" id="prep-diag-body" hidden>
+          <div class="voice-diag-row"><span>Probabilidade</span><div class="bt-meter"><div class="bt-meter-fill" id="prep-diag-prob-fill"></div></div><span class="bt-meter-val" id="prep-diag-prob">0%</span></div>
           <div class="voice-diag-vals"><span>Instrumental <strong id="prep-diag-leak">—</strong></span><span>Pitch <strong id="prep-diag-pitch">—</strong></span><span>Confiança <strong id="prep-diag-conf">0%</strong></span></div>
+          </div>
         </div>
         <button type="button" class="btn-ghost btn-test" id="btn-test-mic">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg>
@@ -1226,10 +1293,13 @@ body.reduced-motion .bt-meter-fill{transition:none}
       <div class="vote-card-prep" id="prep-vote-card" hidden>
         <p>Sem microfone nesta música: quando ela terminar, <strong>a galera vota de 0 a 10</strong> e a média vira a nota no placar.</p>
       </div>
-      <button type="button" class="btn-start" id="prep-start">
-        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
-        Começar a cantar
-      </button>
+      </div>
+      <div class="prep-foot">
+        <button type="button" class="btn-start" id="prep-start">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+          Começar a cantar
+        </button>
+      </div>
     </div>
   </div>
 </section>
@@ -1331,7 +1401,7 @@ body.reduced-motion .bt-meter-fill{transition:none}
         <div class="bt-stage-note" id="stage-bt-note" hidden></div>
         <div class="voice-diag" id="stage-voice-diag" hidden aria-label="Diagnóstico de voz">
           <div class="voice-diag-head"><span>Diagnóstico de voz</span><span class="voice-diag-state" id="diag-state">Instrumental</span></div>
-          <div class="voice-diag-row"><span>Voz cantada</span><div class="bt-meter"><div class="bt-meter-fill" id="diag-prob-fill"></div></div><span class="bt-meter-val" id="diag-prob">0%</span></div>
+          <div class="voice-diag-row"><span>Probabilidade</span><div class="bt-meter"><div class="bt-meter-fill" id="diag-prob-fill"></div></div><span class="bt-meter-val" id="diag-prob">0%</span></div>
           <div class="voice-diag-vals"><span>Instrumental <strong id="diag-leak">—</strong></span><span>Pitch <strong id="diag-pitch">—</strong></span><span>Confiança <strong id="diag-conf">0%</strong></span></div>
         </div>
       </div>
@@ -1456,6 +1526,29 @@ body.reduced-motion .bt-meter-fill{transition:none}
       <input type="text" id="key-input" class="api-key-mask" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Cola a chave aqui">
     </div>
     <div class="key-status" id="key-status" role="status"></div>
+    <details class="api-help" id="api-key-help">
+      <summary>Como pegar sua chave da API<span class="fold-arrow" aria-hidden="true">▾</span></summary>
+      <div class="api-help-body">
+        <p>A busca de músicas usa a <strong>YouTube Data API v3</strong>. Você cria sua própria chave no Google Cloud e cola aqui. Ela fica guardada somente neste aparelho.</p>
+        <ol>
+          <li>Acesse o Google Cloud Console e entre com sua conta do Google.</li>
+          <li>Crie um projeto novo, por exemplo “Karaokê da Resenha”, ou selecione um projeto que você já tenha.</li>
+          <li>Vá em <strong>APIs e serviços &gt; Biblioteca</strong>.</li>
+          <li>Procure por <strong>YouTube Data API v3</strong> e toque em <strong>Ativar</strong>.</li>
+          <li>Depois vá em <strong>APIs e serviços &gt; Credenciais</strong>.</li>
+          <li>Toque em <strong>Criar credenciais &gt; Chave de API</strong>.</li>
+          <li>Copie a chave criada.</li>
+          <li>Abra a edição dessa chave. Em <strong>Restrições de API</strong>, escolha <strong>Restringir chave</strong> e marque somente <strong>YouTube Data API v3</strong>.</li>
+          <li>Em <strong>Restrições de aplicativo</strong>, deixe <strong>Nenhuma</strong>. Como este app pode rodar como arquivo HTML local no tablet, uma restrição por site pode bloquear a busca neste aparelho.</li>
+          <li>Salve no Google Cloud, volte para cá, cole a chave no campo acima e toque em <strong>Salvar e testar</strong>.</li>
+        </ol>
+        <div class="api-help-links">
+          <a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener noreferrer">Abrir a YouTube Data API v3</a>
+          <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener noreferrer">Abrir Credenciais</a>
+        </div>
+        <p>Não compartilhe sua chave com outras pessoas. A busca tem uma cota diária do Google; se ela acabar, a busca volta depois da renovação da cota. Enquanto isso, você ainda pode colar o link do vídeo direto no app, sem usar a chave.</p>
+      </div>
+    </details>
     <div class="dialog-actions">
       <button class="btn-primary" id="key-save" type="button">Salvar e testar</button>
       <button class="btn-ghost btn-danger-ghost" id="key-remove" type="button">Remover chave</button>
@@ -2751,6 +2844,14 @@ function stripNoise(seg){
     .replace(/\binstrumental\s+com\s+letra\b/gi," ")
     .replace(/\bcom\s+letra\b/gi," ")
     .replace(/\bplayback\b/gi," ")
+    .replace(/\(\s*[-–—|·:,;]*\s*\)/g," ")
+    .replace(/\[\s*[-–—|·:,;]*\s*\]/g," ")
+    .replace(/\{\s*[-–—|·:,;]*\s*\}/g," ")
+    .replace(/\(\s*[-–—|·:,;]+\s*/g,"(")
+    .replace(/\s*[-–—|·:,;]+\s*\)/g,")")
+    .replace(/\[\s*[-–—|·:,;]+\s*/g,"[")
+    .replace(/\s*[-–—|·:,;]+\s*\]/g,"]")
+    .replace(/\s+[-–—|·]\s*(?=$|[-–—|·])/g," ")
     .replace(/\s{2,}/g," ")
     .replace(/^[\s\-–—|·:]+|[\s\-–—|·:]+$/g,"")
     .trim();
@@ -2922,15 +3023,34 @@ function renderMain(){
   var notice = $("main-notice"), content = $("main-content");
   notice.innerHTML = "";
   if(!getApiKey() && view.mode === "home"){
-    notice.innerHTML = '<div class="notice">Pra buscar músicas, cola sua chave da API do YouTube em '
-      + '<button type="button" id="notice-settings">Ajustes</button>. Sem chave, dá pra '
-      + '<button type="button" id="notice-link">colar o link do vídeo</button> direto.</div>';
-    $("notice-settings").addEventListener("click", openSettings);
-    $("notice-link").addEventListener("click", openLinkDialog);
+    notice.innerHTML = '<div class="notice">Pra buscar músicas, cola sua chave da API do YouTube em Ajustes. '
+      + 'Sem chave, dá pra colar o link do vídeo direto.'
+      + '<div class="notice-actions">'
+      + '<button type="button" class="primary" id="notice-api-help">Como pegar a chave</button>'
+      + '<button type="button" id="notice-settings">Abrir Ajustes</button>'
+      + '<button type="button" id="notice-link">Colar link do vídeo</button>'
+      + '</div></div>';
   }
   if(view.error){
-    notice.innerHTML += '<div class="notice error" role="alert">' + esc(view.error) + '</div>';
+    var keyError = /chave|api key|youtube data api|restri|google cloud|api_key|service_disabled|accessnotconfigured/i.test(view.error);
+    notice.innerHTML += '<div class="notice error" role="alert">' + esc(view.error)
+      + (keyError
+        ? '<div class="notice-actions"><button type="button" class="primary" id="notice-key-help">Ver instrução da chave</button></div>'
+        : '')
+      + '</div>';
   }
+  var noticeHelp = $("notice-api-help");
+  if(noticeHelp) noticeHelp.addEventListener("click", function(){
+    openSettings({expandApiHelp:true});
+  });
+  var noticeKeyHelp = $("notice-key-help");
+  if(noticeKeyHelp) noticeKeyHelp.addEventListener("click", function(){
+    openSettings({expandApiHelp:true});
+  });
+  var noticeSettings = $("notice-settings");
+  if(noticeSettings) noticeSettings.addEventListener("click", function(){ openSettings(); });
+  var noticeLink = $("notice-link");
+  if(noticeLink) noticeLink.addEventListener("click", openLinkDialog);
 
   if(view.mode === "results"){
     var html = '<div class="section-head"><h2>Resultados para “' + esc(view.query) + '”</h2>'
@@ -3052,9 +3172,7 @@ function renderQueue(){
     panel.innerHTML = '<div class="empty-state"><span class="float-slow">' + IC.mic + '</span>'
       + '<span>Fila vazia por enquanto. Busca uma música e põe na fila.</span></div>';
   } else {
-    panel.innerHTML = '<button type="button" class="btn-primary queue-call" id="queue-call-next">'
-      + IC.play + 'Chamar próximo</button>' + items;
-    $("queue-call-next").addEventListener("click", callNextFromQueue);
+    panel.innerHTML = items;
     bindQueueActions(panel);
   }
   var freeCall = $("stage-free-call"), freeText = $("stage-free-text");
@@ -3257,7 +3375,7 @@ function doSearch(query){
   if(!getApiKey()){
     view = {mode:"results", query:query, results:[], searching:false,
       error:"Pra buscar, cola sua chave da API do YouTube em Ajustes (botão no topo). Sem chave, usa o botão de link pra colar o vídeo direto."};
-    renderMain(); openSettings();
+    renderMain(); openSettings({expandApiHelp:true});
     return;
   }
   view = {mode:"results", query:query, results:[], searching:true, error:""};
@@ -3642,6 +3760,8 @@ function renderPrepMode(){
   prevPrepMode = prepMode;
   $("prep-mic-card").hidden = prepMode !== "mic";
   renderBtPrep();
+  if(typeof renderVoiceDiag === "function")
+    renderVoiceDiag(voiceDetector.last());
   $("prep-vote-card").hidden = prepMode !== "vote";
   renderCalibrationBox();
   if(prepMode === "vote" && mic.on && mic.purpose === "test"){
@@ -3702,6 +3822,8 @@ function beginPerformance(item, mode){
   $("menu-youtube").href = "https://www.youtube.com/watch?v=" + item.videoId;
   $("side-mic").hidden = mode !== "mic";
   $("side-vote").hidden = mode !== "vote";
+  if(typeof renderVoiceDiag === "function")
+    renderVoiceDiag(voiceDetector.last());
   setupDuetStage(item, mode);
   resetScoring();
   renderQueue();
@@ -5056,7 +5178,7 @@ function noteMapSvg(segments, uncertainSpans, totalSec){
   var W = 640, H = 150, padL = 44, padR = 10, padT = 10, padB = 20;
   function x(t){ return padL + (t / total) * (W - padL - padR); }
   function y(m){ return padT + (hi - m) / (hi - lo) * (H - padT - padB); }
-  var rowH = Math.max(5, (H - padT - padB) / (hi - lo) * 0.82);
+  var rowH = Math.max(8, (H - padT - padB) / (hi - lo) * 0.82);
   var out = '<svg class="note-map" viewBox="0 0 ' + W + ' ' + H
     + '" role="img" aria-label="Mapa das notas cantadas ao longo da música">';
   for(var m = lo; m <= hi; m++){
@@ -5072,7 +5194,7 @@ function noteMapSvg(segments, uncertainSpans, totalSec){
   spans.forEach(function(s){
     var yy = s.midi != null ? y(s.midi) : H - padB - rowH / 2;
     out += '<rect x="' + x(s.start) + '" y="' + (yy - rowH / 2)
-      + '" width="' + Math.max(3, x(s.end) - x(s.start))
+      + '" width="' + Math.max(8, x(s.end) - x(s.start))
       + '" height="' + rowH + '" rx="3" class="note-map-uncertain"><title>'
       + 'Trecho incerto · ' + Math.round(s.duration * 10) / 10 + 's</title></rect>';
   });
@@ -5080,7 +5202,7 @@ function noteMapSvg(segments, uncertainSpans, totalSec){
     var cls = s.uncertain ? "note-map-uncertain"
       : Math.abs(s.meanCents) <= 18 ? "note-map-good" : "note-map-off";
     out += '<rect x="' + x(s.start) + '" y="' + (y(s.midi) - rowH / 2)
-      + '" width="' + Math.max(3, x(s.end) - x(s.start))
+      + '" width="' + Math.max(8, x(s.end) - x(s.start))
       + '" height="' + rowH + '" rx="3" class="' + cls + '"><title>'
       + esc(s.note) + ' · ' + Math.round(s.duration * 10) / 10 + 's · desvio '
       + (s.meanCents > 0 ? "+" : "") + s.meanCents + ' cents · '
@@ -6271,7 +6393,18 @@ document.addEventListener("keydown", function(ev){
 });
 
 /* Ajustes */
-function openSettings(){
+function expandApiKeyHelp(scroll){
+  var help = $("api-key-help");
+  if(!help) return;
+  help.open = true;
+  if(scroll){
+    setTimeout(function(){
+      try{ help.scrollIntoView({block:"start", behavior:"smooth"}); }catch(e){ help.scrollIntoView(); }
+    }, 80);
+  }
+}
+function openSettings(opts){
+  var expandHelp = !!(opts && opts.expandApiHelp);
   renderBtSettings();
   $("opt-filter").checked = state.filter;
   $("opt-reduce-motion").checked = !!state.reduceMotion;
@@ -6286,7 +6419,10 @@ function openSettings(){
   st.textContent = getApiKey()
     ? "Busca do YouTube ativa neste aparelho. Pra trocar, cola a nova chave e salva."
     : "Nenhuma chave salva ainda — a busca precisa dela (colar link funciona sem).";
+  var help = $("api-key-help");
+  if(help) help.open = expandHelp || !getApiKey();
   openOverlay("ov-settings");
+  if(expandHelp) expandApiKeyHelp(true);
 }
 $("btn-settings").addEventListener("click", openSettings);
 $("opt-filter").addEventListener("change", function(){
@@ -6335,12 +6471,16 @@ $("key-save").addEventListener("click", function(){
     .then(function(){
       st.className = "key-status on ok";
       st.textContent = "Chave funcionando! A busca está ativa neste aparelho.";
+      var helpOk = $("api-key-help"); if(helpOk) helpOk.open = false;
       toast("Chave salva e funcionando!", "success");
       renderMain();
     })
     .catch(function(e){
       st.className = "key-status on err";
-      st.textContent = e.message;
+      st.innerHTML = esc(e.message)
+        + '<br><button type="button" class="key-help-link" id="key-help-link">Ver instrução da chave</button>';
+      var link = $("key-help-link");
+      if(link) link.addEventListener("click", function(){ expandApiKeyHelp(true); });
     });
 });
 $("key-remove").addEventListener("click", function(){
@@ -6349,6 +6489,7 @@ $("key-remove").addEventListener("click", function(){
   var st = $("key-status");
   st.className = "key-status on";
   st.textContent = "Chave removida deste aparelho. Colar link continua funcionando.";
+  expandApiKeyHelp(false);
   renderMain();
 });
 $("btn-download").addEventListener("click", function(){
@@ -7206,6 +7347,20 @@ if(typeof window !== "undefined"){
 resetScoring();
 updatePauseBtn();
 renderAll();
+</script>
+
+<script>
+"use strict";
+/* Blocos recolhíveis da preparação: status sempre visível, detalhe sob demanda. */
+document.querySelectorAll("[data-fold]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var body = document.getElementById(btn.getAttribute("data-fold"));
+    if(!body) return;
+    var open = body.hidden;
+    body.hidden = !open;
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+});
 </script>
 </body>
 </html>
