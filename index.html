@@ -981,6 +981,55 @@ body.reduced-motion #screen-result.revealing .final-sub{opacity:1;transform:none
   .tab-indicator,.mode-indicator{transition:none}
 }
 
+
+/* Modo Caixa Bluetooth */
+.bt-box{border-top:1px solid var(--border);padding-top:10px;display:flex;flex-direction:column;gap:8px}
+.bt-status{color:var(--dim);font-size:13.5px;line-height:1.45}
+.bt-status.ok{color:var(--accent)} .bt-status.warn{color:var(--select)}
+.bt-actions{display:flex;gap:8px;flex-wrap:wrap}
+.bt-meters{display:flex;flex-direction:column;gap:7px}
+.bt-meter-row{display:grid;grid-template-columns:118px 1fr 52px;align-items:center;gap:8px;font-size:12.5px;color:var(--dim)}
+.bt-meter{height:10px;background:var(--surface-2);border-radius:999px;position:relative;overflow:visible}
+.bt-meter-fill{height:100%;width:0;border-radius:999px;background:var(--dim);transition:width .12s linear}
+.bt-meter-fill.leak{background:var(--select)} .bt-meter-fill.voice{background:var(--accent)}
+.bt-meter-mark{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--text);border-radius:2px}
+.bt-meter-val{text-align:right;font-variant-numeric:tabular-nums}
+.bt-guidance{border:1px solid var(--border);background:var(--bg-deep);border-radius:12px;padding:9px 12px;font-size:14px;line-height:1.4}
+.bt-guidance.ok{border-color:rgba(47,214,111,.55);color:var(--accent)}
+.bt-guidance.warn{border-color:rgba(242,179,61,.55);color:var(--select)}
+.bt-stage-note{margin-top:10px;font-size:12.5px;color:var(--dim);line-height:1.4}
+.bt-stage-note strong{color:var(--select)}
+.bt-sync-row{display:flex;align-items:center;gap:12px;background:var(--bg-deep);border:1px solid var(--border);border-radius:14px;padding:12px 16px;margin-bottom:16px}
+.bt-sync-row input[type="range"]{flex:1;accent-color:var(--accent);min-height:32px}
+.bt-sync-val{font-weight:800;min-width:76px;text-align:right;font-variant-numeric:tabular-nums}
+.bt-proc-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.bt-proc-row .btn-ghost.active{border-color:var(--accent);color:var(--accent)}
+.bt-steps{display:flex;gap:6px;margin:10px 0}
+.bt-step{flex:1;text-align:center;font-size:12px;color:var(--dim);border:1px solid var(--border);border-radius:999px;padding:6px 4px}
+.bt-step.active{border-color:var(--select);color:var(--select);font-weight:800}
+.bt-step.done{border-color:rgba(47,214,111,.55);color:var(--accent)}
+.bt-count{font-size:40px;font-weight:900;text-align:center;color:var(--accent);line-height:1.1}
+.bt-progress{height:8px;background:var(--surface-2);border-radius:999px;overflow:hidden;margin:8px 0 14px}
+.bt-progress-fill{height:100%;width:0;background:var(--accent)}
+@media (prefers-reduced-motion:reduce){.bt-meter-fill{transition:none}}
+body.reduced-motion .bt-meter-fill{transition:none}
+
+/* Preparação compacta com a caixa ligada: cabe em 1280x800 sem rolar */
+.prep-panel.bt-on{gap:9px;padding:16px 18px}
+.prep-panel.bt-on .mode-opt{min-height:76px;padding:9px 12px}
+.prep-panel.bt-on .mode-desc{display:none}
+.prep-panel.bt-on .mic-card{gap:7px;padding:10px 12px}
+.prep-panel.bt-on .mic-card .help-text{display:none}
+.prep-panel.bt-on .bt-box{gap:6px;padding-top:7px}
+.prep-panel.bt-on .bt-meters{gap:4px}
+.prep-panel.bt-on .bt-meter-row{grid-template-columns:104px 1fr 44px;font-size:11.5px}
+.prep-panel.bt-on .bt-guidance{padding:6px 9px;font-size:12.5px}
+.prep-panel.bt-on .btn-test,.prep-panel.bt-on #btn-bt-calibrate-prep{min-height:42px}
+.prep-panel.bt-on .calib-box{gap:5px;padding-top:6px}
+.prep-panel.bt-on .calib-status{font-size:12.5px;line-height:1.35}
+.prep-panel.bt-on .privacy-note{display:none}
+.prep-panel.bt-on .btn-start{min-height:52px}
+.bt-box .btn-ghost{min-height:44px}
 </style>
 </head>
 <body data-screen="home">
@@ -1114,7 +1163,7 @@ body.reduced-motion #screen-result.revealing .final-sub{opacity:1;transform:none
         <div class="help-text">A nota vem da presença e da variação da sua voz, sem melodia de referência. Silêncio não pontua — canta perto do tablet.</div>
         <div>
           <div class="meter" aria-hidden="true"><div class="meter-fill" id="prep-meter-fill"></div><div class="meter-min"></div></div>
-          <div class="meter-label">mínimo pra pontuar</div>
+          <div class="meter-label" id="prep-meter-label">mínimo pra pontuar</div>
         </div>
         <button type="button" class="btn-ghost btn-mic-vote" id="prep-mic-vote" hidden>Seguir no modo Votação</button>
         <div class="calib-box" id="calib-box" hidden>
@@ -1124,6 +1173,18 @@ body.reduced-motion #screen-result.revealing .final-sub{opacity:1;transform:none
             <button type="button" class="btn-ghost" id="btn-calibrate-skip" hidden>Pular calibração</button>
           </div>
           <p class="privacy-note">Só características desta sessão, neste aparelho. Sem áudio gravado ou enviado.</p>
+        </div>
+        <div class="bt-box" id="prep-bt-box">
+          <div class="bt-status" id="prep-bt-status" role="status"></div>
+          <div class="bt-meters" id="prep-bt-meters" hidden>
+            <div class="bt-meter-row"><span>Ruído da sala</span><div class="bt-meter"><div class="bt-meter-fill" id="prep-bt-noise-fill"></div><div class="bt-meter-mark" id="prep-bt-noise-mark"></div></div><span class="bt-meter-val" id="prep-bt-noise-val">—</span></div>
+            <div class="bt-meter-row"><span>Vazamento da caixa</span><div class="bt-meter"><div class="bt-meter-fill leak" id="prep-bt-leak-fill"></div><div class="bt-meter-mark" id="prep-bt-leak-mark"></div></div><span class="bt-meter-val" id="prep-bt-leak-val">—</span></div>
+            <div class="bt-meter-row"><span>Voz detectada</span><div class="bt-meter"><div class="bt-meter-fill voice" id="prep-bt-voice-fill"></div><div class="bt-meter-mark" id="prep-bt-voice-mark"></div></div><span class="bt-meter-val" id="prep-bt-voice-val">—</span></div>
+          </div>
+          <div class="bt-guidance" id="prep-bt-guidance" hidden></div>
+          <div class="bt-actions">
+            <button type="button" class="btn-ghost" id="btn-bt-calibrate-prep">Calibrar caixa</button>
+          </div>
         </div>
         <button type="button" class="btn-ghost btn-test" id="btn-test-mic">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg>
@@ -1233,8 +1294,9 @@ body.reduced-motion #screen-result.revealing .final-sub{opacity:1;transform:none
         <div style="margin-top:12px">
           <div class="side-label" style="margin-bottom:8px">Volume da voz</div>
           <div class="meter" aria-hidden="true"><div class="meter-fill" id="stage-meter-fill"></div><div class="meter-min"></div></div>
-          <div class="meter-label">mínimo pra pontuar</div>
+          <div class="meter-label" id="stage-meter-label">mínimo pra pontuar</div>
         </div>
+        <div class="bt-stage-note" id="stage-bt-note" hidden></div>
       </div>
       <div id="side-vote" class="side-vote" hidden>
         <div class="side-label">Modo Votação</div>
@@ -1307,6 +1369,43 @@ body.reduced-motion #screen-result.revealing .final-sub{opacity:1;transform:none
       <input type="checkbox" id="opt-reduce-motion">
       <span><strong>Reduzir animações</strong> — sem confete, luzes ambientes nem contagem longa da nota; só transições curtas. <span id="reduce-motion-hint"></span></span>
     </label>
+    <div class="panel-title">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10-5 5V2l5 5L7 17"/></svg>
+      Caixa Bluetooth
+    </div>
+    <p>Pra quando o instrumental sai numa caixa Bluetooth com microfones próprios e o tablet capta as vozes misturadas ao som da sala. A pontuação passa a exigir voz claramente acima do vazamento da caixa.</p>
+    <label class="switch-row">
+      <input type="checkbox" id="opt-bt">
+      <span><strong>Modo Caixa Bluetooth</strong> — limiar dinâmico de voz, gate de eco e identificação do dueto mais rigorosa.</span>
+    </label>
+    <div class="bt-status" id="bt-settings-status" role="status" style="margin-bottom:12px"></div>
+    <div class="bt-meters" id="bt-settings-meters" hidden style="margin-bottom:12px">
+      <div class="bt-meter-row"><span>Ruído da sala</span><div class="bt-meter"><div class="bt-meter-fill" id="set-bt-noise-fill"></div><div class="bt-meter-mark" id="set-bt-noise-mark"></div></div><span class="bt-meter-val" id="set-bt-noise-val">—</span></div>
+      <div class="bt-meter-row"><span>Vazamento da caixa</span><div class="bt-meter"><div class="bt-meter-fill leak" id="set-bt-leak-fill"></div><div class="bt-meter-mark" id="set-bt-leak-mark"></div></div><span class="bt-meter-val" id="set-bt-leak-val">—</span></div>
+      <div class="bt-meter-row"><span>Voz de referência</span><div class="bt-meter"><div class="bt-meter-fill voice" id="set-bt-voice-fill"></div><div class="bt-meter-mark" id="set-bt-voice-mark"></div></div><span class="bt-meter-val" id="set-bt-voice-val">—</span></div>
+    </div>
+    <div class="bt-guidance" id="bt-settings-guidance" hidden style="margin-bottom:12px"></div>
+    <div class="field">
+      <label for="opt-bt-sync">Sincronia do Bluetooth</label>
+      <div class="bt-sync-row" style="margin-bottom:6px">
+        <input type="range" id="opt-bt-sync" min="0" max="500" step="10" value="0" aria-label="Sincronia do Bluetooth em milissegundos">
+        <span class="bt-sync-val" id="opt-bt-sync-val">0 ms</span>
+      </div>
+      <p style="margin-bottom:0">Compensa o atraso da caixa nos registros de pontuação e nas animações do painel. Não altera o player oficial do YouTube.</p>
+    </div>
+    <div class="field">
+      <label>Processamento do microfone</label>
+      <div class="bt-proc-row" role="radiogroup" aria-label="Processamento do microfone">
+        <button type="button" class="btn-ghost" id="bt-proc-off" role="radio" aria-checked="true">Desligado (recomendado)</button>
+        <button type="button" class="btn-ghost" id="bt-proc-on" role="radio" aria-checked="false">Ligado</button>
+      </div>
+      <p style="margin-bottom:8px">Desligado tenta remover cancelamento de eco, supressão de ruído e ganho automático, que distorcem a análise. Compare os dois na calibração da caixa e fique com o que captar melhor.</p>
+      <div class="bt-status" id="bt-proc-status" role="status"></div>
+    </div>
+    <div class="dialog-actions" style="margin-bottom:16px">
+      <button class="btn-ghost" id="btn-bt-calibrate-settings" type="button">Calibrar caixa</button>
+      <button class="btn-ghost btn-danger-ghost" id="btn-bt-clear-profile" type="button">Apagar calibração</button>
+    </div>
     <div class="field">
       <label for="key-input">Chave da API do YouTube</label>
       <input type="text" id="key-input" class="api-key-mask" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Cola a chave aqui">
@@ -1460,6 +1559,43 @@ body.reduced-motion #screen-result.revealing .final-sub{opacity:1;transform:none
       <button class="btn-primary" id="btn-photo-use" type="button">Usar esta foto</button>
       <button class="btn-ghost" id="btn-photo-retake" type="button" hidden>Tirar outra</button>
       <button class="btn-ghost" id="btn-photo-cancel" type="button">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- Calibração da caixa Bluetooth -->
+<div class="overlay" id="ov-bt-cal" role="dialog" aria-modal="true" aria-labelledby="bt-cal-title">
+  <div class="dialog">
+    <h2 id="bt-cal-title"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10-5 5V2l5 5L7 17"/></svg>Calibrar caixa Bluetooth</h2>
+    <p>Três medições rápidas com o microfone do tablet, no volume da festa. Só números resumidos ficam salvos neste aparelho — nenhum áudio é gravado ou enviado.</p>
+    <div class="bt-steps" id="bt-cal-steps" aria-hidden="true">
+      <span class="bt-step" data-bt-step="noise">1 · Silêncio</span>
+      <span class="bt-step" data-bt-step="leak">2 · Caixa tocando</span>
+      <span class="bt-step" data-bt-step="voice">3 · Voz</span>
+    </div>
+    <div class="bt-status" id="bt-cal-instruction" role="status" style="font-size:15px;color:var(--text)"></div>
+    <div class="bt-count" id="bt-cal-count" aria-hidden="true"></div>
+    <div class="bt-progress" aria-hidden="true"><div class="bt-progress-fill" id="bt-cal-progress"></div></div>
+    <div class="bt-meters" style="margin-bottom:12px">
+      <div class="bt-meter-row"><span>Ruído da sala</span><div class="bt-meter"><div class="bt-meter-fill" id="cal-bt-noise-fill"></div><div class="bt-meter-mark" id="cal-bt-noise-mark"></div></div><span class="bt-meter-val" id="cal-bt-noise-val">—</span></div>
+      <div class="bt-meter-row"><span>Vazamento da caixa</span><div class="bt-meter"><div class="bt-meter-fill leak" id="cal-bt-leak-fill"></div><div class="bt-meter-mark" id="cal-bt-leak-mark"></div></div><span class="bt-meter-val" id="cal-bt-leak-val">—</span></div>
+      <div class="bt-meter-row"><span>Voz detectada</span><div class="bt-meter"><div class="bt-meter-fill voice" id="cal-bt-voice-fill"></div><div class="bt-meter-mark" id="cal-bt-voice-mark"></div></div><span class="bt-meter-val" id="cal-bt-voice-val">—</span></div>
+    </div>
+    <div class="bt-guidance" id="bt-cal-guidance" hidden style="margin-bottom:12px"></div>
+    <div class="field" style="margin-bottom:8px">
+      <label>Comparar processamento do microfone</label>
+      <div class="bt-proc-row">
+        <button type="button" class="btn-ghost" id="bt-cal-proc-off">Desligado</button>
+        <button type="button" class="btn-ghost" id="bt-cal-proc-on">Ligado</button>
+        <button type="button" class="btn-ghost" id="bt-cal-proc-measure">Medir nível atual</button>
+      </div>
+      <div class="bt-status" id="bt-cal-proc-status" role="status"></div>
+    </div>
+    <div class="dialog-actions">
+      <button class="btn-primary" id="bt-cal-start" type="button">Começar</button>
+      <button class="btn-ghost" id="bt-cal-skip" type="button" hidden>Pular esta etapa</button>
+      <button class="btn-ghost" id="bt-cal-cancel" type="button">Cancelar</button>
     </div>
   </div>
 </div>
@@ -2348,7 +2484,13 @@ function defaultState(){
     voiceHistory:{},   // singerId -> [resumos de performance p/ tipo vocal, sem áudio]
     mode:"mic",        // último modo de pontuação escolhido: "mic" | "vote"
     filter:true,
-    reduceMotion:false // opção "Reduzir animações" dos Ajustes
+    reduceMotion:false, // opção "Reduzir animações" dos Ajustes
+    bluetooth:{         // Modo Caixa Bluetooth (desligado por padrão)
+      enabled:false,
+      syncMs:0,         // sincronia manual 0–500 ms
+      processing:"off", // "off" = sem cancelamento/supressão/ganho; "on" = com
+      profile:null      // {noiseRms, leakRms, voiceRms, voices:{}, thresholdRms, at}
+    }
   };
 }
 function loadState(){
@@ -2369,6 +2511,7 @@ function loadState(){
     });
     if(typeof s.filter !== "boolean") s.filter = true;
     if(typeof s.reduceMotion !== "boolean") s.reduceMotion = false;
+    s.bluetooth = normalizeBluetooth(s.bluetooth);
     // Migração: seleção antiga (um cantor) -> lista de 1 ou 2 (dueto)
     var validIds = {};
     s.singers.forEach(function(x){ validIds[x.id] = 1; });
@@ -3403,6 +3546,7 @@ function renderPrepMode(){
   });
   prevPrepMode = prepMode;
   $("prep-mic-card").hidden = prepMode !== "mic";
+  renderBtPrep();
   $("prep-vote-card").hidden = prepMode !== "vote";
   renderCalibrationBox();
   if(prepMode === "vote" && mic.on && mic.purpose === "test"){
@@ -3570,6 +3714,662 @@ document.addEventListener("click", function(ev){
   if(menu.classList.contains("on") && !menu.contains(ev.target)) closeStageMenu();
 });
 
+/* ---------- Modo Caixa Bluetooth ----------
+   Setup: instrumental numa caixa Bluetooth com microfones próprios; o tablet
+   capta pelo microfone interno as vozes misturadas ao som ambiente da caixa.
+   Sem canais separados: a pontuação exige energia claramente acima do
+   vazamento medido + pitch confiável. Fora do modo, nada muda. */
+var BT_CFG = {
+  BASE_RMS: 0.012,              // limiar fixo atual, fora do modo
+  DEFAULT_THRESHOLD_RMS: 0.03,  // limiar conservador sem calibração
+  LEAK_MARGIN_DB: 6,            // voz precisa estar ~6 dB acima do vazamento (x2)
+  NOISE_MARGIN_DB: 10,          // e ~10 dB acima do ruído da sala (x3,16)
+  MIN_THRESHOLD_RMS: 0.018,
+  MAX_THRESHOLD_RMS: 0.30,
+  PITCH_CLARITY_MIN: 0.55,      // clareza mínima do pico de autocorrelação
+  GOOD_RATIO: 2.5,              // voz/vazamento p/ "captação boa" (~8 dB)
+  LEAK_HIGH_RMS: 0.07,          // vazamento absoluto alto -> "abaixe a caixa"
+  NOISE_SEC: 3, LEAK_SEC: 5, VOICE_SEC: 3,
+  ECHO_DROP_FRACTION: 0.38,     // queda abaixo de 38% do pico recente...
+  ECHO_RECOVER_FRACTION: 0.62,  // ...volta a pontuar acima de 62% do pico
+  ECHO_SUPPRESS_SEC: 0.9,       // janela de supressão da cauda do eco
+  ECHO_DROP_WINDOW_SEC: 0.35,   // a queda precisa ser brusca
+  ECHO_MIN_PEAK_MULT: 1.8       // só arma o gate após frase forte vs limiar
+};
+/* Identificação do dueto mais rigorosa com a caixa: individual só com
+   confiança alta; dúvida/sobreposição vira "os dois" ou incerto. */
+var BT_DUET_CFG = {
+  MIN_SUSTAIN_SEC: 0.8,
+  CONF_MIN: 0.78,
+  MARGIN_MIN: 0.28,
+  BOTH_SCORE_MIN: 0.82
+};
+function normalizeBluetooth(bt){
+  var out = { enabled:false, syncMs:0, processing:"off", profile:null };
+  if(!bt || typeof bt !== "object") return out;
+  out.enabled = bt.enabled === true;
+  var sync = Number(bt.syncMs);
+  out.syncMs = isFinite(sync) ? Math.max(0, Math.min(500, Math.round(sync))) : 0;
+  out.processing = bt.processing === "on" ? "on" : "off";
+  var p = bt.profile;
+  if(p && typeof p === "object"
+     && isFinite(Number(p.noiseRms)) && isFinite(Number(p.leakRms))){
+    var voices = {};
+    if(p.voices && typeof p.voices === "object"){
+      Object.keys(p.voices).forEach(function(k){
+        var v = Number(p.voices[k]);
+        if(isFinite(v) && v >= 0) voices[k] = v;
+      });
+    }
+    out.profile = {
+      noiseRms: Math.max(0, Number(p.noiseRms) || 0),
+      leakRms: Math.max(0, Number(p.leakRms) || 0),
+      voiceRms: Math.max(0, Number(p.voiceRms) || 0),
+      voices: voices,
+      thresholdRms: 0,
+      at: typeof p.at === "string" ? p.at : ""
+    };
+    out.profile.thresholdRms = btThresholdFor(
+      out.profile.noiseRms, out.profile.leakRms);
+  }
+  return out;
+}
+function btState(){
+  if(!state.bluetooth) state.bluetooth = normalizeBluetooth(null);
+  return state.bluetooth;
+}
+function btEnabled(){ return !!btState().enabled; }
+function btProfile(){ return btState().profile || null; }
+function btThresholdFor(noiseRms, leakRms){
+  var byLeak = (leakRms || 0) * Math.pow(10, BT_CFG.LEAK_MARGIN_DB / 20);
+  var byNoise = (noiseRms || 0) * Math.pow(10, BT_CFG.NOISE_MARGIN_DB / 20);
+  var t = Math.max(BT_CFG.MIN_THRESHOLD_RMS, byLeak, byNoise);
+  return Math.min(BT_CFG.MAX_THRESHOLD_RMS, t);
+}
+function btThreshold(){
+  var p = btProfile();
+  return p ? btThresholdFor(p.noiseRms, p.leakRms)
+           : BT_CFG.DEFAULT_THRESHOLD_RMS;
+}
+function btGuidance(noiseRms, leakRms, voiceRms){
+  if(!voiceRms || voiceRms <= 0){
+    return { key:"sem-voz", cls:"warn",
+      text:"Sem voz de referência medida ainda — calibra a caixa pra orientar a captação." };
+  }
+  var ratio = voiceRms / Math.max(0.0001, leakRms || 0);
+  if(ratio >= BT_CFG.GOOD_RATIO){
+    return { key:"boa", cls:"ok",
+      text:"Captação boa: a voz chega claramente acima do vazamento da caixa." };
+  }
+  if((leakRms || 0) >= BT_CFG.LEAK_HIGH_RMS){
+    return { key:"abaixar", cls:"warn",
+      text:"Abaixe a caixa: o vazamento do instrumental tá perto demais do nível da voz." };
+  }
+  return { key:"aproximar", cls:"warn",
+    text:"Aproxime o tablet dos cantores: a voz tá fraca perto do vazamento da caixa." };
+}
+function btLevelFromSamples(samples, pct){
+  if(!samples || !samples.length) return 0;
+  var sorted = samples.slice().sort(function(a, b){ return a - b; });
+  var i = Math.min(sorted.length - 1,
+    Math.max(0, Math.floor((pct == null ? 0.75 : pct) * sorted.length)));
+  return sorted[i];
+}
+/* Quadro só pontua no Modo Caixa com energia acima do limiar dinâmico
+   E pitch confiável. Fora do modo, devolve a detecção atual. */
+function btFrameVoiced(res, rawHasPitch){
+  if(!btEnabled()) return !!rawHasPitch;
+  if(!rawHasPitch || !res) return false;
+  return res.rms >= btThreshold()
+    && (res.clarity || 0) >= BT_CFG.PITCH_CLARITY_MIN;
+}
+/* Gate da cauda do eco: após uma frase forte, se a energia despenca de
+   repente, repetições fracas do eco não pontuam por uma janela curta.
+   Nota sustentada em volume estável não dispara o gate. */
+function createEchoGate(cfg){
+  cfg = cfg || BT_CFG;
+  var peak = 0, lastStrongAt = -10, suppressUntil = -1;
+  return {
+    reset: function(){ peak = 0; lastStrongAt = -10; suppressUntil = -1; },
+    update: function(rms, threshold, nowSec){
+      if(nowSec <= suppressUntil){
+        if(rms >= threshold && peak > 0
+           && rms >= peak * cfg.ECHO_RECOVER_FRACTION){
+          suppressUntil = -1; peak = rms; lastStrongAt = nowSec;
+          return false;
+        }
+        return rms >= threshold;
+      }
+      if(rms >= threshold && rms > peak) peak = rms;
+      if(peak > 0 && rms >= peak * 0.8) lastStrongAt = nowSec;
+      if(peak >= threshold * cfg.ECHO_MIN_PEAK_MULT
+         && rms >= threshold
+         && rms < peak * cfg.ECHO_DROP_FRACTION
+         && nowSec - lastStrongAt <= cfg.ECHO_DROP_WINDOW_SEC){
+        suppressUntil = nowSec + cfg.ECHO_SUPPRESS_SEC;
+        return true;
+      }
+      return false;
+    }
+  };
+}
+var btEchoGate = createEchoGate();
+var btSyncTimers = [];
+function btSyncMs(){ return btEnabled() ? btState().syncMs : 0; }
+function btAdjustedTime(sec){
+  return Math.max(0, (sec || 0) - btSyncMs() / 1000);
+}
+/* Atraso visual correspondente à sincronia: nota/marcos/brilho do painel
+   acompanham o atraso da caixa. O player oficial não é tocado. */
+function btDelayVisual(fn){
+  var ms = btSyncMs();
+  if(!ms){ fn(); return; }
+  var t = setTimeout(fn, ms);
+  btSyncTimers.push(t);
+  if(btSyncTimers.length > 240) btSyncTimers = btSyncTimers.slice(-120);
+}
+function clearBtSyncTimers(){
+  btSyncTimers.forEach(function(t){ clearTimeout(t); });
+  btSyncTimers = [];
+}
+function btFmtLevel(rms){
+  if(rms == null || !isFinite(rms)) return "—";
+  return Math.round(levelFromRms(rms) * 100) + "%";
+}
+function renderBtMeters(prefix, values, threshold){
+  var markPct = Math.round(levelFromRms(threshold) * 100) + "%";
+  ["noise", "leak", "voice"].forEach(function(key){
+    var fill = $(prefix + "-bt-" + key + "-fill");
+    var mark = $(prefix + "-bt-" + key + "-mark");
+    var val = $(prefix + "-bt-" + key + "-val");
+    var rms = values ? values[key] : null;
+    if(fill) fill.style.width =
+      (rms == null ? 0 : Math.round(levelFromRms(rms) * 100)) + "%";
+    if(mark) mark.style.left = markPct;
+    if(val) val.textContent = btFmtLevel(rms);
+  });
+}
+function btProfileValues(liveVoiceRms){
+  var p = btProfile();
+  return {
+    noise: p ? p.noiseRms : null,
+    leak: p ? p.leakRms : null,
+    voice: liveVoiceRms != null ? liveVoiceRms : (p ? p.voiceRms : null)
+  };
+}
+function btStatusText(){
+  var bt = btState(), p = btProfile();
+  if(!bt.enabled)
+    return "Caixa Bluetooth desligada. Ativa se o instrumental sai numa caixa com microfones próprios e o tablet capta as vozes da sala.";
+  if(!p)
+    return "Modo Caixa ligado, ainda sem calibração: usando limiar conservador de "
+      + btFmtLevel(btThreshold()) + ". Calibra a caixa pra ajustar ao volume da festa.";
+  return "Modo Caixa ligado · limiar de voz " + btFmtLevel(btThreshold())
+    + " · sincronia " + bt.syncMs + " ms"
+    + (p.at ? " · calibrado em " + p.at.slice(0, 10).split("-").reverse().join("/") : "")
+    + ".";
+}
+function renderBtPrep(){
+  var box = $("prep-bt-box");
+  if(!box) return;
+  var bt = btState(), p = btProfile();
+  var panel = document.querySelector(".prep-panel");
+  if(panel) panel.classList.toggle("bt-on", bt.enabled);
+  var status = $("prep-bt-status");
+  status.textContent = bt.enabled ? btStatusText()
+    : "Caixa Bluetooth desligada — instrumental numa caixa com microfones próprios?";
+  status.className = "bt-status" + (bt.enabled ? (p ? " ok" : " warn") : "");
+  $("prep-bt-meters").hidden = !bt.enabled;
+  if(bt.enabled) renderBtMeters("prep", btProfileValues(), btThreshold());
+  var guide = $("prep-bt-guidance");
+  if(bt.enabled && p){
+    var g = btGuidance(p.noiseRms, p.leakRms, p.voiceRms);
+    guide.hidden = false;
+    guide.className = "bt-guidance " + g.cls;
+    guide.textContent = g.text;
+  } else guide.hidden = true;
+  $("btn-bt-calibrate-prep").textContent = bt.enabled
+    ? (p ? "Recalibrar caixa" : "Calibrar caixa")
+    : "Ativar e calibrar caixa";
+  updateBtMeterMarks();
+}
+function renderBtSettings(){
+  var bt = btState(), p = btProfile();
+  var opt = $("opt-bt");
+  if(opt) opt.checked = bt.enabled;
+  var status = $("bt-settings-status");
+  if(status){
+    status.textContent = btStatusText();
+    status.className = "bt-status" + (bt.enabled ? (p ? " ok" : " warn") : "");
+  }
+  var meters = $("bt-settings-meters");
+  if(meters){
+    meters.hidden = !bt.enabled;
+    if(bt.enabled) renderBtMeters("set", btProfileValues(), btThreshold());
+  }
+  var guide = $("bt-settings-guidance");
+  if(guide){
+    if(bt.enabled && p){
+      var g = btGuidance(p.noiseRms, p.leakRms, p.voiceRms);
+      guide.hidden = false;
+      guide.className = "bt-guidance " + g.cls;
+      guide.textContent = g.text;
+    } else guide.hidden = true;
+  }
+  var sync = $("opt-bt-sync");
+  if(sync) sync.value = String(bt.syncMs);
+  var syncVal = $("opt-bt-sync-val");
+  if(syncVal) syncVal.textContent = bt.syncMs + " ms";
+  renderBtProcessing();
+}
+function renderBtProcessing(){
+  var proc = btState().processing;
+  [["bt-proc-off", "off"], ["bt-proc-on", "on"],
+   ["bt-cal-proc-off", "off"], ["bt-cal-proc-on", "on"]].forEach(function(pair){
+    var el = $(pair[0]);
+    if(!el) return;
+    el.classList.toggle("active", proc === pair[1]);
+    el.setAttribute("aria-checked", proc === pair[1] ? "true" : "false");
+  });
+  var active = (typeof mic !== "undefined" && mic && mic.activeProcessing)
+    ? mic.activeProcessing : "";
+  var text = "Escolha salva: processamento "
+    + (proc === "on" ? "ligado" : "desligado") + "."
+    + (active ? " Agora ativo no microfone: " + active + "." : "");
+  ["bt-proc-status", "bt-cal-proc-status"].forEach(function(id){
+    var el = $(id);
+    if(el && !btComparePending) el.textContent = text;
+  });
+}
+function renderBtStageNote(){
+  var el = $("stage-bt-note");
+  if(!el) return;
+  if(!btEnabled()){ el.hidden = true; return; }
+  var p = btProfile();
+  el.hidden = false;
+  el.innerHTML = "<strong>Caixa Bluetooth</strong> · limiar de voz "
+    + btFmtLevel(btThreshold())
+    + (btState().syncMs ? " · sincronia " + btState().syncMs + " ms" : "")
+    + (p ? "" : " · sem calibração, limiar conservador");
+}
+function updateBtMeterMarks(){
+  var pct = btEnabled()
+    ? Math.round(levelFromRms(btThreshold()) * 100) : 22;
+  document.querySelectorAll(".meter-min").forEach(function(m){
+    m.style.left = pct + "%";
+  });
+  ["prep-meter-label", "stage-meter-label"].forEach(function(id){
+    var el = $(id);
+    if(el){
+      el.textContent = btEnabled()
+        ? "limiar da caixa pra pontuar" : "mínimo pra pontuar";
+      el.style.marginLeft = pct + "%";
+    }
+  });
+}
+function updateBtLiveMeters(rms){
+  if(!btEnabled()) return;
+  var fill = $("prep-bt-voice-fill"), val = $("prep-bt-voice-val");
+  if(fill) fill.style.width = Math.round(levelFromRms(rms) * 100) + "%";
+  if(val) val.textContent = btFmtLevel(rms);
+}
+function setBtEnabled(on){
+  btState().enabled = !!on;
+  saveState();
+  renderBtPrep(); renderBtSettings(); renderBtStageNote();
+  updateBtMeterMarks();
+}
+function setBtProcessing(proc){
+  btState().processing = proc === "on" ? "on" : "off";
+  saveState();
+  renderBtProcessing();
+  // Reabre o microfone no mesmo papel pra aplicar na hora, se estiver ligado
+  if(typeof mic !== "undefined" && mic && mic.on && mic.purpose){
+    var purpose = mic.purpose;
+    stopMic();
+    startMic(purpose);
+  }
+}
+/* Microfone interno: prefere dispositivo rotulado como interno/built-in,
+   evitando Bluetooth/externo. Sem rótulos, devolve null e segue o padrão. */
+function pickInternalMic(devices){
+  var inputs = (devices || []).filter(function(d){
+    return d && d.kind === "audioinput" && d.deviceId;
+  });
+  var external = /bluetooth|headset|headphone|fone de ouvido|usb|extern|airpods|buds/i;
+  var internal = /built-?in|internal|interno|microfone do|tablet|integrado/i;
+  var found = inputs.filter(function(d){
+    return internal.test(d.label || "") && !external.test(d.label || "");
+  })[0];
+  return found || null;
+}
+function micConstraints(processing, deviceId){
+  var on = processing === "on";
+  var audio = {
+    echoCancellation: on,
+    noiseSuppression: on,
+    autoGainControl: on
+  };
+  if(deviceId) audio.deviceId = { exact: deviceId };
+  return { audio: audio };
+}
+
+/* --- Calibração guiada da caixa: silêncio 3s, caixa 5s, voz 3s cada --- */
+var btCal = null;
+var btCompare = { off: null, on: null };
+var btComparePending = null;
+function btCalSingers(){
+  var sgs = (typeof prepItem !== "undefined" && prepItem)
+    ? itemSingers(prepItem) : selectedSingers();
+  return sgs.slice(0, 2);
+}
+function openBtCalibration(){
+  ensureAudioCtx();
+  var sgs = btCalSingers();
+  var steps = [
+    { key:"noise", sec:BT_CFG.NOISE_SEC,
+      title:"Silêncio da sala",
+      instruction:"Etapa 1 de 3 — silêncio da sala: caixa pausada e ninguém cantando por "
+        + BT_CFG.NOISE_SEC + " segundos." },
+    { key:"leak", sec:BT_CFG.LEAK_SEC,
+      title:"Som da caixa",
+      instruction:"Etapa 2 de 3 — som da caixa: deixa o instrumental tocando na caixa, no volume da festa, sem ninguém cantando por "
+        + BT_CFG.LEAK_SEC + " segundos." }
+  ];
+  sgs.forEach(function(sg, i){
+    steps.push({
+      key:"voice", singer: sg, sec:BT_CFG.VOICE_SEC,
+      title:"Voz de " + sg.name,
+      instruction:"Etapa 3 de 3 — teste de voz: " + sg.name
+        + ", canta ou fala uma frase no microfone da caixa por "
+        + BT_CFG.VOICE_SEC + " segundos"
+        + (sgs.length > 1 ? " (só " + sg.name + " agora)." : ".")
+    });
+  });
+  btCal = {
+    steps: steps, idx: 0, samples: [], running: false, done: false,
+    results: { noise: null, leak: null, voices: {} },
+    timer: null, deadline: 0, liveRms: 0,
+    prevOn: !!(typeof mic !== "undefined" && mic && mic.on),
+    prevPurpose: (typeof mic !== "undefined" && mic) ? mic.purpose : null
+  };
+  closeOverlay("ov-settings");
+  openOverlay("ov-bt-cal");
+  renderBtCal();
+  if(typeof mic !== "undefined" && mic && mic.on){
+    mic.purpose = "btcal";
+  } else {
+    startMic("btcal");
+  }
+}
+function btCalCurrentStep(){
+  return btCal ? btCal.steps[btCal.idx] : null;
+}
+function renderBtCal(){
+  if(!btCal) return;
+  var step = btCalCurrentStep();
+  document.querySelectorAll("#bt-cal-steps .bt-step").forEach(function(el){
+    var key = el.getAttribute("data-bt-step");
+    var doneKeys = [];
+    if(btCal.results.noise != null) doneKeys.push("noise");
+    if(btCal.results.leak != null) doneKeys.push("leak");
+    if(Object.keys(btCal.results.voices).length) doneKeys.push("voice");
+    el.classList.toggle("done", doneKeys.indexOf(key) >= 0 && !btCal.done ? true : btCal.done);
+    el.classList.toggle("active", !btCal.done && !!step && step.key === key);
+  });
+  var instruction = $("bt-cal-instruction");
+  if(btCal.done){
+    var p = btProfile();
+    instruction.textContent = "Calibração pronta! Limiar de voz em "
+      + btFmtLevel(btThreshold()) + " — a pontuação só conta voz claramente acima do vazamento da caixa.";
+  } else if(step){
+    instruction.textContent = step.instruction
+      + (btCal.running ? "" : " Toca em Começar quando estiver pronto.");
+  }
+  var startBtn = $("bt-cal-start");
+  startBtn.textContent = btCal.done ? "Pronto"
+    : btCal.running ? "Medindo…" : "Começar etapa";
+  startBtn.disabled = btCal.running;
+  $("bt-cal-skip").hidden = btCal.done || !step || step.key !== "voice";
+  $("bt-cal-cancel").textContent = btCal.done ? "Fechar" : "Cancelar";
+  if(!btCal.running){
+    $("bt-cal-count").textContent = btCal.done ? "✓" : "";
+    $("bt-cal-progress").style.width = btCal.done ? "100%" : "0";
+  }
+  var values = {
+    noise: btCal.results.noise,
+    leak: btCal.results.leak,
+    voice: btCal.liveRms || null
+  };
+  var voiceVals = Object.keys(btCal.results.voices).map(function(k){
+    return btCal.results.voices[k];
+  });
+  if(!btCal.running && voiceVals.length)
+    values.voice = Math.min.apply(null, voiceVals);
+  var provisional = (btCal.results.noise != null || btCal.results.leak != null)
+    ? btThresholdFor(btCal.results.noise || 0, btCal.results.leak || 0)
+    : btThreshold();
+  renderBtMeters("cal", values, provisional);
+  var guide = $("bt-cal-guidance");
+  if(btCal.results.leak != null && voiceVals.length){
+    var g = btGuidance(btCal.results.noise || 0, btCal.results.leak,
+      Math.min.apply(null, voiceVals));
+    guide.hidden = false;
+    guide.className = "bt-guidance " + g.cls;
+    guide.textContent = g.text;
+  } else guide.hidden = true;
+  renderBtProcessing();
+}
+function startBtCalStep(){
+  if(!btCal || btCal.done || btCal.running) return;
+  if(typeof mic === "undefined" || !mic || !mic.on){
+    startMic("btcal");
+    toast("Ligando o microfone do tablet… toca em Começar etapa de novo quando ele abrir.");
+    return;
+  }
+  var step = btCalCurrentStep();
+  if(!step) return;
+  btCal.samples = [];
+  btCal.running = true;
+  btCal.deadline = performance.now() + step.sec * 1000;
+  clearInterval(btCal.timer);
+  btCal.timer = setInterval(btCalTick, 100);
+  renderBtCal();
+  btCalTick();
+}
+function btCalTick(){
+  if(!btCal || !btCal.running) return;
+  if(!$("ov-bt-cal").classList.contains("on")){ cancelBtCalibration(); return; }
+  var step = btCalCurrentStep();
+  var leftMs = btCal.deadline - performance.now();
+  if(leftMs <= 0){ finishBtCalStep(false); return; }
+  $("bt-cal-count").textContent = String(Math.ceil(leftMs / 1000));
+  $("bt-cal-progress").style.width =
+    Math.round((1 - leftMs / (step.sec * 1000)) * 100) + "%";
+  renderBtMeters("cal", {
+    noise: step.key === "noise" ? btCal.liveRms : btCal.results.noise,
+    leak: step.key === "leak" ? btCal.liveRms : btCal.results.leak,
+    voice: step.key === "voice" ? btCal.liveRms : null
+  }, btThreshold());
+}
+function collectBtCalFrame(dt, res){
+  if(!btCal) return;
+  btCal.liveRms = res.rms;
+  if(btCal.running) btCal.samples.push(res.rms);
+  if(btComparePending){
+    btComparePending.samples.push(res.rms);
+    if(performance.now() >= btComparePending.deadline){
+      var avg = btComparePending.samples.length
+        ? btComparePending.samples.reduce(function(a, b){ return a + b; }, 0)
+          / btComparePending.samples.length : 0;
+      btCompare[btComparePending.proc] = avg;
+      btComparePending = null;
+      renderBtCompare();
+    }
+  }
+}
+function renderBtCompare(){
+  var el = $("bt-cal-proc-status");
+  if(!el) return;
+  var parts = [];
+  if(btCompare.off != null)
+    parts.push("desligado: nível " + btFmtLevel(btCompare.off));
+  if(btCompare.on != null)
+    parts.push("ligado: nível " + btFmtLevel(btCompare.on));
+  el.textContent = parts.length
+    ? "Comparação medida (" + parts.join(" · ")
+      + "). Fica com o que captar a voz mais limpa e forte."
+    : "";
+  if(!parts.length) renderBtProcessing();
+}
+function finishBtCalStep(skipped){
+  if(!btCal) return;
+  var step = btCalCurrentStep();
+  clearInterval(btCal.timer);
+  btCal.timer = null;
+  btCal.running = false;
+  if(step && !skipped){
+    if(step.key === "noise")
+      btCal.results.noise = btLevelFromSamples(btCal.samples, 0.75);
+    else if(step.key === "leak")
+      btCal.results.leak = btLevelFromSamples(btCal.samples, 0.75);
+    else if(step.key === "voice" && step.singer)
+      btCal.results.voices[step.singer.id] =
+        btLevelFromSamples(btCal.samples, 0.7);
+  }
+  btCal.samples = [];
+  btCal.idx++;
+  if(btCal.idx >= btCal.steps.length){
+    finishBtCalibration();
+    return;
+  }
+  renderBtCal();
+}
+function finishBtCalibration(){
+  var r = btCal.results;
+  var voiceVals = Object.keys(r.voices).map(function(k){ return r.voices[k]; });
+  var profile = {
+    noiseRms: r.noise || 0,
+    leakRms: r.leak || 0,
+    voiceRms: voiceVals.length ? Math.min.apply(null, voiceVals) : 0,
+    voices: r.voices,
+    thresholdRms: 0,
+    at: new Date().toISOString()
+  };
+  profile.thresholdRms = btThresholdFor(profile.noiseRms, profile.leakRms);
+  btState().profile = profile;
+  btState().enabled = true;
+  saveState();
+  btCal.done = true;
+  renderBtCal();
+  renderBtPrep(); renderBtSettings(); renderBtStageNote();
+  updateBtMeterMarks();
+  toast("Caixa calibrada! Limiar de voz ajustado ao vazamento.", "success");
+}
+function restoreMicAfterBtCal(){
+  if(!btCal) return;
+  var prevOn = btCal.prevOn, prevPurpose = btCal.prevPurpose;
+  if(prevOn && prevPurpose && prevPurpose !== "btcal"){
+    if(typeof mic !== "undefined" && mic && mic.on) mic.purpose = prevPurpose;
+  } else if(typeof mic !== "undefined" && mic && mic.on
+            && mic.purpose === "btcal"){
+    stopMic();
+    if(document.body.getAttribute("data-screen") === "prep")
+      setPrepMicStatus("Testa o microfone antes de começar pra garantir que sua voz chega.", "", "idle");
+  }
+}
+function cancelBtCalibration(){
+  if(!btCal) return;
+  clearInterval(btCal.timer);
+  restoreMicAfterBtCal();
+  btCal = null;
+  btComparePending = null;
+  closeOverlay("ov-bt-cal");
+  renderBtPrep(); renderBtSettings();
+}
+function btCalFailed(msg){
+  var instruction = $("bt-cal-instruction");
+  if(instruction) instruction.textContent = msg;
+  toast(msg);
+}
+$("btn-bt-calibrate-prep").addEventListener("click", openBtCalibration);
+$("btn-bt-calibrate-settings").addEventListener("click", openBtCalibration);
+$("bt-cal-start").addEventListener("click", function(){
+  if(btCal && btCal.done){ cancelBtCalibration(); return; }
+  startBtCalStep();
+});
+$("bt-cal-skip").addEventListener("click", function(){
+  if(btCal && !btCal.running) finishBtCalStep(true);
+  else if(btCal && btCal.running) finishBtCalStep(true);
+});
+$("bt-cal-cancel").addEventListener("click", cancelBtCalibration);
+$("ov-bt-cal").addEventListener("click", function(ev){
+  if(ev.target === this) cancelBtCalibration();
+});
+$("opt-bt").addEventListener("change", function(){
+  setBtEnabled($("opt-bt").checked);
+  toast(btEnabled()
+    ? (btProfile()
+        ? "Modo Caixa Bluetooth ligado, com a calibração salva."
+        : "Modo Caixa Bluetooth ligado. Calibra a caixa pra ajustar o limiar.")
+    : "Modo Caixa Bluetooth desligado. Pontuação volta ao limiar normal.",
+    "success");
+});
+$("opt-bt-sync").addEventListener("input", function(){
+  btState().syncMs = Math.max(0, Math.min(500,
+    Math.round(Number($("opt-bt-sync").value) || 0)));
+  $("opt-bt-sync-val").textContent = btState().syncMs + " ms";
+  saveState();
+  renderBtPrep(); renderBtStageNote();
+});
+$("bt-proc-off").addEventListener("click", function(){ setBtProcessing("off"); });
+$("bt-proc-on").addEventListener("click", function(){ setBtProcessing("on"); });
+$("bt-cal-proc-off").addEventListener("click", function(){
+  if(btCal && btCal.running){ toast("Termina a etapa atual antes de trocar o processamento."); return; }
+  setBtProcessing("off");
+});
+$("bt-cal-proc-on").addEventListener("click", function(){
+  if(btCal && btCal.running){ toast("Termina a etapa atual antes de trocar o processamento."); return; }
+  setBtProcessing("on");
+});
+$("bt-cal-proc-measure").addEventListener("click", function(){
+  if(typeof mic === "undefined" || !mic || !mic.on){
+    startMic("btcal");
+    toast("Ligando o microfone… toca em Medir de novo quando ele abrir.");
+    return;
+  }
+  btComparePending = {
+    proc: btState().processing, samples: [],
+    deadline: performance.now() + 1000
+  };
+  $("bt-cal-proc-status").textContent =
+    "Medindo por 1 segundo com processamento "
+    + (btComparePending.proc === "on" ? "ligado" : "desligado")
+    + " — canta/fala uma frase ou deixa a caixa tocando…";
+});
+$("btn-bt-clear-profile").addEventListener("click", function(){
+  btState().profile = null;
+  saveState();
+  renderBtPrep(); renderBtSettings(); renderBtStageNote();
+  updateBtMeterMarks();
+  toast("Calibração da caixa apagada. O modo volta ao limiar conservador até recalibrar.");
+});
+if(typeof window !== "undefined"){
+  window.KaraokeBluetooth = {
+    BT_CFG: BT_CFG, BT_DUET_CFG: BT_DUET_CFG,
+    normalizeBluetooth: normalizeBluetooth,
+    btThresholdFor: btThresholdFor, btThreshold: btThreshold,
+    btGuidance: btGuidance, btLevelFromSamples: btLevelFromSamples,
+    btFrameVoiced: btFrameVoiced, createEchoGate: createEchoGate,
+    btAdjustedTime: btAdjustedTime, btSyncMs: btSyncMs,
+    pickInternalMic: pickInternalMic, micConstraints: micConstraints,
+    btDelayVisual: btDelayVisual, openBtCalibration: openBtCalibration,
+    btCal: function(){ return btCal; }, finishBtCalStep: finishBtCalStep,
+    btState: btState
+  };
+}
+
+
 /* ---------- Pontuação com microfone ---------- */
 var mic = { on:false, stream:null, ctx:null, analyser:null, sourceNode:null, raf:0, purpose:null, denied:false };
 var sing = null, lastFrameAt = 0, lastVoicedAt = 0, prepStatusKey = "";
@@ -3582,6 +4382,10 @@ function resetScoring(){
     varSum:0, varCount:0, lastMidi:null, segs:[emptySeg(), emptySeg(), emptySeg()]
   };
   lastFrameAt = 0; lastVoicedAt = 0;
+  btEchoGate.reset();
+  clearBtSyncTimers();
+  renderBtStageNote();
+  updateBtMeterMarks();
   resetDuetTrack();
   resetLiveAnim();
   $("live-num").textContent = "––";
@@ -3672,6 +4476,7 @@ function startMic(purpose){
     showMicVoteFallback(true);
     if(purpose === "test") setPrepMicStatus(problem, "err", "insecure");
     else if(purpose === "calibrate") calibrationFailed(problem);
+    else if(purpose === "btcal") btCalFailed(problem);
     else { setSeal("Microfone indisponível aqui", "denied"); toast(problem); }
     return;
   }
@@ -3679,20 +4484,46 @@ function startMic(purpose){
     setPrepMicStatus("Aguardando permissão do microfone… toca em Permitir no aviso do navegador.", "warn", "waiting");
     $("btn-test-mic").innerHTML = IC.mic + "Aguardando permissão…";
   }
-  var attempts = [
-    {audio:{echoCancellation:false, noiseSuppression:false, autoGainControl:false}},
-    {audio:true}
-  ];
-  function tryAttempt(i){
-    return navigator.mediaDevices.getUserMedia(attempts[i]).catch(function(err){
-      if(i + 1 < attempts.length
-         && err && (err.name === "OverconstrainedError" || err.name === "NotReadableError"))
-        return tryAttempt(i + 1);
-      throw err;
-    });
+  var proc = btState().processing;
+  var procLabel = proc === "on"
+    ? "ligado (eco/ruído/ganho do aparelho)"
+    : "desligado (sem cancelamento, supressão nem ganho automático)";
+  function buildAttempts(deviceId){
+    var list = [{ c: micConstraints(proc, deviceId), label: procLabel }];
+    if(deviceId) list.push({ c: micConstraints(proc, null), label: procLabel });
+    list.push({ c: {audio:true},
+      label: "padrão do navegador (o aparelho recusou as preferências)" });
+    return list;
   }
-  tryAttempt(0)
-    .then(function(stream){
+  function tryAttempt(list, i){
+    return navigator.mediaDevices.getUserMedia(list[i].c)
+      .then(function(stream){ return { stream: stream, label: list[i].label }; })
+      .catch(function(err){
+        if(i + 1 < list.length && err
+           && (err.name === "OverconstrainedError"
+               || err.name === "NotReadableError"
+               || err.name === "NotFoundError"))
+          return tryAttempt(list, i + 1);
+        throw err;
+      });
+  }
+  var devicePromise = navigator.mediaDevices.enumerateDevices
+    ? navigator.mediaDevices.enumerateDevices()
+        .then(function(devices){
+          var internal = pickInternalMic(devices);
+          return internal ? internal.deviceId : null;
+        })
+        .catch(function(){ return null; })
+    : Promise.resolve(null);
+  devicePromise
+    .then(function(deviceId){ return tryAttempt(buildAttempts(deviceId), 0); })
+    .then(function(result){
+      var stream = result.stream;
+      mic.activeProcessing = result.label;
+      var firstTrack = stream.getAudioTracks()[0];
+      mic.deviceLabel = firstTrack ? (firstTrack.label || "") : "";
+      if(result.label.indexOf("padrão") === 0 && btEnabled())
+        toast("O navegador não aceitou as preferências do microfone; ficou o padrão do aparelho.");
       var ctx = ensureAudioCtx();
       if(!ctx) throw new Error("AudioContext indisponível");
       mic.stream = stream;
@@ -3729,6 +4560,7 @@ function startMic(purpose){
           setPrepMicStatus("Sem voz por aqui — fala ou canta um trecho pra testar.", "", "test-silent");
       }
       if(purpose === "calibrate") beginCalibrationSequence();
+      renderBtProcessing();
       micLoop();
     })
     .catch(function(err){
@@ -3737,6 +4569,7 @@ function startMic(purpose){
       setTestBtn(false);
       var msg = micErrorMessage(err);
       if(purpose === "calibrate") calibrationFailed(msg);
+      else if(purpose === "btcal") btCalFailed(msg);
       else if(purpose === "test") setPrepMicStatus(msg, "err", "denied-" + ((err && err.name) || ""));
       else { setSeal("Microfone sem permissão", "denied"); toast(msg); }
     });
@@ -3774,7 +4607,7 @@ function detectPitch(buf, sampleRate){
   var SIZE = buf.length, rms = 0, i;
   for(i = 0; i < SIZE; i++) rms += buf[i] * buf[i];
   rms = Math.sqrt(rms / SIZE);
-  if(rms < 0.012) return {freq:-1, rms:rms}; // silêncio / sem voz
+  if(rms < 0.012) return {freq:-1, rms:rms, clarity:0}; // silêncio / sem voz
   var r1 = 0, r2 = SIZE - 1, thres = 0.2;
   for(i = 0; i < SIZE/2; i++) if(Math.abs(buf[i]) < thres){ r1 = i; break; }
   for(i = 1; i < SIZE/2; i++) if(Math.abs(buf[SIZE-i]) < thres){ r2 = SIZE - i; break; }
@@ -3787,19 +4620,22 @@ function detectPitch(buf, sampleRate){
   var maxval = -1, maxpos = -1;
   for(i = d; i < SIZE; i++) if(c[i] > maxval){ maxval = c[i]; maxpos = i; }
   var T0 = maxpos;
-  if(T0 <= 0) return {freq:-1, rms:rms};
+  if(T0 <= 0) return {freq:-1, rms:rms, clarity:0};
+  // Clareza do pitch: pico de autocorrelação relativo à energia total.
+  var clarity = c[0] > 0 ? Math.max(0, Math.min(1, maxval / c[0])) : 0;
   var x1 = c[T0-1] || 0, x2 = c[T0], x3 = c[T0+1] || 0;
   var a = (x1 + x3 - 2*x2) / 2, b = (x3 - x1) / 2;
   if(a) T0 = T0 - b / (2*a);
-  return {freq: sampleRate / T0, rms:rms};
+  return {freq: sampleRate / T0, rms:rms, clarity:clarity};
 }
 
 var NOTE_NAMES = ["Dó","Dó#","Ré","Ré#","Mi","Fá","Fá#","Sol","Sol#","Lá","Lá#","Si"];
 function noteNameOf(midi){ return NOTE_NAMES[((midi % 12) + 12) % 12] + (Math.floor(midi/12) - 1); }
 function segmentIndex(){
   var dur = playerDuration();
-  var progress = dur > 0 ? playerTime() / dur
-    : (current && current.durationSec ? sing.totalTime / current.durationSec : 0);
+  var progress = dur > 0 ? btAdjustedTime(playerTime()) / dur
+    : (current && current.durationSec
+        ? btAdjustedTime(sing.totalTime) / current.durationSec : 0);
   progress = Math.max(0, Math.min(0.999, progress || 0));
   return Math.floor(progress * 3);
 }
@@ -3815,17 +4651,26 @@ function micLoop(){
   if(document.body.getAttribute("data-screen") === "stage") drawWave(buf);
   var res = detectPitch(buf, mic.ctx.sampleRate);
   updateMeters(levelFromRms(res.rms));
-  var hasPitch = res.freq > 60 && res.freq < 1200;
+  updateBtLiveMeters(res.rms);
+  var rawHasPitch = res.freq > 60 && res.freq < 1200;
+  var hasPitch = rawHasPitch;
   var frameMidi = null, frameCentroid = 0;
   if(mic.purpose === "calibrate" || (mic.purpose === "sing" && duetActive()))
     frameCentroid = spectralCentroid();
+  if(mic.purpose === "btcal"){
+    collectBtCalFrame(dt, res);
+    return;
+  }
   if(mic.purpose === "calibrate"){
     collectCalibrationFrame(dt, res, hasPitch, frameCentroid);
     return;
   }
 
   if(mic.purpose === "test"){
-    if(hasPitch) setPrepMicStatus("Microfone pronto — sua voz tá chegando. Pode começar!", "ok", "test-ready");
+    var testVoiced = btFrameVoiced(res, rawHasPitch);
+    if(testVoiced) setPrepMicStatus("Microfone pronto — sua voz tá chegando. Pode começar!", "ok", "test-ready");
+    else if(rawHasPitch && btEnabled())
+      setPrepMicStatus("Som abaixo do limiar da caixa ou pitch duvidoso — aproxima o tablet dos cantores ou abaixa a caixa.", "warn", "test-bt-low");
     else if(res.rms >= 0.006) setPrepMicStatus("Voz fraca — chega mais perto do tablet.", "warn", "test-weak");
     else setPrepMicStatus("Sem voz por aqui — fala ou canta um trecho pra testar.", "", "test-silent");
     return;
@@ -3834,6 +4679,14 @@ function micLoop(){
   if(scoringPaused){
     setSeal("Pausado", "weak");
     return;
+  }
+
+  // Modo Caixa: só pontua acima do limiar dinâmico, com pitch confiável
+  // e fora da cauda do eco. Fora do modo, hasPitch é a detecção atual.
+  hasPitch = btFrameVoiced(res, rawHasPitch);
+  if(btEnabled() && rawHasPitch && res.rms >= btThreshold()){
+    if(btEchoGate.update(res.rms, btThreshold(), now / 1000))
+      hasPitch = false;
   }
 
   sing.frames++;
@@ -3873,24 +4726,35 @@ function micLoop(){
   }
 
   var recentVoice = now - lastVoicedAt < 700 && sing.voiced > 0;
-  noteChangedAnim(sing.lastNote, recentVoice);
-  updateVoiceStreak(hasPitch, dt);
-  updateAvatarGlow(levelFromRms(res.rms), hasPitch);
-  if(recentVoice) setSeal("Cantando", "singing");
-  else if(res.rms >= 0.006) setSeal("Voz fraca, chegue mais perto do tablet", "weak");
-  else setSeal("Sem voz, chegue mais perto do tablet", "");
-
+  var sealText, sealCls;
+  if(recentVoice){ sealText = "Cantando"; sealCls = "singing"; }
+  else if(rawHasPitch && btEnabled() && res.rms < btThreshold()){
+    sealText = "Abaixo do limiar da caixa"; sealCls = "weak";
+  }
+  else if(res.rms >= 0.006){
+    sealText = "Voz fraca, chegue mais perto do tablet"; sealCls = "weak";
+  }
+  else { sealText = "Sem voz, chegue mais perto do tablet"; sealCls = ""; }
+  var liveScore = null;
   if(sing.voiced > 20){
     var presence = Math.min(1, sing.voiced / Math.max(1, sing.frames) * 1.6);
     var avg = sing.scoreSum / sing.voiced;
-    var live = Math.round(Math.min(100, avg * (0.55 + 0.45 * presence)));
-    updateLiveScore(live, dt);
-  } else {
-    updateLiveScore(null, dt);
+    liveScore = Math.round(Math.min(100, avg * (0.55 + 0.45 * presence)));
   }
+  // Exibição ao vivo acompanha a sincronia do Bluetooth (0 ms = imediato)
+  (function(note, recent, voiced, level, text, cls, score, frameDt){
+    btDelayVisual(function(){
+      noteChangedAnim(note, recent);
+      updateVoiceStreak(voiced, frameDt);
+      updateAvatarGlow(level, voiced);
+      setSeal(text, cls);
+      updateLiveScore(score, frameDt);
+      if(duetActive()) updateDuetGlowAndParts(performance.now());
+    });
+  })(sing.lastNote, recentVoice, hasPitch, levelFromRms(res.rms),
+     sealText, sealCls, liveScore, dt);
   if(duetActive()){
     updateDuetAttribution(dt, hasPitch, frameMidi, frameCentroid);
-    updateDuetGlowAndParts(now);
   }
 }
 var waveLevels = new Array(56).fill(0);
@@ -4569,6 +5433,7 @@ document.addEventListener("keydown", function(ev){
 
 /* Ajustes */
 function openSettings(){
+  renderBtSettings();
   $("opt-filter").checked = state.filter;
   $("opt-reduce-motion").checked = !!state.reduceMotion;
   $("reduce-motion-hint").textContent = systemReducedMotion()
@@ -5302,19 +6167,23 @@ function voiceSimilarity(midi, centroid, ref){
 /* frame: {midi, centroid, sustainedSec, voiced}; refs: [ref1, ref2]
    Retorna {who:"1"|"2"|"both"|"uncertain", confidence, scores:[s1,s2]} */
 function estimateDuetVoice(frame, refs){
+  var cfg = (frame && frame.cfg)
+    || (btEnabled()
+        ? Object.assign({}, DUET_CFG, BT_DUET_CFG)
+        : DUET_CFG);
   var uncertain = { who:"uncertain", confidence:0, scores:[0, 0] };
   if(!frame || !frame.voiced || frame.midi === null || frame.midi === undefined)
     return uncertain;
-  if((frame.sustainedSec || 0) < DUET_CFG.MIN_SUSTAIN_SEC) return uncertain;
+  if((frame.sustainedSec || 0) < cfg.MIN_SUSTAIN_SEC) return uncertain;
   if(!refs || !refs[0] || !refs[1]) return uncertain;
   var s1 = voiceSimilarity(frame.midi, frame.centroid || 0, refs[0]);
   var s2 = voiceSimilarity(frame.midi, frame.centroid || 0, refs[1]);
   var top = Math.max(s1, s2), other = Math.min(s1, s2);
   var margin = top - other;
-  if(s1 >= DUET_CFG.BOTH_SCORE_MIN && s2 >= DUET_CFG.BOTH_SCORE_MIN
-     && margin < DUET_CFG.MARGIN_MIN)
+  if(s1 >= cfg.BOTH_SCORE_MIN && s2 >= cfg.BOTH_SCORE_MIN
+     && margin < cfg.MARGIN_MIN)
     return { who:"both", confidence: Math.min(s1, s2), scores:[s1, s2] };
-  if(top < DUET_CFG.CONF_MIN || margin < DUET_CFG.MARGIN_MIN)
+  if(top < cfg.CONF_MIN || margin < cfg.MARGIN_MIN)
     return { who:"uncertain", confidence: top, scores:[s1, s2] };
   return {
     who: s1 > s2 ? "1" : "2",
@@ -5428,7 +6297,7 @@ function updateDuetAttribution(dt, hasPitch, midi, centroid){
   else { who = estimate.who; origin = who === "uncertain" ? "incerta" : "automatica"; }
   duetTrack.totals[who] += dt;
   if(origin === "manual") duetTrack.manualSec += dt; else duetTrack.autoSec += dt;
-  var elapsed = sing ? sing.totalTime : 0;
+  var elapsed = sing ? btAdjustedTime(sing.totalTime) : 0;
   var last = duetTrack.segments[duetTrack.segments.length - 1];
   if(last && last.who === who && last.origin === origin && elapsed - last.end < 0.6){
     last.end = elapsed;
