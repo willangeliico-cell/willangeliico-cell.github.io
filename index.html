@@ -1014,6 +1014,33 @@ body.reduced-motion #screen-result.revealing .final-sub{opacity:1;transform:none
 @media (prefers-reduced-motion:reduce){.bt-meter-fill{transition:none}}
 body.reduced-motion .bt-meter-fill{transition:none}
 
+/* Detector de voz cantada: diagnóstico discreto + mapa das notas */
+.voice-diag{border:1px solid var(--border);background:var(--bg-deep);border-radius:12px;padding:8px 10px;margin-top:10px;font-size:12.5px;color:var(--dim);display:flex;flex-direction:column;gap:5px}
+.voice-diag[hidden]{display:none}
+.voice-diag-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.voice-diag-state{font-weight:900;color:var(--dim)}
+.voice-diag-state.voz{color:var(--accent)}
+.voice-diag-state.incerto{color:var(--select)}
+.voice-diag-row{display:grid;grid-template-columns:104px 1fr 52px;align-items:center;gap:8px}
+.voice-diag-row .bt-meter-fill{background:var(--accent)}
+.voice-diag-vals{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.voice-diag-vals strong{color:var(--text);font-variant-numeric:tabular-nums}
+.stage-side.voice-diag-on #wave{height:44px}
+.note-map-card{padding:10px 14px}
+.note-map-card .card-title{margin-bottom:4px}
+.note-map{width:100%;height:104px;display:block;background:var(--bg-deep);border:1px solid var(--border);border-radius:12px}
+.note-map-grid{stroke:rgba(255,255,255,.05);stroke-width:1}
+.note-map-grid.c{stroke:rgba(255,255,255,.14)}
+.note-map-label{fill:var(--dim);font-size:11px;font-weight:700}
+.note-map-good{fill:#2fd66f}
+.note-map-off{fill:#f2b33d}
+.note-map-uncertain{fill:#8a94a0;opacity:.55}
+.note-map-legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--dim);font-size:12px;margin-top:6px}
+.note-map-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+.note-map-empty{color:var(--dim);font-size:13.5px;line-height:1.45;padding:8px 2px}
+.result-right .card{padding:12px 14px}
+.result-right{gap:10px}
+
 /* Preparação compacta com a caixa ligada: cabe em 1280x800 sem rolar */
 .prep-panel.bt-on{gap:9px;padding:16px 18px}
 .prep-panel.bt-on .mode-opt{min-height:76px;padding:9px 12px}
@@ -1186,6 +1213,11 @@ body.reduced-motion .bt-meter-fill{transition:none}
             <button type="button" class="btn-ghost" id="btn-bt-calibrate-prep">Calibrar caixa</button>
           </div>
         </div>
+        <div class="voice-diag" id="prep-voice-diag" hidden aria-label="Diagnóstico de voz">
+          <div class="voice-diag-head"><span>Diagnóstico de voz</span><span class="voice-diag-state" id="prep-diag-state">Instrumental</span></div>
+          <div class="voice-diag-row"><span>Voz cantada</span><div class="bt-meter"><div class="bt-meter-fill" id="prep-diag-prob-fill"></div></div><span class="bt-meter-val" id="prep-diag-prob">0%</span></div>
+          <div class="voice-diag-vals"><span>Instrumental <strong id="prep-diag-leak">—</strong></span><span>Pitch <strong id="prep-diag-pitch">—</strong></span><span>Confiança <strong id="prep-diag-conf">0%</strong></span></div>
+        </div>
         <button type="button" class="btn-ghost btn-test" id="btn-test-mic">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg>
           Testar microfone
@@ -1297,6 +1329,11 @@ body.reduced-motion .bt-meter-fill{transition:none}
           <div class="meter-label" id="stage-meter-label">mínimo pra pontuar</div>
         </div>
         <div class="bt-stage-note" id="stage-bt-note" hidden></div>
+        <div class="voice-diag" id="stage-voice-diag" hidden aria-label="Diagnóstico de voz">
+          <div class="voice-diag-head"><span>Diagnóstico de voz</span><span class="voice-diag-state" id="diag-state">Instrumental</span></div>
+          <div class="voice-diag-row"><span>Voz cantada</span><div class="bt-meter"><div class="bt-meter-fill" id="diag-prob-fill"></div></div><span class="bt-meter-val" id="diag-prob">0%</span></div>
+          <div class="voice-diag-vals"><span>Instrumental <strong id="diag-leak">—</strong></span><span>Pitch <strong id="diag-pitch">—</strong></span><span>Confiança <strong id="diag-conf">0%</strong></span></div>
+        </div>
       </div>
       <div id="side-vote" class="side-vote" hidden>
         <div class="side-label">Modo Votação</div>
@@ -1368,6 +1405,14 @@ body.reduced-motion .bt-meter-fill{transition:none}
     <label class="switch-row">
       <input type="checkbox" id="opt-reduce-motion">
       <span><strong>Reduzir animações</strong> — sem confete, luzes ambientes nem contagem longa da nota; só transições curtas. <span id="reduce-motion-hint"></span></span>
+    </label>
+    <label class="switch-row">
+      <input type="checkbox" id="opt-voice-detector">
+      <span><strong>Detector de voz cantada</strong> — estima a probabilidade de ser canto e só pontua voz cantada provável com pitch confiável. Instrumental, conversa, palmas e eco não geram nota. Recomendado com a caixa Bluetooth.</span>
+    </label>
+    <label class="switch-row">
+      <input type="checkbox" id="opt-voice-diag">
+      <span><strong>Diagnóstico de voz</strong> — mostra no painel a probabilidade de voz cantada, o nível do instrumental, o pitch, a confiança e o estado atual.</span>
     </label>
     <div class="panel-title">
       <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10-5 5V2l5 5L7 17"/></svg>
@@ -2471,6 +2516,52 @@ if(typeof window !== "undefined"){
   };
 }
 
+/* Normalização do Modo Caixa fica neste script porque loadState()
+   roda aqui, antes do script do palco/caixa carregar. */
+function btThresholdFor(noiseRms, leakRms){
+  // BT_CFG ainda não foi atribuído quando loadState() roda no início do
+  // script; sem o fallback, um perfil salvo derrubaria o estado inteiro.
+  var cfg = (typeof BT_CFG !== "undefined" && BT_CFG) ? BT_CFG
+    : { LEAK_MARGIN_DB: 6, NOISE_MARGIN_DB: 10,
+        MIN_THRESHOLD_RMS: 0.018, MAX_THRESHOLD_RMS: 0.30 };
+  var byLeak = (leakRms || 0) * Math.pow(10, cfg.LEAK_MARGIN_DB / 20);
+  var byNoise = (noiseRms || 0) * Math.pow(10, cfg.NOISE_MARGIN_DB / 20);
+  var t = Math.max(cfg.MIN_THRESHOLD_RMS, byLeak, byNoise);
+  return Math.min(cfg.MAX_THRESHOLD_RMS, t);
+}function normalizeBluetooth(bt){
+  var out = { enabled:false, syncMs:0, processing:"off", profile:null };
+  if(!bt || typeof bt !== "object") return out;
+  out.enabled = bt.enabled === true;
+  var sync = Number(bt.syncMs);
+  out.syncMs = isFinite(sync) ? Math.max(0, Math.min(500, Math.round(sync))) : 0;
+  out.processing = bt.processing === "on" ? "on" : "off";
+  var p = bt.profile;
+  if(p && typeof p === "object"
+     && isFinite(Number(p.noiseRms)) && isFinite(Number(p.leakRms))){
+    var voices = {};
+    if(p.voices && typeof p.voices === "object"){
+      Object.keys(p.voices).forEach(function(k){
+        var v = Number(p.voices[k]);
+        if(isFinite(v) && v >= 0) voices[k] = v;
+      });
+    }
+    out.profile = {
+      noiseRms: Math.max(0, Number(p.noiseRms) || 0),
+      leakRms: Math.max(0, Number(p.leakRms) || 0),
+      voiceRms: Math.max(0, Number(p.voiceRms) || 0),
+      voices: voices,
+      bands: (Array.isArray(p.bands)
+        && p.bands.length === 12)
+        ? p.bands.map(function(v){ return Math.max(0, Number(v) || 0); })
+        : null,
+      thresholdRms: 0,
+      at: typeof p.at === "string" ? p.at : ""
+    };
+    out.profile.thresholdRms = btThresholdFor(
+      out.profile.noiseRms, out.profile.leakRms);
+  }
+  return out;
+}
 function defaultState(){
   return {
     singers:[
@@ -2485,6 +2576,8 @@ function defaultState(){
     mode:"mic",        // último modo de pontuação escolhido: "mic" | "vote"
     filter:true,
     reduceMotion:false, // opção "Reduzir animações" dos Ajustes
+    voiceDetector:true, // Detector de voz cantada (ligado por padrão)
+    voiceDiag:false,    // Diagnóstico de voz no painel (desligado por padrão)
     bluetooth:{         // Modo Caixa Bluetooth (desligado por padrão)
       enabled:false,
       syncMs:0,         // sincronia manual 0–500 ms
@@ -2511,6 +2604,8 @@ function loadState(){
     });
     if(typeof s.filter !== "boolean") s.filter = true;
     if(typeof s.reduceMotion !== "boolean") s.reduceMotion = false;
+    if(typeof s.voiceDetector !== "boolean") s.voiceDetector = true;
+    if(typeof s.voiceDiag !== "boolean") s.voiceDiag = false;
     s.bluetooth = normalizeBluetooth(s.bluetooth);
     // Migração: seleção antiga (um cantor) -> lista de 1 ou 2 (dueto)
     var validIds = {};
@@ -3744,48 +3839,12 @@ var BT_DUET_CFG = {
   MARGIN_MIN: 0.28,
   BOTH_SCORE_MIN: 0.82
 };
-function normalizeBluetooth(bt){
-  var out = { enabled:false, syncMs:0, processing:"off", profile:null };
-  if(!bt || typeof bt !== "object") return out;
-  out.enabled = bt.enabled === true;
-  var sync = Number(bt.syncMs);
-  out.syncMs = isFinite(sync) ? Math.max(0, Math.min(500, Math.round(sync))) : 0;
-  out.processing = bt.processing === "on" ? "on" : "off";
-  var p = bt.profile;
-  if(p && typeof p === "object"
-     && isFinite(Number(p.noiseRms)) && isFinite(Number(p.leakRms))){
-    var voices = {};
-    if(p.voices && typeof p.voices === "object"){
-      Object.keys(p.voices).forEach(function(k){
-        var v = Number(p.voices[k]);
-        if(isFinite(v) && v >= 0) voices[k] = v;
-      });
-    }
-    out.profile = {
-      noiseRms: Math.max(0, Number(p.noiseRms) || 0),
-      leakRms: Math.max(0, Number(p.leakRms) || 0),
-      voiceRms: Math.max(0, Number(p.voiceRms) || 0),
-      voices: voices,
-      thresholdRms: 0,
-      at: typeof p.at === "string" ? p.at : ""
-    };
-    out.profile.thresholdRms = btThresholdFor(
-      out.profile.noiseRms, out.profile.leakRms);
-  }
-  return out;
-}
 function btState(){
   if(!state.bluetooth) state.bluetooth = normalizeBluetooth(null);
   return state.bluetooth;
 }
 function btEnabled(){ return !!btState().enabled; }
 function btProfile(){ return btState().profile || null; }
-function btThresholdFor(noiseRms, leakRms){
-  var byLeak = (leakRms || 0) * Math.pow(10, BT_CFG.LEAK_MARGIN_DB / 20);
-  var byNoise = (noiseRms || 0) * Math.pow(10, BT_CFG.NOISE_MARGIN_DB / 20);
-  var t = Math.max(BT_CFG.MIN_THRESHOLD_RMS, byLeak, byNoise);
-  return Math.min(BT_CFG.MAX_THRESHOLD_RMS, t);
-}
 function btThreshold(){
   var p = btProfile();
   return p ? btThresholdFor(p.noiseRms, p.leakRms)
@@ -4016,6 +4075,8 @@ function updateBtLiveMeters(rms){
 function setBtEnabled(on){
   btState().enabled = !!on;
   saveState();
+  if(typeof resetVoiceDetectorFromProfile === "function")
+    resetVoiceDetectorFromProfile();
   renderBtPrep(); renderBtSettings(); renderBtStageNote();
   updateBtMeterMarks();
 }
@@ -4088,6 +4149,7 @@ function openBtCalibration(){
   });
   btCal = {
     steps: steps, idx: 0, samples: [], running: false, done: false,
+    bandSums: { noise: null, leak: null }, bandCounts: { noise: 0, leak: 0 },
     results: { noise: null, leak: null, voices: {} },
     timer: null, deadline: 0, liveRms: 0,
     prevOn: !!(typeof mic !== "undefined" && mic && mic.on),
@@ -4192,10 +4254,20 @@ function btCalTick(){
     voice: step.key === "voice" ? btCal.liveRms : null
   }, btThreshold());
 }
-function collectBtCalFrame(dt, res){
+function collectBtCalFrame(dt, res, bandPowers){
   if(!btCal) return;
   btCal.liveRms = res.rms;
-  if(btCal.running) btCal.samples.push(res.rms);
+  if(btCal.running){
+    btCal.samples.push(res.rms);
+    var step = btCalCurrentStep();
+    if(bandPowers && step && (step.key === "noise" || step.key === "leak")){
+      if(!btCal.bandSums[step.key])
+        btCal.bandSums[step.key] = new Array(bandPowers.length).fill(0);
+      for(var i = 0; i < bandPowers.length; i++)
+        btCal.bandSums[step.key][i] += Math.max(0, bandPowers[i] || 0);
+      btCal.bandCounts[step.key]++;
+    }
+  }
   if(btComparePending){
     btComparePending.samples.push(res.rms);
     if(performance.now() >= btComparePending.deadline){
@@ -4248,11 +4320,18 @@ function finishBtCalStep(skipped){
 function finishBtCalibration(){
   var r = btCal.results;
   var voiceVals = Object.keys(r.voices).map(function(k){ return r.voices[k]; });
+  var leakBands = null;
+  if(btCal.bandSums.leak && btCal.bandCounts.leak > 0){
+    leakBands = btCal.bandSums.leak.map(function(v){
+      return v / btCal.bandCounts.leak;
+    });
+  }
   var profile = {
     noiseRms: r.noise || 0,
     leakRms: r.leak || 0,
     voiceRms: voiceVals.length ? Math.min.apply(null, voiceVals) : 0,
     voices: r.voices,
+    bands: leakBands,
     thresholdRms: 0,
     at: new Date().toISOString()
   };
@@ -4261,6 +4340,8 @@ function finishBtCalibration(){
   btState().enabled = true;
   saveState();
   btCal.done = true;
+  if(typeof resetVoiceDetectorFromProfile === "function")
+    resetVoiceDetectorFromProfile();
   renderBtCal();
   renderBtPrep(); renderBtSettings(); renderBtStageNote();
   updateBtMeterMarks();
@@ -4370,9 +4451,668 @@ if(typeof window !== "undefined"){
 }
 
 
+
+/* ---------- Detector de Voz Cantada ----------
+   Estima continuamente a probabilidade (0-100) de o som captado pelo
+   tablet ser voz cantada, separando — por probabilidade e confiança,
+   nunca como separação perfeita de faixas — de instrumental vazando da
+   caixa, ruído da sala, conversa, palmas e eco.
+
+   Arquitetura: AnalyserNode (FFT 2048) no RAF só pra onda/medidores;
+   a análise pesada (espectro por bandas + autocorrelação de pitch +
+   detector) roda desacoplada a 25x/segundo, pra não travar a interface
+   num arquivo único (AudioWorklet via Blob é frágil entre navegadores).
+   O pitch só é calculado quando um pré-filtro de energia/bandas indica
+   chance real de voz. Sem ML pesado, sem serviço externo, sem áudio
+   bruto salvo: só características resumidas e segmentos de notas. */
+var SVD_CFG = {
+  ANALYSIS_INTERVAL_MS: 40,       // análise pesada a 25x/segundo
+  BAND_EDGES: [60, 90, 135, 200, 300, 450, 675, 1000, 1500, 2250, 3400, 5100, 8000],
+  VOCAL_BAND_MIN: 300, VOCAL_BAND_MAX: 3400,
+  ENTER_PROB: 65,                 // entra em estado vocal acima disso...
+  EXIT_PROB: 45,                  // ...e só sai abaixo disso, com espera
+  ENTER_PROB_STRICT: 70,          // Modo Caixa: rigor maior
+  EXIT_PROB_STRICT: 48,
+  EXIT_HOLD_SEC: 0.32,            // tempo abaixo do limiar pra sair
+  MIN_SUSTAIN_SEC: 0.24,          // pitch sustentado mínimo pra entrar (canto x conversa/grito)
+  PROB_SMOOTH_TAU_SEC: 0.12,      // suavização da probabilidade
+  LEAK_UPDATE_MAX_PROB: 35,       // perfil do vazamento só aprende com voz improvável
+  LEAK_LEARN_TAU_SEC: 2.5,        // aprendizado lento do vazamento
+  PITCH_CLARITY_MIN: 0.45,        // confiança mínima do pitch fora da caixa
+  MIN_SEGMENT_SEC: 0.16,          // transição mais curta que isso não vira nota
+  SEGMENT_GAP_SEC: 0.28,          // silêncio que fecha um segmento
+  MAX_SEGMENTS: 300,
+  MAX_UNCERTAIN_SPANS: 200,
+  // Pesos transparentes da probabilidade (somam 1,00)
+  WEIGHTS: {
+    excess: 0.20,      // energia acima do vazamento instrumental
+    harmonic: 0.16,    // razão harmônica (energia nos harmônicos do pitch)
+    pitchConf: 0.16,   // confiança/clareza do pitch
+    vocalBand: 0.10,   // energia excedente nas bandas vocais 300-3400 Hz
+    flatness: 0.10,    // inverso do achatamento espectral (palma/ruído = plano)
+    centroid: 0.04,    // centro espectral em região vocal
+    continuity: 0.10,  // continuidade melódica entre quadros
+    sustain: 0.10,     // sustentação da nota (vogal longa)
+    vibrato: 0.04      // vibrato suave em nota sustentada (bônus)
+  },
+  INSTABILITY_PENALTY: 22,        // pitch pulando = conversa
+  TRANSIENT_PENALTY: 25           // explosão de banda larga = palma
+};
+function svdClamp01(v){ return Math.max(0, Math.min(1, isFinite(v) ? v : 0)); }
+function svdRms(buf){
+  var sum = 0;
+  for(var i = 0; i < buf.length; i++) sum += buf[i] * buf[i];
+  return buf.length ? Math.sqrt(sum / buf.length) : 0;
+}
+function svdBandCenters(){
+  var edges = SVD_CFG.BAND_EDGES, centers = [];
+  for(var i = 0; i < edges.length - 1; i++)
+    centers.push(Math.sqrt(edges[i] * edges[i + 1]));
+  return centers;
+}
+/* Potência por banda a partir do espectro (potência por bin). Se rms for
+   dado, normaliza o total 60-8000 Hz pra rms^2, pra bandas, vazamento e
+   limiares viverem na mesma escala. */
+function svdBandPowersFromSpectrum(powerBins, sampleRate, fftSize, rms){
+  var edges = SVD_CFG.BAND_EDGES;
+  var bands = new Array(edges.length - 1).fill(0);
+  if(!powerBins || !powerBins.length || !sampleRate || !fftSize) return bands;
+  var binHz = sampleRate / fftSize;
+  for(var i = 0; i < powerBins.length; i++){
+    var freq = i * binHz;
+    if(freq < edges[0] || freq >= edges[edges.length - 1]) continue;
+    for(var b = 0; b < bands.length; b++){
+      if(freq >= edges[b] && freq < edges[b + 1]){
+        bands[b] += Math.max(0, powerBins[i] || 0);
+        break;
+      }
+    }
+  }
+  var total = bands.reduce(function(a, v){ return a + v; }, 0);
+  if(rms != null && total > 0){
+    var scale = (rms * rms) / total;
+    bands = bands.map(function(v){ return v * scale; });
+  }
+  return bands;
+}
+function svdAnalyserSpectrum(rms){
+  if(!mic.analyser || !mic.ctx) return { bandPowers: null, spectrumPower: null };
+  var bins = mic.analyser.frequencyBinCount;
+  var db = new Float32Array(bins);
+  if(mic.analyser.getFloatFrequencyData) mic.analyser.getFloatFrequencyData(db);
+  else {
+    var bytes = new Uint8Array(bins);
+    mic.analyser.getByteFrequencyData(bytes);
+    for(var i = 0; i < bins; i++) db[i] = -100 + (bytes[i] / 255) * 70;
+  }
+  var power = new Float32Array(bins);
+  for(var j = 0; j < bins; j++)
+    power[j] = isFinite(db[j]) ? Math.pow(10, db[j] / 10) : 0;
+  return {
+    bandPowers: svdBandPowersFromSpectrum(power, mic.ctx.sampleRate, mic.analyser.fftSize, rms),
+    spectrumPower: power
+  };
+}
+function svdCentroidFromBands(bands){
+  var centers = svdBandCenters(), weighted = 0, total = 0;
+  (bands || []).forEach(function(p, i){
+    weighted += centers[i] * Math.max(0, p || 0);
+    total += Math.max(0, p || 0);
+  });
+  return total > 0 ? weighted / total : 0;
+}
+function svdFlatnessFromBands(bands){
+  var edges = SVD_CFG.BAND_EDGES, densities = [];
+  (bands || []).forEach(function(p, i){
+    densities.push(Math.max(0, p || 0) / (edges[i + 1] - edges[i]));
+  });
+  if(!densities.length) return 1;
+  var eps = 1e-14;
+  var geo = Math.exp(densities.reduce(function(a, d){
+    return a + Math.log(d + eps);
+  }, 0) / densities.length);
+  var arith = densities.reduce(function(a, d){ return a + d; }, 0) / densities.length;
+  return arith > 0 ? svdClamp01(geo / arith) : 1;
+}
+/* Razão harmônica: energia perto dos harmônicos do pitch sobre a energia
+   das bandas vocais. Sem espectro, usa a clareza da autocorrelação. */
+function svdHarmonicRatio(spectrumPower, sampleRate, fftSize, freq, clarity){
+  if(!spectrumPower || !freq || freq <= 0) return svdClamp01(clarity || 0);
+  var binHz = sampleRate / fftSize, harm = 0, vocal = 0;
+  for(var i = 0; i < spectrumPower.length; i++){
+    var f = i * binHz, p = Math.max(0, spectrumPower[i] || 0);
+    if(f >= SVD_CFG.VOCAL_BAND_MIN && f <= SVD_CFG.VOCAL_BAND_MAX) vocal += p;
+  }
+  for(var k = 1; k <= 6; k++){
+    var target = freq * k;
+    if(target > 6000) break;
+    var lo = Math.max(0, Math.floor(target * 0.94 / binHz));
+    var hi = Math.min(spectrumPower.length - 1, Math.ceil(target * 1.06 / binHz));
+    var peak = 0;
+    for(var j = lo; j <= hi; j++) peak = Math.max(peak, spectrumPower[j] || 0);
+    harm += peak * Math.max(1, Math.round(target * 0.06 / binHz));
+  }
+  return vocal > 0 ? svdClamp01(harm / vocal) : svdClamp01(clarity || 0);
+}
+function svdLeakBandsFromRms(leakRms){
+  // Forma típica de instrumental vazando (grave/médio forte), total = rms^2
+  var shape = [0.16, 0.15, 0.14, 0.13, 0.11, 0.09, 0.07, 0.05, 0.04, 0.03, 0.02, 0.01];
+  var total = shape.reduce(function(a, v){ return a + v; }, 0);
+  var power = Math.pow(leakRms || 0.005, 2);
+  return shape.map(function(v){ return power * v / total; });
+}
+function createVoiceDetector(){
+  var leakBands = svdLeakBandsFromRms(0.005);
+  var probSmooth = 0, vocal = false, exitTimer = 0;
+  var prevMidi = null, sustainMidi = null, sustainSec = 0, noPitchSec = 0;
+  var instabilityEma = 0, prevRms = 0, transientPenalty = 0;
+  var midiHist = [];
+  var segments = [], uncertainSpans = [];
+  var segCurrent = null, segCandidate = null, segGapSec = 0;
+  var uncertainCurrent = null, uncertainGapSec = 0;
+  var last = null;
+
+  function reset(newLeakBands, leakRms){
+    if(Array.isArray(newLeakBands)
+       && newLeakBands.length === SVD_CFG.BAND_EDGES.length - 1
+       && newLeakBands.some(function(v){ return Number(v) > 0; })){
+      leakBands = newLeakBands.map(function(v){
+        return Math.max(0, Number(v) || 0);
+      });
+    } else {
+      leakBands = svdLeakBandsFromRms(leakRms || 0.005);
+    }
+    probSmooth = 0; vocal = false; exitTimer = 0;
+    prevMidi = null; sustainMidi = null; sustainSec = 0; noPitchSec = 0;
+    instabilityEma = 0; prevRms = 0; transientPenalty = 0;
+    midiHist = []; segments = []; uncertainSpans = [];
+    segCurrent = null; segCandidate = null; segGapSec = 0;
+    uncertainCurrent = null; uncertainGapSec = 0;
+    last = null;
+  }
+  function bandFeatures(bands, rms, threshold){
+    var centers = svdBandCenters();
+    var total = 0, leakTotal = 0, excess = 0, vocalExcess = 0, vocalTotal = 0;
+    bands.forEach(function(p, i){
+      p = Math.max(0, p || 0);
+      total += p;
+      leakTotal += Math.max(0, leakBands[i] || 0);
+      var ex = Math.max(0, p - (leakBands[i] || 0));
+      excess += ex;
+      if(centers[i] >= SVD_CFG.VOCAL_BAND_MIN
+         && centers[i] <= SVD_CFG.VOCAL_BAND_MAX){
+        vocalExcess += ex; vocalTotal += p;
+      }
+    });
+    var excessRatio = total > 0 ? excess / total : 0;
+    var levelScore = threshold > 0 && rms > 0
+      ? svdClamp01(0.35 + 0.65 * Math.log2(rms / threshold)) : 0;
+    return {
+      totalPower: total, leakPower: leakTotal,
+      leakRms: Math.sqrt(leakTotal),
+      excessRatio: excessRatio,
+      excessScore: svdClamp01(excessRatio * 1.5) * (0.35 + 0.65 * levelScore),
+      vocalRatio: excess > 0 ? vocalExcess / excess
+        : (total > 0 ? vocalTotal / total : 0),
+      flatness: svdFlatnessFromBands(bands),
+      centroid: svdCentroidFromBands(bands),
+      levelScore: levelScore
+    };
+  }
+  function prefilter(bands, rms, threshold){
+    if(!bands || rms < 0.006) return false;
+    if(vocal) return true;
+    var f = bandFeatures(bands, rms, threshold);
+    var score = 0.5 * f.excessScore
+      + 0.3 * svdClamp01((f.vocalRatio - 0.3) / 0.55)
+      + 0.2 * svdClamp01(1 - f.flatness * 1.4);
+    return score > 0.30 || rms >= threshold * 1.6;
+  }
+  function vibratoScore(nowSec){
+    if(sustainSec < 0.5) return 0;
+    var pts = midiHist.filter(function(p){ return nowSec - p.t <= 0.9; });
+    if(pts.length < 10) return 0;
+    var mean = pts.reduce(function(a, p){ return a + p.midi; }, 0) / pts.length;
+    var dev = Math.sqrt(pts.reduce(function(a, p){
+      return a + (p.midi - mean) * (p.midi - mean);
+    }, 0) / pts.length);
+    if(dev < 0.10 || dev > 0.85) return 0;
+    var crossings = 0;
+    for(var i = 1; i < pts.length; i++){
+      if((pts[i - 1].midi - mean) * (pts[i].midi - mean) < 0) crossings++;
+    }
+    // Vibrato típico 4-7 Hz: ~7-13 cruzamentos em 0,9 s
+    return crossings >= 5 && crossings <= 16 ? 1 : 0.35;
+  }
+  function newSegAccum(midiRound, nowSec){
+    return { midi: midiRound, start: nowSec, end: nowSec, duration: 0,
+             sumCents: 0, sumCentsSq: 0, withinDur: 0,
+             sumProb: 0, sumClarity: 0, frames: 0 };
+  }
+  function segAccumulate(acc, midiFloat, prob, clarity, nowSec, dt){
+    var cents = (midiFloat - acc.midi) * 100;
+    acc.end = nowSec;
+    acc.duration += dt;
+    acc.sumCents += cents * dt;
+    acc.sumCentsSq += cents * cents * dt;
+    if(Math.abs(cents) <= 50) acc.withinDur += dt;
+    acc.sumProb += prob * dt;
+    acc.sumClarity += clarity * dt;
+    acc.frames++;
+  }
+  function closeSegment(acc){
+    if(!acc || acc.duration < SVD_CFG.MIN_SEGMENT_SEC) return;
+    var meanCents = acc.sumCents / acc.duration;
+    var variance = Math.max(0, acc.sumCentsSq / acc.duration
+      - meanCents * meanCents);
+    var seg = {
+      midi: acc.midi, note: noteNameOf(acc.midi),
+      start: acc.start, end: acc.end, duration: acc.duration,
+      meanCents: Math.round(meanCents),
+      within50Pct: Math.round(acc.withinDur / acc.duration * 100),
+      stability: Math.round(svdClamp01(1 - Math.sqrt(variance) / 50) * 100),
+      meanProb: Math.round(acc.sumProb / acc.duration),
+      meanClarity: Math.round(acc.sumClarity / acc.duration * 100) / 100,
+      uncertain: (acc.sumProb / acc.duration) < 72
+    };
+    var prev = segments[segments.length - 1];
+    if(prev && prev.midi === seg.midi && seg.start - prev.end < 0.35){
+      var totalDur = prev.duration + seg.duration;
+      prev.meanCents = Math.round(
+        (prev.meanCents * prev.duration + seg.meanCents * seg.duration) / totalDur);
+      prev.within50Pct = Math.round(
+        (prev.within50Pct * prev.duration + seg.within50Pct * seg.duration) / totalDur);
+      prev.stability = Math.round(
+        (prev.stability * prev.duration + seg.stability * seg.duration) / totalDur);
+      prev.meanProb = Math.round(
+        (prev.meanProb * prev.duration + seg.meanProb * seg.duration) / totalDur);
+      prev.end = seg.end;
+      prev.duration = totalDur;
+      prev.uncertain = prev.meanProb < 72;
+      return;
+    }
+    if(segments.length < SVD_CFG.MAX_SEGMENTS) segments.push(seg);
+  }
+  function feedSegment(midiFloat, prob, clarity, nowSec, dt){
+    segGapSec = 0;
+    var midiRound = Math.round(midiFloat);
+    if(!segCurrent){
+      segCurrent = newSegAccum(midiRound, nowSec);
+      segAccumulate(segCurrent, midiFloat, prob, clarity, nowSec, dt);
+      return;
+    }
+    if(midiRound === segCurrent.midi){
+      segCandidate = null; // transição curta ignorada
+      segAccumulate(segCurrent, midiFloat, prob, clarity, nowSec, dt);
+      return;
+    }
+    if(!segCandidate || segCandidate.midi !== midiRound)
+      segCandidate = newSegAccum(midiRound, nowSec);
+    segAccumulate(segCandidate, midiFloat, prob, clarity, nowSec, dt);
+    if(segCandidate.duration >= SVD_CFG.MIN_SEGMENT_SEC){
+      closeSegment(segCurrent);
+      segCurrent = segCandidate;
+      segCandidate = null;
+    }
+  }
+  function feedSegmentGap(dt){
+    segGapSec += dt;
+    if(segGapSec >= SVD_CFG.SEGMENT_GAP_SEC){
+      closeSegment(segCurrent);
+      segCurrent = null; segCandidate = null;
+    }
+  }
+  function feedUncertain(isUncertain, midiFloat, prob, nowSec, dt){
+    if(isUncertain){
+      uncertainGapSec = 0;
+      if(!uncertainCurrent){
+        uncertainCurrent = { start: nowSec, end: nowSec, duration: 0,
+                             midiSum: 0, midiDur: 0, sumProb: 0 };
+      }
+      uncertainCurrent.end = nowSec;
+      uncertainCurrent.duration += dt;
+      uncertainCurrent.sumProb += prob * dt;
+      if(midiFloat !== null && midiFloat !== undefined){
+        uncertainCurrent.midiSum += midiFloat * dt;
+        uncertainCurrent.midiDur += dt;
+      }
+      return;
+    }
+    uncertainGapSec += dt;
+    if(uncertainGapSec >= 0.3) closeUncertain();
+  }
+  function closeUncertain(){
+    if(uncertainCurrent && uncertainCurrent.duration >= 0.2
+       && uncertainSpans.length < SVD_CFG.MAX_UNCERTAIN_SPANS){
+      uncertainSpans.push({
+        midi: uncertainCurrent.midiDur > 0
+          ? Math.round(uncertainCurrent.midiSum / uncertainCurrent.midiDur)
+          : null,
+        start: uncertainCurrent.start, end: uncertainCurrent.end,
+        duration: uncertainCurrent.duration,
+        meanProb: Math.round(
+          uncertainCurrent.sumProb / uncertainCurrent.duration),
+        uncertain: true
+      });
+    }
+    uncertainCurrent = null;
+  }
+  function update(frame){
+    frame = frame || {};
+    var dt = Math.max(0.005, Math.min(0.2, frame.dt || 0.04));
+    var nowSec = frame.nowSec || 0;
+    var rms = Math.max(0, frame.rms || 0);
+    var threshold = frame.thresholdRms || BT_CFG.BASE_RMS;
+    var strict = !!frame.strict;
+    var bands = frame.bandPowers;
+    if(!bands && frame.spectrumPower){
+      bands = svdBandPowersFromSpectrum(frame.spectrumPower,
+        frame.sampleRate || 44100, frame.fftSize || 2048, rms);
+    }
+    if(!bands){
+      var shape = svdLeakBandsFromRms(1);
+      bands = shape.map(function(v){ return v * rms * rms; });
+    }
+    var freq = frame.pitchFreq || 0;
+    var clarity = svdClamp01(frame.pitchClarity || 0);
+    var hasPitch = freq > 60 && freq < 1200;
+    var midiFloat = hasPitch ? 69 + 12 * Math.log2(freq / 440) : null;
+
+    // Sustentação, continuidade e instabilidade do pitch
+    if(hasPitch){
+      noPitchSec = 0;
+      if(prevMidi !== null){
+        var jump = Math.min(1, Math.abs(midiFloat - prevMidi) / 3.5);
+        instabilityEma += 0.25 * (jump - instabilityEma);
+      }
+      if(sustainMidi !== null && Math.abs(midiFloat - sustainMidi) <= 0.8){
+        sustainSec += dt;
+        sustainMidi = sustainMidi * 0.85 + midiFloat * 0.15;
+      } else {
+        sustainMidi = midiFloat;
+        sustainSec = dt;
+      }
+      prevMidi = midiFloat;
+      midiHist.push({ t: nowSec, midi: midiFloat });
+      while(midiHist.length && nowSec - midiHist[0].t > 1.2) midiHist.shift();
+    } else {
+      noPitchSec += dt;
+      instabilityEma *= Math.exp(-dt / 0.4);
+      if(noPitchSec > 0.15){ sustainSec = 0; sustainMidi = null; prevMidi = null; }
+    }
+    // Transiente explosivo (palma): salto de energia num quadro só
+    if(prevRms > 0.004 && rms > prevRms * 2.3 && rms >= threshold)
+      transientPenalty = SVD_CFG.TRANSIENT_PENALTY;
+    else transientPenalty *= Math.exp(-dt / 0.18);
+    prevRms = rms;
+
+    var bf = bandFeatures(bands, rms, threshold);
+    var harmonic = hasPitch
+      ? svdHarmonicRatio(frame.spectrumPower, frame.sampleRate || 44100,
+          frame.fftSize || 2048, freq, clarity)
+      : 0;
+    var centroidScore = bf.centroid <= 0 ? 0
+      : bf.centroid < 400 ? svdClamp01(bf.centroid / 400)
+      : bf.centroid <= 3400 ? 1
+      : svdClamp01(1 - (bf.centroid - 3400) / 3600);
+    var features = {
+      excess: bf.excessScore,
+      excessRatio: bf.excessRatio,
+      harmonic: harmonic,
+      pitchConf: hasPitch ? clarity : 0,
+      vocalBand: svdClamp01((bf.vocalRatio - 0.3) / 0.55),
+      flatness: bf.flatness,
+      flatnessScore: svdClamp01(1 - bf.flatness * 1.5),
+      centroid: bf.centroid,
+      centroidScore: centroidScore,
+      continuity: hasPitch ? svdClamp01(1 - instabilityEma * 0.95) : 0,
+      sustain: svdClamp01(sustainSec / 0.5),
+      sustainSec: sustainSec,
+      vibrato: hasPitch ? vibratoScore(nowSec) : 0,
+      instability: instabilityEma,
+      leakRms: bf.leakRms
+    };
+    var w = SVD_CFG.WEIGHTS;
+    var prob = 100 * (
+      w.excess * features.excess
+      + w.harmonic * features.harmonic
+      + w.pitchConf * features.pitchConf
+      + w.vocalBand * features.vocalBand
+      + w.flatness * features.flatnessScore
+      + w.centroid * features.centroidScore
+      + w.continuity * features.continuity
+      + w.sustain * features.sustain
+      + w.vibrato * features.vibrato);
+    prob -= SVD_CFG.INSTABILITY_PENALTY * instabilityEma
+      * (sustainSec < 0.3 ? 1 : 0.35);
+    if(bf.flatness > 0.45) prob -= transientPenalty;
+    // Tetos de honestidade: sem pitch, sem excesso sobre o vazamento ou
+    // com pitch duvidoso, ninguém vira "cantor" automaticamente.
+    if(!hasPitch) prob = Math.min(prob, 30);
+    if(hasPitch && clarity < 0.5) prob = Math.min(prob, 60);
+    else if(hasPitch && clarity < 0.6)
+      prob = Math.min(prob, strict ? 64 : 70);
+    if(bf.excessRatio < 0.10) prob = Math.min(prob, 42);
+    else if(bf.excessRatio < 0.18) prob = Math.min(prob, 55);
+    else if(bf.excessRatio < 0.28) prob = Math.min(prob, 68);
+    if(rms < threshold) prob = Math.min(prob, 40);
+    // Energia excedente fora das bandas vocais (baixo/bateria do
+    // instrumental) não vira canto, mesmo com pitch melódico limpo.
+    if(bf.vocalRatio < 0.42) prob = Math.min(prob, 60);
+    else if(bf.vocalRatio < 0.52) prob = Math.min(prob, 72);
+    if(sustainSec < 0.12) prob = Math.min(prob, 58);
+    else if(sustainSec < SVD_CFG.MIN_SUSTAIN_SEC)
+      prob = Math.min(prob, strict ? 62 : 68);
+    if(frame.echoSuppressed) prob = Math.min(prob, 30);
+    prob = Math.max(0, Math.min(100, prob));
+
+    var alpha = 1 - Math.exp(-dt / SVD_CFG.PROB_SMOOTH_TAU_SEC);
+    probSmooth += alpha * (prob - probSmooth);
+    if(frame.echoSuppressed) probSmooth = Math.min(probSmooth, 40);
+
+    // Histerese: entra alto e sustentado, sai baixo por um tempo
+    var enterProb = strict ? SVD_CFG.ENTER_PROB_STRICT : SVD_CFG.ENTER_PROB;
+    var exitProb = strict ? SVD_CFG.EXIT_PROB_STRICT : SVD_CFG.EXIT_PROB;
+    if(!vocal){
+      if(probSmooth > enterProb && hasPitch
+         && sustainSec >= SVD_CFG.MIN_SUSTAIN_SEC
+         && clarity >= SVD_CFG.PITCH_CLARITY_MIN
+         && !frame.echoSuppressed){
+        vocal = true;
+        exitTimer = 0;
+      }
+    } else if(probSmooth < exitProb || frame.echoSuppressed){
+      exitTimer += dt;
+      if(exitTimer >= SVD_CFG.EXIT_HOLD_SEC || frame.echoSuppressed){
+        vocal = false;
+        exitTimer = 0;
+      }
+    } else {
+      exitTimer = 0;
+    }
+
+    // Perfil do vazamento: só aprende quando voz é improvável
+    // (introdução, pausas, trechos instrumentais). Congela com voz.
+    if(!vocal && rms > 0.004
+       && (probSmooth < SVD_CFG.LEAK_UPDATE_MAX_PROB
+           || (bf.excessRatio < 0.18 && probSmooth < 48)
+           || (rms < threshold * 0.9 && probSmooth < 55
+               && instabilityEma < 0.35))){
+      var rate = 1 - Math.exp(-dt / SVD_CFG.LEAK_LEARN_TAU_SEC);
+      for(var i = 0; i < leakBands.length; i++){
+        leakBands[i] += rate * (Math.max(0, bands[i] || 0) - leakBands[i]);
+      }
+    }
+
+    var stateLabel;
+    if(vocal) stateLabel = "voz";
+    else if(probSmooth >= exitProb) stateLabel = "incerto";
+    else if(rms >= threshold * 0.8
+            && (instabilityEma > 0.35 || bf.flatness > 0.5
+                || (hasPitch && sustainSec < 0.15)))
+      stateLabel = "conversa";
+    else stateLabel = "instrumental";
+
+    if(vocal && hasPitch)
+      feedSegment(midiFloat, probSmooth, clarity, nowSec, dt);
+    else
+      feedSegmentGap(dt);
+    feedUncertain(stateLabel === "incerto" && rms >= threshold * 0.8,
+      midiFloat, probSmooth, nowSec, dt);
+
+    last = {
+      prob: Math.round(probSmooth), probRaw: Math.round(prob),
+      vocal: vocal, state: stateLabel,
+      pitchFreq: hasPitch ? freq : 0, clarity: clarity,
+      midi: midiFloat, features: features,
+      leakRms: bf.leakRms, excessRatio: bf.excessRatio,
+      segmentCount: segments.length + (segCurrent ? 1 : 0)
+    };
+    return last;
+  }
+  function finish(){
+    closeSegment(segCurrent);
+    segCurrent = null; segCandidate = null;
+    closeUncertain();
+    vocal = false;
+    return {
+      segments: segments.slice(),
+      uncertainSpans: uncertainSpans.slice(),
+      leakBands: leakBands.slice()
+    };
+  }
+  return {
+    reset: reset, update: update, finish: finish, prefilter: prefilter,
+    last: function(){ return last; },
+    isVocal: function(){ return vocal; },
+    leakProfile: function(){ return leakBands.slice(); },
+    segments: function(){ return segments.slice(); }
+  };
+}
+var voiceDetector = createVoiceDetector();
+function voiceDetectorEnabled(){
+  return !state || state.voiceDetector !== false;
+}
+function voiceDiagEnabled(){
+  return !!(state && state.voiceDiag);
+}
+function resetVoiceDetectorFromProfile(){
+  var p = (typeof btProfile === "function") ? btProfile() : null;
+  voiceDetector.reset(p ? p.bands : null, p ? p.leakRms : 0.005);
+}
+var SVD_STATE_LABELS = {
+  voz: "Voz cantada",
+  instrumental: "Instrumental",
+  conversa: "Conversa / ruído",
+  incerto: "Incerto"
+};
+function renderVoiceDiag(det, res){
+  var show = voiceDiagEnabled();
+  [["stage-voice-diag", "diag"], ["prep-voice-diag", "prep-diag"]]
+    .forEach(function(pair){
+      var box = $(pair[0]);
+      if(!box) return;
+      box.hidden = !show;
+      if(!show || !det) return;
+      var prefix = pair[1];
+      var stateEl = $(prefix + "-state");
+      if(stateEl){
+        stateEl.textContent = SVD_STATE_LABELS[det.state] || det.state;
+        stateEl.className = "voice-diag-state " + det.state;
+      }
+      var probEl = $(prefix + "-prob");
+      if(probEl) probEl.textContent = det.prob + "%";
+      var probFill = $(prefix + "-prob-fill");
+      if(probFill) probFill.style.width = det.prob + "%";
+      var leakEl = $(prefix + "-leak");
+      if(leakEl) leakEl.textContent = btFmtLevel(det.leakRms);
+      var pitchEl = $(prefix + "-pitch");
+      if(pitchEl) pitchEl.textContent = det.pitchFreq
+        ? noteNameOf(Math.round(det.midi)) + " · "
+          + Math.round(det.pitchFreq) + " Hz"
+        : "—";
+      var confEl = $(prefix + "-conf");
+      if(confEl) confEl.textContent = Math.round(det.clarity * 100) + "%";
+    });
+  var side = document.querySelector(".stage-side");
+  if(side) side.classList.toggle("voice-diag-on", show);
+}
+/* Mapa das notas no resultado: trilha da voz (nota x tempo). Verde =
+   bem centrada, âmbar = desviada, cinza = trecho incerto. */
+function noteMapSvg(segments, uncertainSpans, totalSec){
+  var segs = (segments || []).filter(function(s){ return s && s.midi != null; });
+  var spans = (uncertainSpans || []).filter(function(s){ return s; });
+  if(!segs.length && !spans.length) return "";
+  var total = Math.max(totalSec || 0, 1);
+  segs.concat(spans).forEach(function(s){
+    total = Math.max(total, s.end || 0);
+  });
+  var midis = segs.map(function(s){ return s.midi; })
+    .concat(spans.filter(function(s){ return s.midi != null; })
+      .map(function(s){ return s.midi; }));
+  var lo = midis.length ? Math.min.apply(null, midis) - 2 : 48;
+  var hi = midis.length ? Math.max.apply(null, midis) + 2 : 72;
+  if(hi - lo < 7){ hi += 3; lo -= 3; }
+  var W = 640, H = 150, padL = 44, padR = 10, padT = 10, padB = 20;
+  function x(t){ return padL + (t / total) * (W - padL - padR); }
+  function y(m){ return padT + (hi - m) / (hi - lo) * (H - padT - padB); }
+  var rowH = Math.max(5, (H - padT - padB) / (hi - lo) * 0.82);
+  var out = '<svg class="note-map" viewBox="0 0 ' + W + ' ' + H
+    + '" role="img" aria-label="Mapa das notas cantadas ao longo da música">';
+  for(var m = lo; m <= hi; m++){
+    var isC = ((m % 12) + 12) % 12 === 0;
+    out += '<line x1="' + padL + '" x2="' + (W - padR) + '" y1="' + y(m)
+      + '" y2="' + y(m) + '" class="note-map-grid' + (isC ? " c" : "") + '"/>';
+    if(isC){
+      out += '<text x="' + (padL - 6) + '" y="' + (y(m) + 4)
+        + '" class="note-map-label" text-anchor="end">'
+        + esc(noteNameOf(m)) + '</text>';
+    }
+  }
+  spans.forEach(function(s){
+    var yy = s.midi != null ? y(s.midi) : H - padB - rowH / 2;
+    out += '<rect x="' + x(s.start) + '" y="' + (yy - rowH / 2)
+      + '" width="' + Math.max(3, x(s.end) - x(s.start))
+      + '" height="' + rowH + '" rx="3" class="note-map-uncertain"><title>'
+      + 'Trecho incerto · ' + Math.round(s.duration * 10) / 10 + 's</title></rect>';
+  });
+  segs.forEach(function(s){
+    var cls = s.uncertain ? "note-map-uncertain"
+      : Math.abs(s.meanCents) <= 18 ? "note-map-good" : "note-map-off";
+    out += '<rect x="' + x(s.start) + '" y="' + (y(s.midi) - rowH / 2)
+      + '" width="' + Math.max(3, x(s.end) - x(s.start))
+      + '" height="' + rowH + '" rx="3" class="' + cls + '"><title>'
+      + esc(s.note) + ' · ' + Math.round(s.duration * 10) / 10 + 's · desvio '
+      + (s.meanCents > 0 ? "+" : "") + s.meanCents + ' cents · '
+      + s.within50Pct + '% dentro de ±50 cents</title></rect>';
+  });
+  out += '<text x="' + padL + '" y="' + (H - 4)
+    + '" class="note-map-label">0:00</text>'
+    + '<text x="' + (W - padR) + '" y="' + (H - 4)
+    + '" class="note-map-label" text-anchor="end">'
+    + fmtClock(total) + '</text></svg>';
+  return out;
+}
+if(typeof window !== "undefined"){
+  window.KaraokeVoiceDetector = {
+    SVD_CFG: SVD_CFG,
+    createVoiceDetector: createVoiceDetector,
+    svdBandPowersFromSpectrum: svdBandPowersFromSpectrum,
+    svdFlatnessFromBands: svdFlatnessFromBands,
+    svdCentroidFromBands: svdCentroidFromBands,
+    svdHarmonicRatio: svdHarmonicRatio,
+    svdLeakBandsFromRms: svdLeakBandsFromRms,
+    noteMapSvg: noteMapSvg,
+    voiceDetector: voiceDetector,
+    voiceDetectorEnabled: voiceDetectorEnabled
+  };
+}
+
+
 /* ---------- Pontuação com microfone ---------- */
 var mic = { on:false, stream:null, ctx:null, analyser:null, sourceNode:null, raf:0, purpose:null, denied:false };
 var sing = null, lastFrameAt = 0, lastVoicedAt = 0, prepStatusKey = "";
+var lastAnalysisAt = 0; // análise pesada desacoplada do RAF (25x/s)
 function emptySeg(){ return { totalTime:0, voicedTime:0, rmsSum:0, rmsFrames:0 }; }
 function resetScoring(){
   sing = {
@@ -4381,8 +5121,10 @@ function resetScoring(){
     totalTime:0, voicedTime:0, rmsSum:0, rmsFrames:0, hist:{}, centsSum:0,
     varSum:0, varCount:0, lastMidi:null, segs:[emptySeg(), emptySeg(), emptySeg()]
   };
-  lastFrameAt = 0; lastVoicedAt = 0;
+  lastFrameAt = 0; lastVoicedAt = 0; lastAnalysisAt = 0;
   btEchoGate.reset();
+  resetVoiceDetectorFromProfile();
+  renderVoiceDiag(null);
   clearBtSyncTimers();
   renderBtStageNote();
   updateBtMeterMarks();
@@ -4643,32 +5385,64 @@ function micLoop(){
   if(!mic.on || !mic.analyser) return;
   mic.raf = requestAnimationFrame(micLoop);
   var now = performance.now();
-  var dt = lastFrameAt ? Math.min(0.1, (now - lastFrameAt) / 1000) : 1/60;
-  if(dt <= 0) dt = 1/60;
-  lastFrameAt = now;
   var buf = new Float32Array(mic.analyser.fftSize);
   mic.analyser.getFloatTimeDomainData(buf);
   if(document.body.getAttribute("data-screen") === "stage") drawWave(buf);
-  var res = detectPitch(buf, mic.ctx.sampleRate);
-  updateMeters(levelFromRms(res.rms));
-  updateBtLiveMeters(res.rms);
+  var rmsNow = svdRms(buf);
+  updateMeters(levelFromRms(rmsNow));
+  updateBtLiveMeters(rmsNow);
+  // Análise pesada (espectro + pitch + detector) a 25x/segundo;
+  // onda e medidores seguem no RAF sem travar a interface.
+  if(now - lastAnalysisAt < SVD_CFG.ANALYSIS_INTERVAL_MS) return;
+  var dt = lastAnalysisAt
+    ? Math.min(0.1, (now - lastAnalysisAt) / 1000)
+    : SVD_CFG.ANALYSIS_INTERVAL_MS / 1000;
+  if(dt <= 0) dt = SVD_CFG.ANALYSIS_INTERVAL_MS / 1000;
+  lastAnalysisAt = now;
+  lastFrameAt = now;
+  var spectrum = svdAnalyserSpectrum(rmsNow);
+  var bandPowers = spectrum.bandPowers;
+  var threshold = btEnabled() ? btThreshold() : BT_CFG.BASE_RMS;
+  // Pitch só quando há chance real de voz (pré-filtro por energia/bandas);
+  // calibração de vozes e teste sempre calculam.
+  var needPitch = mic.purpose === "calibrate" || mic.purpose === "test"
+    || (mic.purpose === "sing"
+        && (!voiceDetectorEnabled()
+            || voiceDetector.prefilter(bandPowers, rmsNow, threshold)));
+  var res = needPitch
+    ? detectPitch(buf, mic.ctx.sampleRate)
+    : { freq: -1, rms: rmsNow, clarity: 0 };
   var rawHasPitch = res.freq > 60 && res.freq < 1200;
-  var hasPitch = rawHasPitch;
-  var frameMidi = null, frameCentroid = 0;
-  if(mic.purpose === "calibrate" || (mic.purpose === "sing" && duetActive()))
-    frameCentroid = spectralCentroid();
+  var frameMidi = rawHasPitch ? 69 + 12 * Math.log2(res.freq / 440) : null;
+  var frameCentroid = svdCentroidFromBands(bandPowers);
   if(mic.purpose === "btcal"){
-    collectBtCalFrame(dt, res);
+    collectBtCalFrame(dt, res, bandPowers);
     return;
   }
   if(mic.purpose === "calibrate"){
-    collectCalibrationFrame(dt, res, hasPitch, frameCentroid);
+    collectCalibrationFrame(dt, res, rawHasPitch, frameCentroid);
     return;
   }
 
   if(mic.purpose === "test"){
-    var testVoiced = btFrameVoiced(res, rawHasPitch);
+    var detTest = null;
+    if(voiceDetectorEnabled()){
+      detTest = voiceDetector.update({
+        dt: dt, nowSec: now / 1000, rms: res.rms, bandPowers: bandPowers,
+        spectrumPower: spectrum.spectrumPower,
+        sampleRate: mic.ctx.sampleRate, fftSize: mic.analyser.fftSize,
+        pitchFreq: rawHasPitch ? res.freq : 0,
+        pitchClarity: res.clarity || 0,
+        thresholdRms: threshold, strict: btEnabled()
+      });
+      renderVoiceDiag(detTest, res);
+    }
+    var testVoiced = detTest
+      ? (detTest.vocal || detTest.prob > SVD_CFG.ENTER_PROB)
+      : btFrameVoiced(res, rawHasPitch);
     if(testVoiced) setPrepMicStatus("Microfone pronto — sua voz tá chegando. Pode começar!", "ok", "test-ready");
+    else if(detTest && detTest.state === "incerto")
+      setPrepMicStatus("Som incerto por aqui — canta uma frase sustentada perto do tablet pra confirmar a captação.", "warn", "test-uncertain");
     else if(rawHasPitch && btEnabled())
       setPrepMicStatus("Som abaixo do limiar da caixa ou pitch duvidoso — aproxima o tablet dos cantores ou abaixa a caixa.", "warn", "test-bt-low");
     else if(res.rms >= 0.006) setPrepMicStatus("Voz fraca — chega mais perto do tablet.", "warn", "test-weak");
@@ -4681,12 +5455,33 @@ function micLoop(){
     return;
   }
 
-  // Modo Caixa: só pontua acima do limiar dinâmico, com pitch confiável
-  // e fora da cauda do eco. Fora do modo, hasPitch é a detecção atual.
-  hasPitch = btFrameVoiced(res, rawHasPitch);
+  // Gate da cauda do eco (Modo Caixa) alimenta o detector e a pontuação
+  var echoSuppressed = false;
   if(btEnabled() && rawHasPitch && res.rms >= btThreshold()){
     if(btEchoGate.update(res.rms, btThreshold(), now / 1000))
-      hasPitch = false;
+      echoSuppressed = true;
+  }
+  var pitchReliable = rawHasPitch && (res.clarity || 0)
+    >= (btEnabled() ? BT_CFG.PITCH_CLARITY_MIN : SVD_CFG.PITCH_CLARITY_MIN);
+  var det = null, hasPitch;
+  if(voiceDetectorEnabled()){
+    det = voiceDetector.update({
+      dt: dt, nowSec: (sing ? sing.totalTime : 0) + dt,
+      rms: res.rms, bandPowers: bandPowers,
+      spectrumPower: spectrum.spectrumPower,
+      sampleRate: mic.ctx.sampleRate, fftSize: mic.analyser.fftSize,
+      pitchFreq: rawHasPitch ? res.freq : 0,
+      pitchClarity: res.clarity || 0,
+      thresholdRms: threshold, strict: btEnabled(),
+      echoSuppressed: echoSuppressed
+    });
+    // Só pontua voz cantada provável com pitch confiável acima do limiar:
+    // instrumental, conversa, palmas, ruído e eco não geram presença.
+    hasPitch = !!(det.vocal && pitchReliable
+      && res.rms >= threshold && !echoSuppressed);
+    renderVoiceDiag(det, res);
+  } else {
+    hasPitch = btFrameVoiced(res, rawHasPitch) && !echoSuppressed;
   }
 
   sing.frames++;
@@ -4696,9 +5491,8 @@ function micLoop(){
   seg.totalTime += dt; seg.rmsSum += res.rms; seg.rmsFrames++;
 
   if(hasPitch){
-    var midiFloat = 69 + 12 * Math.log2(res.freq / 440);
+    var midiFloat = frameMidi;
     var midi = Math.round(midiFloat);
-    frameMidi = midiFloat;
     var cents = Math.abs(midiFloat - midi) * 100; // 0 = afinado, 50 = no meio do caminho
     // Nota generosa de festa: perto da nota já rende bem. (fórmula preservada)
     var frameScore = Math.max(35, 100 - cents * 1.1);
@@ -4728,6 +5522,15 @@ function micLoop(){
   var recentVoice = now - lastVoicedAt < 700 && sing.voiced > 0;
   var sealText, sealCls;
   if(recentVoice){ sealText = "Cantando"; sealCls = "singing"; }
+  else if(det && det.state === "conversa"){
+    sealText = "Conversa ou ruído não pontua"; sealCls = "weak";
+  }
+  else if(det && det.state === "incerto"){
+    sealText = "Incerto — canta sustentado, perto do tablet"; sealCls = "weak";
+  }
+  else if(det && det.state === "instrumental" && res.rms >= threshold * 0.8){
+    sealText = "Instrumental — sem voz cantada"; sealCls = "weak";
+  }
   else if(rawHasPitch && btEnabled() && res.rms < btThreshold()){
     sealText = "Abaixo do limiar da caixa"; sealCls = "weak";
   }
@@ -4754,9 +5557,11 @@ function micLoop(){
   })(sing.lastNote, recentVoice, hasPitch, levelFromRms(res.rms),
      sealText, sealCls, liveScore, dt);
   if(duetActive()){
-    updateDuetAttribution(dt, hasPitch, frameMidi, frameCentroid);
+    updateDuetAttribution(dt, hasPitch, hasPitch ? frameMidi : null,
+      frameCentroid, det ? det.prob : null);
   }
 }
+
 var waveLevels = new Array(56).fill(0);
 function drawWave(buf){
   var canvas = $("wave"), ctx = canvas.getContext("2d");
@@ -5104,9 +5909,21 @@ function finishSong(endedNaturally){
   var item = current, sgs = itemSingers(item), sg = sgs[0];
   var duet = sgs.length > 1;
   var score = null, classification = null, metrics = null, participation = null;
+  var noteSegments = null, uncertainSpans = null, noteTotalSec = 0;
   if(currentMode === "mic"){
     score = micFinalScore();
     metrics = computeMetrics();
+    if(voiceDetectorEnabled()){
+      var detDone = voiceDetector.finish();
+      noteSegments = detDone.segments;
+      uncertainSpans = detDone.uncertainSpans;
+      noteTotalSec = sing ? sing.totalTime : 0;
+      // Vazamento adaptado durante a música vira referência da próxima
+      if(btEnabled() && btProfile()){
+        btProfile().bands = detDone.leakBands;
+        saveState();
+      }
+    }
     if(duet){
       // Dueto NÃO alimenta o tipo vocal individual de nenhum dos dois.
       participation = duetParticipation();
@@ -5131,7 +5948,8 @@ function finishSong(endedNaturally){
   stopMic();
   resultCtx = { item:item, mode:currentMode, score:score, vote:null,
                 registered:false, classification:classification, metrics:metrics,
-                participation:participation };
+                participation:participation, noteSegments:noteSegments,
+                uncertainSpans:uncertainSpans, noteTotalSec:noteTotalSec };
   setScreen("result");
   renderResult();
 }
@@ -5212,6 +6030,30 @@ function participationCardHtml(ctx, sgs){
     + '.</p></div>';
   return html;
 }
+function noteMapCardHtml(ctx, m, singPct){
+  var svg = noteMapSvg(ctx.noteSegments, ctx.uncertainSpans, ctx.noteTotalSec);
+  var html = '<div class="card note-map-card"><div class="card-title">'
+    + IC.music + 'Mapa das notas</div>';
+  if(svg){
+    html += svg
+      + '<div class="note-map-legend">'
+      + '<span><i style="background:#2fd66f"></i>Bem centrada</span>'
+      + '<span><i style="background:#f2b33d"></i>Desviada</span>'
+      + '<span><i style="background:#8a94a0"></i>Trecho incerto</span>'
+      + '<span>Trilha estimada da voz, sem melodia de referência</span></div>';
+  } else {
+    html += '<p class="note-map-empty">'
+      + (ctx.noteSegments === null
+          ? "Detector de voz cantada desligado nesta música — liga em Ajustes pra ver a trilha das notas aqui."
+          : "Poucas notas sustentadas detectadas pra desenhar a trilha. Canta trechos mais longos e perto do tablet na próxima.")
+      + '</p>';
+  }
+  html += '<div class="timeline-bar" style="margin-top:10px"><div class="timeline-sing" style="width:' + singPct + '%"></div></div>'
+    + '<div class="timeline-labels"><span>Cantando <strong>' + fmtClock(m.singingSec) + '</strong> (' + singPct + '%)</span>'
+    + '<span>Silêncio <strong>' + fmtClock(m.silenceSec) + '</strong></span></div>'
+    + '</div>';
+  return html;
+}
 function renderResult(){
   var ctx = resultCtx, item = ctx.item, sgs = itemSingers(item), sg = sgs[0];
   var duet = sgs.length > 1;
@@ -5256,10 +6098,7 @@ function renderResult(){
                    "semitons de salto médio entre notas", signalFor(m.variation * 10, 18, 10))
       + metricHtml("Volume médio", m.volumePct + "%", "força da voz no microfone", signalFor(m.volumePct, 45, 30))
       + '</div>';
-    right += '<div class="card"><div class="card-title">' + IC.music + 'Tempo cantando e silêncio</div>'
-      + '<div class="timeline-bar"><div class="timeline-sing" style="width:' + singPct + '%"></div></div>'
-      + '<div class="timeline-labels"><span>Cantando <strong>' + fmtClock(m.singingSec) + '</strong> (' + singPct + '%)</span>'
-      + '<span>Silêncio <strong>' + fmtClock(m.silenceSec) + '</strong></span></div></div>';
+    right += noteMapCardHtml(ctx, m, singPct);
     var segLabels = ["Começo", "Meio", "Final"];
     right += '<div class="card"><div class="card-title">' + IC.spark + 'Força por trecho'
       + '<button type="button" class="help-btn" data-help aria-label="Como a força por trecho é calculada" style="margin-left:auto">?</button></div>'
@@ -5436,6 +6275,8 @@ function openSettings(){
   renderBtSettings();
   $("opt-filter").checked = state.filter;
   $("opt-reduce-motion").checked = !!state.reduceMotion;
+  $("opt-voice-detector").checked = state.voiceDetector !== false;
+  $("opt-voice-diag").checked = !!state.voiceDiag;
   $("reduce-motion-hint").textContent = systemReducedMotion()
     ? "Seu aparelho já pede movimento reduzido, então as animações ficam reduzidas mesmo com esta opção desligada."
     : "Vale na hora e fica salvo neste aparelho.";
@@ -5460,6 +6301,23 @@ $("opt-reduce-motion").addEventListener("change", function(){
   toast(state.reduceMotion
     ? "Animações reduzidas neste aparelho."
     : "Animações completas de volta!", "success");
+});
+$("opt-voice-detector").addEventListener("change", function(){
+  state.voiceDetector = $("opt-voice-detector").checked;
+  saveState();
+  resetVoiceDetectorFromProfile();
+  toast(state.voiceDetector
+    ? "Detector de voz cantada ligado: só voz cantada provável pontua."
+    : "Detector desligado: pontuação volta a contar qualquer pitch detectado.",
+    "success");
+});
+$("opt-voice-diag").addEventListener("change", function(){
+  state.voiceDiag = $("opt-voice-diag").checked;
+  saveState();
+  renderVoiceDiag(voiceDetector.last());
+  toast(state.voiceDiag
+    ? "Diagnóstico de voz visível no painel do palco e na preparação."
+    : "Diagnóstico de voz oculto.", "success");
 });
 $("key-save").addEventListener("click", function(){
   var key = cleanKey($("key-input").value);
@@ -6185,6 +7043,11 @@ function estimateDuetVoice(frame, refs){
     return { who:"both", confidence: Math.min(s1, s2), scores:[s1, s2] };
   if(top < cfg.CONF_MIN || margin < cfg.MARGIN_MIN)
     return { who:"uncertain", confidence: top, scores:[s1, s2] };
+  // Com o detector de voz, identificar UMA pessoa exige voz cantada
+  // provável; a separação voz/instrumento não afirma quem cantou junto.
+  if(frame.voiceProb !== null && frame.voiceProb !== undefined
+     && frame.voiceProb < (frame.strict ? 78 : 68))
+    return { who:"uncertain", confidence: top, scores:[s1, s2] };
   return {
     who: s1 > s2 ? "1" : "2",
     confidence: Math.min(1, top * (0.6 + 0.4 * Math.min(1, margin / 0.35))),
@@ -6265,7 +7128,7 @@ function renderDuetIdState(){
     ? "Marcado: <strong>" + esc(duetWhoLabel(duetTrack.manualWho)) + "</strong> · " + autoText
     : autoText;
 }
-function updateDuetAttribution(dt, hasPitch, midi, centroid){
+function updateDuetAttribution(dt, hasPitch, midi, centroid, voiceProb){
   if(!duetTrack) resetDuetTrack();
   if(hasPitch && midi !== null){
     if(duetTrack.sustainedMidi !== null
@@ -6285,7 +7148,8 @@ function updateDuetAttribution(dt, hasPitch, midi, centroid){
     }
   }
   var estimate = estimateDuetVoice(
-    { midi: midi, centroid: centroid, sustainedSec: duetTrack.sustainedSec, voiced: hasPitch },
+    { midi: midi, centroid: centroid, sustainedSec: duetTrack.sustainedSec,
+      voiced: hasPitch, voiceProb: voiceProb, strict: btEnabled() },
     duetRefs);
   if(estimate.who !== duetTrack.autoWho){
     duetTrack.autoWho = estimate.who;
