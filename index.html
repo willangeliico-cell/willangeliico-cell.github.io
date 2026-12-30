@@ -1110,6 +1110,48 @@ body.reduced-motion .bt-meter-fill{transition:none}
 .notice .notice-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .notice .notice-actions button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--border);background:var(--bg-deep);color:var(--text);font-weight:700;text-decoration:none}
 .notice .notice-actions button.primary{border-color:rgba(47,214,111,.55);color:var(--accent)}
+/* Ajustes finais 1280x800: selo, diagnóstico no dueto+caixa, resultado dueto */
+/* 1) cápsula do selo acompanha uma ou duas linhas sem quebrar feio */
+.status-seal{display:inline-block;max-width:100%;box-sizing:border-box;line-height:1.35;border-radius:16px;overflow-wrap:break-word}
+@media (min-width:1024px){
+  /* 2) dueto + diagnóstico (cenário com caixa): compacta o painel e sobe o
+     diagnóstico pra antes do volume, pra caber sem rolar; próxima/abrir
+     fila seguem fixos no rodapé do painel */
+  .stage-side.duet.voice-diag-on{padding:12px;gap:7px}
+  .stage-side.duet.voice-diag-on #side-mic{display:flex;flex-direction:column;gap:6px}
+  .stage-side.duet.voice-diag-on #side-mic>*{margin-top:0!important}
+  .stage-side.duet.voice-diag-on .side-label{font-size:13px}
+  .stage-side.duet.voice-diag-on .help-btn{width:26px;height:26px}
+  .stage-side.duet.voice-diag-on .score-wrap{width:56px;height:56px}
+  .stage-side.duet.voice-diag-on .score-wrap .score-big{font-size:25px}
+  .stage-side.duet.voice-diag-on .note-value{font-size:22px}
+  .stage-side.duet.voice-diag-on .status-seal{font-size:13px;padding:5px 11px}
+  .stage-side.duet.voice-diag-on .duet-id{order:5;padding:8px;gap:6px}
+  .stage-side.duet.voice-diag-on .duet-id-btn{min-height:48px;padding:4px}
+  .stage-side.duet.voice-diag-on .duet-id-btn .avatar{width:24px;height:24px;font-size:13px}
+  .stage-side.duet.voice-diag-on .btn-auto{min-height:36px}
+  .stage-side.duet.voice-diag-on .part-stack{height:10px}
+  .stage-side.duet.voice-diag-on .part-stack-labels{font-size:10.5px;margin-top:3px}
+  .stage-side.duet.voice-diag-on #stage-voice-diag{order:6;margin-top:0;padding:6px 9px;gap:3px;font-size:12px}
+  .stage-side.duet.voice-diag-on .voice-diag-vals{flex-wrap:nowrap;font-size:11.5px}
+  .stage-side.duet.voice-diag-on #side-mic>div:has(#stage-meter-fill){order:7}
+  .stage-side.duet.voice-diag-on .bt-stage-note{order:8;margin-top:0;font-size:11.5px;line-height:1.3}
+  /* 3) resultado: espaçamentos menores pra observação final caber inteira
+     sem rolar e sem invadir a barra de ações (solo e dueto) */
+  .result-body{padding:10px 24px}
+  .result-right{gap:8px}
+  .result-right .card{padding:10px 14px}
+  .result-right .card-title{margin-bottom:5px;font-size:16px}
+  .result-right .metric{padding:10px 12px}
+  .result-right .metric .m-value{font-size:25px}
+  .note-map{height:88px}
+  .note-map-legend{margin-top:4px;font-size:11.5px}
+  .result-right .timeline-bar{margin-top:7px!important}
+  .result-right .timeline-labels{margin-top:5px;font-size:12.5px}
+  .result-right .force-row{margin:6px 0}
+  .result-right .tip-card p{font-size:14px;line-height:1.4}
+  .result-note{line-height:1.4;padding-bottom:2px}
+}
 @media (max-width:1023px){
   .prep-scroll{overflow:visible}
   #side-mic,#side-vote{overflow:visible}
@@ -5175,7 +5217,9 @@ function noteMapSvg(segments, uncertainSpans, totalSec){
   var lo = midis.length ? Math.min.apply(null, midis) - 2 : 48;
   var hi = midis.length ? Math.max.apply(null, midis) + 2 : 72;
   if(hi - lo < 7){ hi += 3; lo -= 3; }
-  var W = 640, H = 150, padL = 44, padR = 10, padT = 10, padB = 20;
+  /* viewBox perto do tamanho real do card em 1280x800 (~784x88): o mapa
+     ocupa a largura útil sem distorcer rótulos e 8 unidades ≈ 8px */
+  var W = 784, H = 88, padL = 42, padR = 8, padT = 8, padB = 18;
   function x(t){ return padL + (t / total) * (W - padL - padR); }
   function y(m){ return padT + (hi - m) / (hi - lo) * (H - padT - padB); }
   var rowH = Math.max(8, (H - padT - padB) / (hi - lo) * 0.82);
