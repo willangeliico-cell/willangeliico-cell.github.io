@@ -1021,6 +1021,17 @@ body.reduced-motion #screen-result.revealing .final-sub{opacity:1;transform:none
 .bt-cal-item small{display:block;color:var(--dim);font-weight:600;margin-top:2px}
 .bt-cal-item .bt-cal-state{font-weight:800;white-space:nowrap}
 .bt-cal-item.recal{border-color:var(--select);color:var(--select)}
+.bt-cal-voice-card{border:1px solid var(--border);border-radius:16px;padding:8px;background:var(--bg-deep)}
+.bt-cal-voice-card.recal{border-color:var(--select)}
+.bt-cal-voice-head{display:flex;gap:8px;align-items:stretch}
+.bt-cal-voice-head .bt-cal-item{flex:1;border-radius:12px}
+.bt-cal-expand{flex:none;border-radius:12px;white-space:nowrap}
+.bt-cal-sublist{display:flex;flex-direction:column;gap:8px;margin:8px 0 2px 18px}
+.bt-cal-sublist[hidden]{display:none}
+.bt-cal-subitem{border-radius:12px;min-height:44px}
+.bt-cal-proc{border:1px dashed var(--border);border-radius:14px;padding:4px 12px 10px;margin-bottom:8px}
+.bt-cal-proc-body[hidden]{display:none}
+.bt-cal-proc-note{font-size:12.5px;color:var(--dim);margin:2px 0 8px}
 .bt-cal-review{display:flex;flex-direction:column;gap:6px;margin:10px 0;font-size:14px}
 .bt-count{font-size:40px;font-weight:900;text-align:center;color:var(--accent);line-height:1.1}
 .bt-progress{height:8px;background:var(--surface-2);border-radius:999px;overflow:hidden;margin:8px 0 14px}
@@ -2676,14 +2687,17 @@ body.reduced-motion #stage-avatar.party-jump{animation:none}
       <div class="bt-meter-row"><span>Voz detectada</span><div class="bt-meter"><div class="bt-meter-fill voice" id="cal-bt-voice-fill"></div><div class="bt-meter-mark" id="cal-bt-voice-mark"></div></div><span class="bt-meter-val" id="cal-bt-voice-val">—</span></div>
     </div>
     <div class="bt-guidance" id="bt-cal-guidance" hidden style="margin-bottom:12px"></div>
-    <div class="field" style="margin-bottom:8px">
-      <label>Comparar processamento do microfone</label>
-      <div class="bt-proc-row">
-        <button type="button" class="btn-ghost" id="bt-cal-proc-off">Desligado</button>
-        <button type="button" class="btn-ghost" id="bt-cal-proc-on">Ligado</button>
-        <button type="button" class="btn-ghost" id="bt-cal-proc-measure">Medir nível atual</button>
+    <div class="bt-cal-proc" id="bt-cal-proc-box">
+      <button type="button" class="fold-toggle" id="bt-cal-proc-toggle" aria-expanded="false" aria-controls="bt-cal-proc-body">Processamento do microfone<span class="voice-diag-state" id="bt-cal-proc-state"></span><span class="fold-arrow" aria-hidden="true">▾</span></button>
+      <div class="bt-cal-proc-body" id="bt-cal-proc-body" hidden>
+        <div class="bt-cal-proc-note">Controle separado — não é item de calibração e não entra na lista “O que calibrar”. Trocar sinaliza itens medidos em outro modo, sem misturar em silêncio.</div>
+        <div class="bt-proc-row">
+          <button type="button" class="btn-ghost" id="bt-cal-proc-off">Desligado</button>
+          <button type="button" class="btn-ghost" id="bt-cal-proc-on">Ligado</button>
+          <button type="button" class="btn-ghost" id="bt-cal-proc-measure">Medir nível atual</button>
+        </div>
+        <div class="bt-status" id="bt-cal-proc-status" role="status"></div>
       </div>
-      <div class="bt-status" id="bt-cal-proc-status" role="status"></div>
     </div>
     <div class="dialog-actions">
       <button class="btn-primary" id="bt-cal-start" type="button">Começar</button>
@@ -9695,13 +9709,15 @@ function btCalItemOf(profile, key){
   return none;
 }
 function btCalItems(profile, singers, proc){
+  /* Três itens principais na tela: Ambiente, Caixa e Voz (agrupador
+     visual dos cantores). Por baixo, os itens são os mesmos de antes. */
   var items = [
-    { key:"noise", label:"Ruído da sala" },
-    { key:"leak", label:"Vazamento da caixa" }
+    { key:"noise", label:"Ambiente", desc:"Ruído da sala" },
+    { key:"leak", label:"Caixa", desc:"Vazamento do instrumental" }
   ];
   (singers || []).forEach(function(sg){
     items.push({ key:"voice:" + sg.id, label:"Voz de " + sg.name,
-                 singerId: sg.id });
+                 singerId: sg.id, singerName: sg.name });
   });
   items.forEach(function(it){
     var cur = btCalItemOf(profile, it.key);
@@ -9717,6 +9733,58 @@ function btCalItems(profile, singers, proc){
 function btCalSaturated(value){
   return typeof value === "number" && isFinite(value)
     && value >= BT_CAL_SAT_RMS;
+}
+/* Estado do valor salvo de um item, pra sublista e cards. */
+function btCalValueState(item){
+  if(!item || item.value == null) return "sem calibração";
+  if(btCalSaturated(item.value)) return "saturado";
+  return "calibrado";
+}
+/* Agrupador Voz: estado derivado da seleção dos cantores.
+   Tocar no agrupador alterna manter todas ↔ recalibrar todas:
+   se alguma voz está marcada, desmarca todas (mantém todas);
+   se nenhuma está, marca todas. Expandir/recolher é separado
+   e nunca mexe na seleção. */
+function btCalVoiceItems(items){
+  return (items || []).filter(function(it){
+    return it.key.indexOf("voice:") === 0;
+  });
+}
+function btCalVoiceGroup(items){
+  var voices = btCalVoiceItems(items);
+  var selected = voices.filter(function(it){ return it.selected; }).length;
+  var state = selected === 0 ? "none"
+    : selected === voices.length ? "all" : "some";
+  var who = voices.length === 1 ? "1 cantor"
+    : voices.length + " cantores";
+  var summary = !voices.length ? "nenhum cantor cadastrado"
+    : who + " · " + (selected === 0 ? "nenhum pra recalibrar"
+      : selected === voices.length ? "todos pra recalibrar"
+      : selected + " pra recalibrar");
+  return { total: voices.length, selected: selected, state: state,
+           summary: summary };
+}
+function btCalSetVoiceSelected(items, selected){
+  btCalVoiceItems(items).forEach(function(it){
+    it.selected = !!selected;
+  });
+  return btCalVoiceGroup(items);
+}
+function btCalToggleVoiceGroup(items){
+  return btCalSetVoiceSelected(items,
+    btCalVoiceGroup(items).selected === 0);
+}
+/* Os três itens principais da lista, na ordem da tela. */
+function btCalMainGroups(items){
+  var byKey = {};
+  (items || []).forEach(function(it){ byKey[it.key] = it; });
+  return [
+    { key:"ambiente", label:"Ambiente", item: byKey.noise || null },
+    { key:"caixa", label:"Caixa", item: byKey.leak || null },
+    { key:"voz", label:"Voz", item: null,
+      voices: btCalVoiceItems(items),
+      group: btCalVoiceGroup(items) }
+  ];
 }
 function btCalSkipLabel(hasValue){
   return hasValue ? "Manter valor atual" : "Pular sem calibrar";
@@ -10032,6 +10100,17 @@ function renderBtProcessing(){
     var el = $(id);
     if(el && !btComparePending) el.textContent = text;
   });
+  /* Controle recolhível da calibração: estado atual visível sem
+     expandir; fora da lista de itens, não afeta a seleção. */
+  var procState = $("bt-cal-proc-state");
+  if(procState)
+    procState.textContent = proc === "on" ? "ligado" : "desligado";
+  var procToggle = $("bt-cal-proc-toggle");
+  if(procToggle)
+    procToggle.setAttribute("aria-expanded",
+      btCalProcExpanded ? "true" : "false");
+  var procBody = $("bt-cal-proc-body");
+  if(procBody) procBody.hidden = !btCalProcExpanded;
 }
 function renderBtStageNote(){
   var el = $("stage-bt-note");
@@ -10130,6 +10209,7 @@ function micConstraints(processing, deviceId){
 /* --- Calibração seletiva da caixa: seleção, rascunho, comparação,
    revisão e merge parcial. Cancelar descarta o rascunho. --- */
 var btCal = null;
+var btCalProcExpanded = false; /* controle separado, fora dos itens */
 var btCompare = { off: null, on: null };
 var btComparePending = null;
 function btCalSingers(){
@@ -10153,6 +10233,7 @@ function openBtCalibration(){
   btCal = {
     phase: "select", /* select | measure | compare | review | done */
     items: btCalItems(btProfile(), btCalSingers(), proc),
+    voicesExpanded: false, /* ajustado abaixo conforme a seleção inicial */
     steps: [], idx: 0, samples: [], running: false, done: false,
     draft: {}, compareKey: null,
     bandSums: { noise: null, leak: null }, bandCounts: { noise: 0, leak: 0 },
@@ -10160,6 +10241,10 @@ function openBtCalibration(){
     prevOn: !!(typeof mic !== "undefined" && mic && mic.on),
     prevPurpose: (typeof mic !== "undefined" && mic) ? mic.purpose : null
   };
+  /* Sublista abre sozinha só quando alguma voz já vem marcada
+     (sem calibração); tudo calibrado começa recolhido no resumo. */
+  btCal.voicesExpanded = btCalVoiceGroup(btCal.items).selected > 0;
+  btCalProcExpanded = false;
   closeOverlay("ov-settings");
   openOverlay("ov-bt-cal");
   renderBtCal();
@@ -10199,35 +10284,104 @@ function btCalBuildSteps(){
 function btCalItemByKey(key){
   return btCal.items.filter(function(it){ return it.key === key; })[0] || null;
 }
+function btCalItemInfo(it){
+  var info = it.desc ? it.desc + " · " : "";
+  if(it.value != null){
+    info += "Atual: " + btFmtLevel(it.value)
+      + (btCalValueState(it) === "saturado" ? " (saturado)" : "")
+      + " · medido em " + btCalFmtDate(it.at)
+      + " · " + btCalProcLabel(it.proc);
+  } else {
+    info += "sem calibração";
+  }
+  if(it.modeMismatch)
+    info += " — medido em outro modo de processamento: manter ou recalibrar?";
+  return info;
+}
+function btCalItemButton(it, title, extraClass){
+  var btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "btn-ghost bt-cal-item" + (extraClass || "")
+    + (it.selected ? " recal" : "");
+  btn.setAttribute("aria-pressed", it.selected ? "true" : "false");
+  var left = document.createElement("span");
+  left.textContent = title;
+  var small = document.createElement("small");
+  small.textContent = btCalItemInfo(it);
+  left.appendChild(small);
+  var stateEl = document.createElement("span");
+  stateEl.className = "bt-cal-state";
+  stateEl.textContent = it.selected ? "Recalibrar" : "Manter atual";
+  btn.appendChild(left); btn.appendChild(stateEl);
+  btn.addEventListener("click", function(){
+    if(!canWriteAction()) return;
+    it.selected = !it.selected;
+    renderBtCal();
+  });
+  return btn;
+}
 function renderBtCalSelect(){
   var box = $("bt-cal-select");
   box.innerHTML = "";
-  btCal.items.forEach(function(it){
-    var btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "btn-ghost bt-cal-item" + (it.selected ? " recal" : "");
-    btn.setAttribute("aria-pressed", it.selected ? "true" : "false");
-    var info = it.value != null
-      ? "Atual: " + btFmtLevel(it.value) + " · medido em "
-        + btCalFmtDate(it.at) + " · " + btCalProcLabel(it.proc)
-      : "Sem calibração salva";
-    if(it.modeMismatch)
-      info += " — medido em outro modo de processamento: manter ou recalibrar?";
+  /* Só três itens principais: Ambiente, Caixa e Voz. */
+  btCalMainGroups(btCal.items).forEach(function(g){
+    if(g.key !== "voz"){
+      if(g.item) box.appendChild(btCalItemButton(g.item, g.label, ""));
+      return;
+    }
+    var group = g.group;
+    var card = document.createElement("div");
+    card.className = "bt-cal-voice-card"
+      + (group.selected > 0 ? " recal" : "");
+    var head = document.createElement("div");
+    head.className = "bt-cal-voice-head";
+    var main = document.createElement("button");
+    main.type = "button";
+    main.className = "btn-ghost bt-cal-item"
+      + (group.selected > 0 ? " recal" : "");
+    main.setAttribute("aria-pressed",
+      group.state === "all" ? "true" : "false");
+    main.disabled = group.total === 0;
     var left = document.createElement("span");
-    left.textContent = it.label;
+    left.textContent = "Voz";
     var small = document.createElement("small");
-    small.textContent = info;
+    small.textContent = group.summary;
     left.appendChild(small);
     var stateEl = document.createElement("span");
     stateEl.className = "bt-cal-state";
-    stateEl.textContent = it.selected ? "Recalibrar" : "Manter atual";
-    btn.appendChild(left); btn.appendChild(stateEl);
-    btn.addEventListener("click", function(){
+    stateEl.textContent = group.state === "all" ? "Recalibrar"
+      : group.state === "some" ? "Recalibrar alguns" : "Manter atual";
+    main.appendChild(left); main.appendChild(stateEl);
+    main.addEventListener("click", function(){
       if(!canWriteAction()) return;
-      it.selected = !it.selected;
+      /* Agrupador: alguma marcada → mantém todas;
+         nenhuma marcada → recalibrar todas. */
+      btCalToggleVoiceGroup(btCal.items);
       renderBtCal();
     });
-    box.appendChild(btn);
+    var expand = document.createElement("button");
+    expand.type = "button";
+    expand.className = "btn-ghost bt-cal-expand";
+    expand.textContent = btCal.voicesExpanded ? "Cantores ▴" : "Cantores ▾";
+    expand.setAttribute("aria-expanded",
+      btCal.voicesExpanded ? "true" : "false");
+    expand.disabled = group.total === 0;
+    expand.addEventListener("click", function(){
+      /* Expandir/recolher nunca marca nem desmarca. */
+      btCal.voicesExpanded = !btCal.voicesExpanded;
+      renderBtCal();
+    });
+    head.appendChild(main); head.appendChild(expand);
+    card.appendChild(head);
+    var sub = document.createElement("div");
+    sub.className = "bt-cal-sublist";
+    sub.hidden = !btCal.voicesExpanded;
+    g.voices.forEach(function(it){
+      sub.appendChild(btCalItemButton(it,
+        it.singerName || it.label, " bt-cal-subitem"));
+    });
+    card.appendChild(sub);
+    box.appendChild(card);
   });
 }
 function renderBtCalCompare(){
@@ -10310,7 +10464,7 @@ function renderBtCal(){
   skipBtn.hidden = true; altBtn.hidden = true;
   if(phase === "select"){
     var n = btCalSelectedItems().length;
-    instruction.textContent = "O que calibrar? Item já calibrado começa em “Manter atual”; sem calibração, marcado pra calibrar. Toca num item pra trocar.";
+    instruction.textContent = "O que calibrar? Ambiente, Caixa e Voz. Item já calibrado começa em “Manter atual”; sem calibração, marcado pra calibrar. Em Voz, toca pra manter ou recalibrar todas, ou abre Cantores pra escolher um por um.";
     startBtn.textContent = n === 0 ? "Manter tudo e fechar"
       : "Calibrar selecionados (" + n + ")";
     startBtn.disabled = false;
@@ -10663,6 +10817,11 @@ $("opt-bt-sync").addEventListener("input", function(){
 });
 $("bt-proc-off").addEventListener("click", function(){ setBtProcessing("off"); });
 $("bt-proc-on").addEventListener("click", function(){ setBtProcessing("on"); });
+$("bt-cal-proc-toggle").addEventListener("click", function(){
+  /* Só abre/fecha o controle separado; seleção e itens intactos. */
+  btCalProcExpanded = !btCalProcExpanded;
+  renderBtProcessing();
+});
 $("bt-cal-proc-off").addEventListener("click", function(){
   if(btCal && btCal.running){ toast("Termina a etapa atual antes de trocar o processamento."); return; }
   setBtProcessing("off");
@@ -10710,6 +10869,9 @@ if(typeof window !== "undefined"){
     btDelayVisual: btDelayVisual, openBtCalibration: openBtCalibration,
     btCal: function(){ return btCal; }, finishBtCalStep: finishBtCalStep,
     btCalItems: btCalItems, btCalMergeProfile: btCalMergeProfile,
+    btCalMainGroups: btCalMainGroups, btCalVoiceGroup: btCalVoiceGroup,
+    btCalToggleVoiceGroup: btCalToggleVoiceGroup,
+    btCalValueState: btCalValueState,
     btCalReview: btCalReview, btCalSaturated: btCalSaturated,
     btCalMixedSummary: btCalMixedSummary,
     btCalModeMismatches: btCalModeMismatches,
