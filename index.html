@@ -1842,8 +1842,9 @@ main{grid-template-columns:minmax(0,1fr) var(--side-w);min-height:0}
 .cf-audit-list{margin:4px 0 12px 18px;color:var(--dim);line-height:1.55}
 .cf-library-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);flex-wrap:wrap}
 .cf-library-info{flex:1;min-width:160px}
-.note-value-wrap{display:flex;flex-direction:column;align-items:flex-end;line-height:1.1}
-.note-sub{color:var(--dim);font-size:13px;font-weight:700}
+.note-value-wrap{display:flex;flex-direction:column;align-items:flex-end;line-height:1.1;min-width:0}
+.note-value{white-space:nowrap}
+.note-sub{color:var(--dim);font-size:13px;font-weight:700;white-space:nowrap}
 .note-trail-legend{color:var(--dim);font-size:12px;margin-top:4px}
 .voice-simple-lines{margin:8px 0;line-height:1.6;font-size:15.5px}
 .voice-simple-lines strong{color:var(--accent)}
@@ -5512,7 +5513,7 @@ function noteChangedAnim(note, recentVoice, trailNote){
   if(!liveAnim) liveAnim = freshLiveAnim();
   var el = $("live-note"), sub = $("live-note-sub");
   var midi = recentVoice ? midiFromNoteName(note) : null;
-  var text = midi !== null ? noteSimpleName(midi) : "––";
+  var text = midi !== null ? noteShortName(midi) : "––";
   var subText = midi !== null
     ? noteRegionLabel(midi) + " · " + note : "";
   if(el && el.textContent !== text){
@@ -9831,7 +9832,7 @@ function renderBtStageNote(){
       + (btState().syncMs ? " · sincronia " + btState().syncMs + " ms" : "")
       + (p ? "" : " · sem calibração, limiar conservador");
   } else if(src === "tablet"){
-    el.innerHTML = "<strong>Som no tablet</strong> · aprendendo o vazamento do alto-falante";
+    el.innerHTML = "<strong>Som no tablet</strong> · alto-falante perto do microfone";
   } else {
     el.innerHTML = "<strong>Caixa/TV sem microfone</strong> · tablet captando a sala";
   }
@@ -11482,6 +11483,112 @@ function fallbackNoteSegments(){
   return list;
 }
 
+
+/* SEAL-PURE-START */
+/* Selo de estado do palco com histerese de exibição.
+   As condições (limiares do detector, RMS, vazamento) continuam as
+   mesmas; aqui só se arbitra QUANDO cada aviso pode aparecer, pra
+   cantar junto com a voz guia do tablet não alternar avisos opostos
+   a cada quadro:
+   - "Cantando" entra imediatamente, como sempre;
+   - aviso de orientação segura no mínimo ~3 s antes de trocar por
+     outro aviso, e o novo aviso só assume se a condição persistir
+     ~0,8 s (alternância rápida nunca assume);
+   - "Ainda não tô te ouvindo" só depois de ~2 s de silêncio real
+     (silenceSec = tempo desde a última voz aceita);
+   - com vazamento alto, "abaixar o volume" é a candidata (prioridade
+     na escolha) e pode interromper "chegar mais perto" após a
+     persistência, sem esperar a permanência mínima inteira;
+   - microfone negado é terminal: fica até o reset da performance. */
+var SEAL_CFG = { WARN_HOLD_SEC: 3, WARN_PERSIST_SEC: 0.8,
+                 SILENCE_SEC: 2 };
+var SEAL_TEXTS = {
+  cantando:     { text: "Cantando", cls: "singing" },
+  volume:       { text: "Abaixa um pouquinho o volume do tablet pra eu ouvir sua voz melhor", cls: "weak" },
+  misturou:     { text: "Tô ouvindo som, mas a voz se misturou com o instrumental", cls: "weak" },
+  perto:        { text: "Chega um pouquinho mais perto pra eu te ouvir melhor", cls: "weak" },
+  instrumental: { text: "Instrumental tocando — sua vez já chega", cls: "weak" },
+  ainda:        { text: "Ainda não tô te ouvindo por aqui", cls: "" },
+  negado:       { text: "Microfone sem permissão", cls: "denied" },
+  pausado:      { text: "Pausado", cls: "weak" }
+};
+function sealIsWarning(key){
+  return key === "volume" || key === "misturou" || key === "perto"
+      || key === "instrumental";
+}
+/* Candidata do quadro, com as mesmas condições de sempre (os booleanos
+   são calculados no loop com os limiares atuais; nada muda aqui).
+   Prioridade: volume (vazamento alto) antes de misturou/perto. */
+function sealCandidateFor(c){
+  if(c.recentVoice) return "cantando";
+  if(c.leakHigh) return "volume";
+  if(c.detState === "conversa") return "misturou";
+  if(c.detState === "incerto") return "perto";
+  if(c.detState === "instrumental" && c.rmsInstr) return "instrumental";
+  if(c.rmsAudible) return "perto";
+  return "ainda";
+}
+function sealFreshState(shown, nowSec){
+  return { shown: shown || "ainda", shownAt: nowSec || 0,
+           pending: null, pendingSince: 0, warnSince: null };
+}
+/* Um passo da arbitragem. st é mutado (estado de permanência);
+   retorna a chave exibida. silenceSec: segundos desde a última voz
+   aceita (null quando ainda não houve voz nesta performance). */
+function sealStep(st, candidate, nowSec, silenceSec){
+  if(st.shown === "negado") return st.shown; // terminal até o reset
+  if(candidate === "cantando"){
+    if(st.shown !== "cantando"){ st.shown = "cantando"; st.shownAt = nowSec; }
+    st.pending = null; st.warnSince = null;
+    return st.shown;
+  }
+  if(candidate === st.shown){
+    st.pending = null;
+    if(!sealIsWarning(candidate)) st.warnSince = null;
+    return st.shown;
+  }
+  // candidata nova: registra persistência dela e do bloco de avisos
+  if(st.pending !== candidate){
+    st.pending = candidate; st.pendingSince = nowSec;
+  }
+  if(sealIsWarning(candidate)){
+    if(st.warnSince === null) st.warnSince = nowSec;
+  } else st.warnSince = null;
+  var persist = nowSec - st.pendingSince;
+  var held = nowSec - st.shownAt;
+  var ok = false;
+  if(candidate === "ainda"){
+    // silêncio real de ~2 s; sem voz anterior, a persistência da
+    // própria candidata mede o silêncio desde o começo do trecho
+    var sil = (silenceSec === null || silenceSec === undefined)
+      ? persist : silenceSec;
+    ok = sil >= SEAL_CFG.SILENCE_SEC - 1e-9
+      && (!sealIsWarning(st.shown) || held >= SEAL_CFG.WARN_HOLD_SEC - 1e-9);
+  } else if(sealIsWarning(candidate)){
+    if(sealIsWarning(st.shown)){
+      // troca de aviso: permanência mínima + persistência da nova
+      // condição; volume interrompe "perto" só com a persistência
+      ok = persist >= SEAL_CFG.WARN_PERSIST_SEC - 1e-9
+        && (held >= SEAL_CFG.WARN_HOLD_SEC - 1e-9
+            || (candidate === "volume" && st.shown === "perto"));
+    } else {
+      // saindo de Cantando/ainda/pausado: basta o bloco de avisos
+      // persistir ~0,8 s (alternância entre avisos não trava a saída,
+      // mas também não assume nenhum deles antes disso)
+      ok = st.warnSince !== null
+        && nowSec - st.warnSince >= SEAL_CFG.WARN_PERSIST_SEC - 1e-9;
+    }
+  }
+  if(ok){
+    st.shown = candidate; st.shownAt = nowSec;
+    st.pending = null;
+    if(!sealIsWarning(candidate)) st.warnSince = null;
+  }
+  return st.shown;
+}
+/* SEAL-PURE-END */
+var sealState = sealFreshState("ainda", 0);
+
 function emptySeg(){ return { totalTime:0, voicedTime:0, activeTime:0, rmsSum:0, rmsFrames:0, voicedRmsSum:0, voicedRmsFrames:0 }; }
 function resetScoring(){
   sing = {
@@ -11514,12 +11621,22 @@ function resetScoring(){
   $("live-num").textContent = "––";
   $("live-note").textContent = "––";
   var lnSub = $("live-note-sub"); if(lnSub) lnSub.textContent = "";
+  sealState = sealFreshState(mic.denied ? "negado" : "ainda",
+                             performance.now() / 1000);
   setSeal(mic.denied ? "Microfone sem permissão" : "Ainda não tô te ouvindo por aqui",
           mic.denied ? "denied" : "");
   showMicVoteFallback(!!mic.denied);
   updateMeters(0);
 }
 function setSeal(text, cls){
+  // Estados vindos de fora do loop (negado/indisponível/desligado e
+  // Pausado) sincronizam a permanência: negado é terminal até o reset
+  // e, ao retomar da pausa, Cantando entra na hora e aviso espera a
+  // persistência, sem herdar o aviso de antes da pausa.
+  if(cls === "denied" && sealState.shown !== "negado")
+    sealState = sealFreshState("negado", performance.now() / 1000);
+  else if(text === "Pausado" && sealState.shown !== "pausado")
+    sealState = sealFreshState("pausado", performance.now() / 1000);
   var el = $("live-seal");
   if(el.textContent !== text) el.textContent = text;
   el.className = "status-seal" + (cls ? " " + cls : "");
@@ -11982,27 +12099,18 @@ function micLoop(){
   else if(hasPitch){ sing.stableNote = sing.lastNote; sing.stableNoteSec = dt; }
   else if(sing.gapSec > 1.2){ sing.stableNote = ""; sing.stableNoteSec = 0; }
   var stableNote = sing.stableNoteSec >= 0.18 ? sing.stableNote : "";
-  var sealText, sealCls;
-  if(recentVoice){ sealText = "Cantando"; sealCls = "singing"; }
-  else if(audioSource() === "tablet" && det && det.leakRms > 0.05
-          && res.rms >= threshold && det.state !== "voz"){
-    sealText = "Abaixa um pouquinho o volume do tablet pra eu ouvir sua voz melhor";
-    sealCls = "weak";
-  }
-  else if(det && (det.state === "conversa" || det.state === "incerto")){
-    sealText = det.state === "conversa"
-      ? "Tô ouvindo som, mas a voz se misturou com o instrumental"
-      : "Chega um pouquinho mais perto pra eu te ouvir melhor";
-    sealCls = "weak";
-  }
-  else if(det && det.state === "instrumental" && res.rms >= threshold * 0.8){
-    sealText = "Instrumental tocando — sua vez já chega"; sealCls = "weak";
-  }
-  else if(res.rms >= 0.006){
-    sealText = "Chega um pouquinho mais perto pra eu te ouvir melhor";
-    sealCls = "weak";
-  }
-  else { sealText = "Ainda não tô te ouvindo por aqui"; sealCls = ""; }
+  // Candidata com as mesmas condições de sempre; quem decide quando
+  // ela aparece é a histerese do selo (sealStep), no callback visual.
+  var sealCandidate = sealCandidateFor({
+    recentVoice: recentVoice,
+    leakHigh: audioSource() === "tablet" && det && det.leakRms > 0.05
+      && res.rms >= threshold && det.state !== "voz",
+    detState: det ? det.state : null,
+    rmsInstr: res.rms >= threshold * 0.8,
+    rmsAudible: res.rms >= 0.006
+  });
+  var sealSilenceSec = sing.voiced > 0
+    ? Math.max(0, (now - lastVoicedAt) / 1000) : null;
   var meterTitle = $("stage-meter-title");
   if(meterTitle){
     var mt = (det && det.vocal) ? "Voz detectada" : "Som no microfone";
@@ -12015,13 +12123,15 @@ function micLoop(){
     liveScore = sing.lastLiveScore;
   if(liveScore !== null) sing.lastLiveScore = liveScore;
   // Exibição ao vivo acompanha a sincronia do Bluetooth (0 ms = imediato)
-  (function(note, recent, voiced, level, text, cls, score, frameDt, chip,
-              rms, thr, sustained){
+  (function(note, recent, voiced, level, candidate, silenceSec, score,
+              frameDt, chip, rms, thr, sustained){
     btDelayVisual(function(){
       noteChangedAnim(note, recent, chip);
       updateVoiceStreak(voiced, frameDt);
       updateAvatarGlow(level, voiced);
-      setSeal(text, cls);
+      var sealShown = SEAL_TEXTS[sealStep(sealState, candidate,
+        performance.now() / 1000, silenceSec)] || SEAL_TEXTS.ainda;
+      setSeal(sealShown.text, sealShown.cls);
       updateLiveScore(score, frameDt);
       if(duetActive()) updateDuetGlowAndParts(performance.now());
       if(typeof partyFeedSignal === "function")
@@ -12029,8 +12139,8 @@ function micLoop(){
           energy: partyEnergyNorm(rms, thr), sustainedSec: sustained });
     });
   })(sing.lastNote, recentVoice, hasPitch,
-     levelFromRms(res.rms), sealText, sealCls, liveScore, dt, stableNote,
-     res.rms, threshold, sing.stableNoteSec || 0);
+     levelFromRms(res.rms), sealCandidate, sealSilenceSec, liveScore, dt,
+     stableNote, res.rms, threshold, sing.stableNoteSec || 0);
   if(duetActive()){
     updateDuetAttribution(dt, hasPitch, hasPitch ? frameMidi : null,
       frameCentroid, det ? det.prob : null);
