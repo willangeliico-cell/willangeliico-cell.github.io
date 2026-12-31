@@ -2164,6 +2164,7 @@ body.reduced-motion #stage-avatar.party-jump{animation:none}
           <div class="fold-body" id="prep-diag-body" hidden>
           <div class="voice-diag-row"><span>Probabilidade</span><div class="bt-meter"><div class="bt-meter-fill" id="prep-diag-prob-fill"></div></div><span class="bt-meter-val" id="prep-diag-prob">0%</span></div>
           <div class="voice-diag-vals"><span>Instrumental <strong id="prep-diag-leak">—</strong></span><span>Pitch <strong id="prep-diag-pitch">—</strong></span><span>Confiança <strong id="prep-diag-conf">0%</strong></span></div>
+          <div class="voice-diag-vals"><span>Excesso s/ vazamento <strong id="prep-diag-excess">—</strong></span><span>Volume/vazamento <strong id="prep-diag-ratio">—</strong></span></div>
           </div>
         </div>
         <button type="button" class="btn-ghost btn-test" id="btn-test-mic">
@@ -2292,6 +2293,7 @@ body.reduced-motion #stage-avatar.party-jump{animation:none}
           <div class="voice-diag-head"><span>Diagnóstico de voz</span><span class="voice-diag-state" id="diag-state">Instrumental</span></div>
           <div class="voice-diag-row"><span>Probabilidade</span><div class="bt-meter"><div class="bt-meter-fill" id="diag-prob-fill"></div></div><span class="bt-meter-val" id="diag-prob">0%</span></div>
           <div class="voice-diag-vals"><span>Instrumental <strong id="diag-leak">—</strong></span><span>Pitch <strong id="diag-pitch">—</strong></span><span>Confiança <strong id="diag-conf">0%</strong></span></div>
+          <div class="voice-diag-vals"><span>Excesso s/ vazamento <strong id="diag-excess">—</strong></span><span>Volume/vazamento <strong id="diag-ratio">—</strong></span></div>
         </div>
       </div>
       <div id="side-vote" class="side-vote" hidden>
@@ -10322,7 +10324,14 @@ var SVD_CFG = {
   // vocalRatio/clarity rejeitavam canto sustentado misturado ao teclado.
   PROFILES: {
     tablet: { enter:60, exit:38, hold:0.95, sustain:0.20, clarityMin:0.34,
-              leakTau:1.4, learnMaxProb:48 },
+              leakTau:1.4, learnMaxProb:48,
+              // Anti falso-positivo do lead instrumental (som no tablet):
+              // vazamento alto + excesso baixo/moderado tem teto duro;
+              // porta exige excesso relevante E volume acima do vazamento.
+              leakHighRms:0.035, hardCapExcess:0.32,
+              entryExcess:0.32, entryLeakRatio:1.30,
+              slowLearnExcess:0.18, slowLearnTau:6,
+              midLearnTau:3.5, midLearnMaxExcess:0.45 },
     room:   { enter:60, exit:40, hold:0.85, sustain:0.22, clarityMin:0.40,
               leakTau:2.0, learnMaxProb:42 },
     bt:     { enter:64, exit:44, hold:0.75, sustain:0.24, clarityMin:0.45,
@@ -10675,6 +10684,7 @@ function createVoiceDetector(){
     var midiRaw = hasPitch ? 69 + 12 * Math.log2(freq / 440) : null;
     var profile = SVD_CFG.PROFILES[frame.profile]
       || SVD_CFG.PROFILES[strict ? "bt" : "room"];
+    var isTablet = frame.profile === "tablet";
     /* Pitch com preferência por continuidade: dobra saltos de oitava
        isolados de volta pra região da nota estável e usa mediana curta,
        pra trilha não despejar Fá#4->Fá#5->Sol4 a cada quadro ruidoso. */
@@ -10752,7 +10762,8 @@ function createVoiceDetector(){
       sustainSec: sustainSec,
       vibrato: hasPitch ? vibratoScore(nowSec) : 0,
       instability: instabilityEma,
-      leakRms: bf.leakRms
+      leakRms: bf.leakRms,
+      rmsLeakRatio: bf.leakRms > 0 ? rms / bf.leakRms : 0
     };
     var w = SVD_CFG.WEIGHTS;
     var prob = 100 * (
@@ -10794,6 +10805,14 @@ function createVoiceDetector(){
     if(rms < threshold) prob = Math.min(prob, 40);
     if(bf.vocalRatio < 0.42) prob = Math.min(prob, softCap(66));
     else if(bf.vocalRatio < 0.52) prob = Math.min(prob, softCap(76));
+    /* Teto DURO anti-lead (só tablet): vazamento alto e excesso baixo ou
+       moderado = probabilidade abaixo do limiar de entrada (60), sem
+       afrouxar com evidência melódica — lead instrumental também sustenta
+       nota com harmônicos e continuidade. Excesso relevante (>= 0,32)
+       não tem esse teto: quem canta perto do tablet continua entrando. */
+    if(isTablet && bf.leakRms >= profile.leakHighRms
+       && bf.excessRatio < profile.hardCapExcess)
+      prob = Math.min(prob, bf.excessRatio < 0.18 ? 52 : 57);
     if(sustainSec < 0.12) prob = Math.min(prob, 58);
     else if(sustainSec < profile.sustain)
       prob = Math.min(prob, strict ? 62 : 68);
@@ -10813,8 +10832,14 @@ function createVoiceDetector(){
          mas quase nenhum excesso sobre o vazamento aprendido e o RMS fica
          no nível do vazamento. Voz de verdade (mesmo longe) empurra um
          dos dois. Depois de entrar, a histerese segura a frase. */
-      var entryGate = bf.excessRatio >= 0.29
-        || rms >= bf.leakRms * 1.10;
+      /* No tablet os dois critérios juntos: excesso relevante E volume
+         claramente acima do vazamento (+30%, não +10%). Um só não abre:
+         instrumental mais alto que o trecho aprendido tem volume, mas
+         excesso espectral baixo/moderado. Outros perfis: porta antiga. */
+      var entryGate = isTablet
+        ? (bf.excessRatio >= profile.entryExcess
+           && rms >= bf.leakRms * profile.entryLeakRatio)
+        : (bf.excessRatio >= 0.29 || rms >= bf.leakRms * 1.10);
       if(probSmooth > enterProb && hasPitch && entryGate
          && sustainSec >= profile.sustain
          && clarity >= profile.clarityMin
@@ -10825,7 +10850,10 @@ function createVoiceDetector(){
     } else if(frame.echoSuppressed){
       vocal = false;
       exitTimer = 0;
-    } else if(bf.excessRatio < 0.29 && rms < bf.leakRms * 1.10
+    } else if((isTablet
+                ? (bf.excessRatio < profile.entryExcess
+                   || rms < bf.leakRms * profile.entryLeakRatio)
+                : (bf.excessRatio < 0.29 && rms < bf.leakRms * 1.10))
               && probSmooth < enterProb + 6){
       // Cauda instrumental: sem excesso sobre o vazamento por um tempo,
       // sai do estado vocal mesmo com probabilidade intermediária.
@@ -10844,15 +10872,34 @@ function createVoiceDetector(){
       gateLostSec = 0;
     }
 
-    // Perfil do vazamento: só aprende quando voz é improvável
-    // (introdução, pausas, trechos instrumentais). Congela com voz.
-    if(!vocal && rms > 0.004
-       && (probSmooth < profile.learnMaxProb
-           || (bf.excessRatio < 0.34 && probSmooth < 70)
-           || (bf.excessRatio < 0.18 && probSmooth < profile.learnMaxProb + 8)
-           || (rms < threshold * 0.9 && probSmooth < 55
-               && instabilityEma < 0.35))){
-      var rate = 1 - Math.exp(-dt / profile.leakTau);
+    /* Perfil do vazamento. Tablet: com excesso muito baixo aprende
+       DEVAGAR mesmo com probabilidade alta (e mesmo em estado vocal
+       falso), pra acompanhar refrão instrumental mais alto que a
+       introdução; excesso moderado sem abrir a porta aprende em ritmo
+       intermediário; excesso alto congela, pra não aprender a voz de
+       quem canta. Outros perfis: regra antiga (só voz improvável). */
+    var learnTau = null;
+    if(rms > 0.004){
+      if(isTablet && bf.excessRatio < profile.slowLearnExcess)
+        learnTau = profile.slowLearnTau;
+      else if(isTablet && !vocal
+              && bf.excessRatio < profile.midLearnMaxExcess
+              && rms < bf.leakRms * profile.entryLeakRatio
+              && probSmooth < 85)
+        learnTau = profile.midLearnTau;
+      else if(!vocal
+              && !(isTablet && bf.excessRatio >= profile.midLearnMaxExcess
+                   && rms >= threshold)
+              && (probSmooth < profile.learnMaxProb
+                  || (bf.excessRatio < 0.34 && probSmooth < 70)
+                  || (bf.excessRatio < 0.18
+                      && probSmooth < profile.learnMaxProb + 8)
+                  || (rms < threshold * 0.9 && probSmooth < 55
+                      && instabilityEma < 0.35)))
+        learnTau = profile.leakTau;
+    }
+    if(learnTau){
+      var rate = 1 - Math.exp(-dt / learnTau);
       for(var i = 0; i < leakBands.length; i++){
         leakBands[i] += rate * (Math.max(0, bands[i] || 0) - leakBands[i]);
       }
@@ -10886,6 +10933,7 @@ function createVoiceDetector(){
       pitchFreq: hasPitch ? freq : 0, clarity: clarity,
       midi: midiFloat, features: features,
       leakRms: bf.leakRms, excessRatio: bf.excessRatio,
+      rms: rms, rmsLeakRatio: features.rmsLeakRatio,
       vocalRatio: bf.vocalRatio, profile: frame.profile || (strict ? "bt" : "room"),
       segmentCount: segments.length + (segCurrent ? 1 : 0)
     };
@@ -10981,6 +11029,12 @@ function renderVoiceDiag(det, res){
         : "—";
       var confEl = $(prefix + "-conf");
       if(confEl) confEl.textContent = Math.round(det.clarity * 100) + "%";
+      var excessEl = $(prefix + "-excess");
+      if(excessEl) excessEl.textContent =
+        Math.round((det.excessRatio || 0) * 100) + "%";
+      var ratioEl = $(prefix + "-ratio");
+      if(ratioEl) ratioEl.textContent = det.rmsLeakRatio
+        ? det.rmsLeakRatio.toFixed(2).replace(".", ",") + "x" : "—";
     });
   var side = document.querySelector(".stage-side");
   if(side) side.classList.toggle("voice-diag-on", show);
@@ -13246,7 +13300,10 @@ function diagnosticText(d){
       + " · vocalRatio médio " + d.vocalRatioMean
       + " · clarity média " + d.clarityMean,
     "Níveis: RMS médio " + d.rmsMean + " · limiar " + d.thresholdRms
-      + " · leakRms médio " + d.leakRmsMean,
+      + " · leakRms médio " + d.leakRmsMean
+      + " · volume/vazamento médio "
+      + (d.leakRmsMean > 0
+          ? Math.round(d.rmsMean / d.leakRmsMean * 100) / 100 : 0) + "x",
     "Nota ao vivo (última): " + (d.liveScore == null ? "—" : d.liveScore)
       + " · nota final: " + (d.finalScore == null ? "sem nota" : d.finalScore),
     (d.centerCentsMean !== undefined
