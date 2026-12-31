@@ -1683,6 +1683,80 @@ main{grid-template-columns:minmax(0,1fr) var(--side-w);min-height:0}
   #btn-stage-expand{display:none}
   .stage-top .btn-ghost{min-height:44px;padding:0 12px}
 }
+
+/* ---------- Encerrar em dois passos, histórico salvo, carteirinha ---------- */
+.avatar{width:36px;height:36px;border-radius:50%;overflow:hidden;flex:none;display:inline-grid;place-items:center;background:var(--surface-2);font-size:18px;line-height:1;vertical-align:middle}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
+.who-summary>.avatar{width:28px;height:28px;font-size:15px}
+.confirm-end-actions{display:grid;grid-template-columns:1fr;gap:8px;margin-top:14px}
+.confirm-end-actions .btn-primary,.confirm-end-actions .btn-ghost{min-height:48px;width:100%;justify-content:center;text-align:center;white-space:normal;line-height:1.3}
+.confirm-end-next{color:var(--dim);font-size:14px;line-height:1.45;margin-top:4px}
+.history-item{width:100%;text-align:left;display:block;min-height:56px;padding:10px 8px;border-radius:12px}
+.history-item:hover{background:rgba(255,255,255,.04)}
+.history-item .h-view{float:right;color:var(--accent);font-weight:800;font-size:13px;margin-left:10px}
+.singer-row{cursor:pointer}
+.singer-row .mini-btn{min-width:44px;min-height:44px}
+.profile-dialog{max-width:720px}
+.profile-head{display:flex;align-items:center;gap:16px;margin-bottom:12px;min-width:0}
+.profile-avatar{width:72px;height:72px;font-size:36px;border:2px solid rgba(242,179,61,.55)}
+.profile-head h2{margin:0;overflow-wrap:anywhere}
+.profile-style{color:var(--select);font-weight:900;font-size:18px;line-height:1.3;margin-top:3px}
+.profile-badges{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 12px}
+.profile-badge{display:inline-flex;align-items:center;min-height:28px;padding:3px 10px;border-radius:999px;border:1px solid var(--border);background:var(--bg-deep);color:var(--dim);font-size:13px;font-weight:700}
+.profile-section{border-top:1px solid var(--border);padding:12px 0}
+.profile-section h3{font-size:16px;margin-bottom:7px}
+.profile-section p,.profile-section li{color:var(--dim);line-height:1.5;font-size:14.5px}
+.profile-section ul{padding-left:20px;display:grid;gap:5px}
+.profile-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0}
+.profile-stat{background:var(--bg-deep);border:1px solid var(--border);border-radius:14px;padding:9px 11px;min-width:0}
+.profile-stat .ps-label{color:var(--dim);font-size:12.5px;font-weight:700}
+.profile-stat .ps-value{font-weight:900;font-size:16px;margin-top:2px;overflow-wrap:anywhere}
+.profile-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;position:sticky;bottom:-22px;padding:14px 0 2px;background:linear-gradient(transparent,var(--surface) 24%)}
+.profile-actions .btn-primary,.profile-actions .btn-ghost{min-height:48px;justify-content:center}
+.profile-last{display:grid;gap:6px}
+.profile-last button{width:100%;min-height:48px;text-align:left;display:flex;align-items:center;gap:10px;background:var(--bg-deep);border:1px solid var(--border);border-radius:14px;padding:8px 12px}
+.profile-last .pl-title{flex:1;min-width:0;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.profile-last .pl-meta{color:var(--dim);font-size:13px;white-space:nowrap}
+.feedback-card{align-items:flex-start}
+.feedback-card .feedback-body{min-width:0}
+.feedback-card h4{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--accent);margin:7px 0 3px}
+.feedback-card h4:first-of-type{margin-top:0}
+.feedback-card ul{padding-left:18px;color:var(--dim);line-height:1.42;font-size:14px;display:grid;gap:2px}
+.feedback-card p{font-size:14px;line-height:1.42}
+.saved-result-note{display:inline-flex;align-items:center;gap:6px;color:var(--select);font-size:13px;font-weight:800;margin-top:4px}
+.vote-grid button:disabled{cursor:default;opacity:.72}
+.vote-grid button.sel:disabled{opacity:1}
+@media (min-width:1024px) and (max-height:860px) and (orientation:landscape){
+  .result-right{gap:6px}
+  .result-right .card{padding:8px 12px}
+  .result-right .card-title{font-size:15px;margin-bottom:3px}
+  .result-right .metric{padding:7px 10px}
+  .result-right .metric .m-value{font-size:22px;line-height:1.1}
+  .result-right .metric .m-sub{font-size:11.5px;line-height:1.25}
+  .note-map{height:58px}
+  .note-map-legend{margin-top:3px;font-size:11px;gap:8px}
+  .result-right .timeline-bar{margin-top:5px!important}
+  .result-right .timeline-labels{margin-top:3px;font-size:12px}
+  .result-right .force-row{margin:3px 0}
+  .feedback-card{padding:8px 12px}
+  .feedback-card ul,.feedback-card p{font-size:13px;line-height:1.35}
+  .feedback-card h4{margin:2px 0}
+  .feedback-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:14px}
+  .result-note{font-size:12px;line-height:1.35}
+}
+@media (min-width:1024px) and (max-height:720px) and (orientation:landscape){
+  .note-map{height:48px}
+  .result-right .metric .m-value{font-size:20px}
+  .feedback-card ul,.feedback-card p{font-size:12.5px;line-height:1.3}
+  .feedback-card .tip-title{font-size:15px}
+  .result-right .card .help-text{display:none}
+}
+@media (max-width:767px){
+  .profile-head{align-items:flex-start}
+  .profile-avatar{width:64px;height:64px;font-size:32px}
+  .profile-actions .btn-primary,.profile-actions .btn-ghost{flex:1 1 100%}
+}
+
 </style>
 </head>
 <body data-screen="home">
@@ -1927,7 +2001,7 @@ main{grid-template-columns:minmax(0,1fr) var(--side-w);min-height:0}
         <button type="button" class="icon-btn" id="btn-panel-toggle" aria-label="Recolher painel de pontuação" aria-expanded="true" title="Painel de pontuação">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg>
         </button>
-        <button type="button" class="btn-end" id="btn-end">Encerrar e dar nota</button>
+        <button type="button" class="btn-end" id="btn-end">Encerrar</button>
       </div>
     </div>
     <aside class="stage-side" aria-label="Pontuação e voz">
@@ -2210,12 +2284,39 @@ main{grid-template-columns:minmax(0,1fr) var(--side-w);min-height:0}
 
 <!-- Confirmar encerramento -->
 <div class="overlay" id="ov-confirm-end" role="dialog" aria-modal="true" aria-labelledby="confirm-end-title">
-  <div class="dialog" style="max-width:440px;text-align:center">
-    <h2 id="confirm-end-title" style="justify-content:center">Encerrar antes do fim?</h2>
-    <p>A música ainda não acabou. Se encerrar agora, a nota sai do que já foi cantado.</p>
-    <div class="dialog-actions" style="justify-content:center">
-      <button class="btn-primary" id="btn-confirm-continue" type="button">Continuar cantando</button>
-      <button class="btn-ghost" id="btn-confirm-end" type="button" style="border-color:rgba(242,179,61,.6);color:var(--select)">Encerrar e dar nota</button>
+  <div class="dialog" style="max-width:520px;text-align:center">
+    <div id="confirm-end-step1">
+      <h2 id="confirm-end-title" style="justify-content:center">Encerrar antes do fim?</h2>
+      <p><strong>Continuar cantando</strong> volta para a música.<br>
+      <strong>Encerrar e dar nota</strong> calcula a nota do trecho já cantado.<br>
+      <strong>Só encerrar</strong> sai sem nota.</p>
+      <div class="confirm-end-actions">
+        <button class="btn-primary" id="btn-confirm-continue" type="button">Continuar cantando</button>
+        <button class="btn-ghost" id="btn-confirm-end" type="button" style="border-color:rgba(242,179,61,.6);color:var(--select)">Encerrar e dar nota</button>
+        <button class="btn-ghost" id="btn-confirm-discard" type="button">Só encerrar</button>
+      </div>
+    </div>
+    <div id="confirm-end-step2" hidden>
+      <h2 style="justify-content:center">Encerrar sem registrar?</h2>
+      <p>Essa música não entra no histórico, no placar nem no perfil vocal. O que vocês querem fazer agora?</p>
+      <div class="confirm-end-actions">
+        <button class="btn-primary" id="btn-discard-choose" type="button">Escolher outra música</button>
+        <button class="btn-ghost" id="btn-discard-follow" type="button">Seguir a fila</button>
+        <div class="confirm-end-next" id="confirm-end-next"></div>
+        <button class="btn-ghost" id="btn-discard-back" type="button">Voltar pra música</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Carteirinha vocal do cantor -->
+<div class="overlay" id="ov-singer-profile" role="dialog" aria-modal="true" aria-labelledby="singer-profile-title">
+  <div class="dialog profile-dialog">
+    <div id="singer-profile-content"></div>
+    <div class="profile-actions">
+      <button class="btn-primary" id="profile-select" type="button">Selecionar pra cantar</button>
+      <button class="btn-ghost" id="profile-edit" type="button">Editar cantor</button>
+      <button class="btn-ghost" data-close type="button">Fechar</button>
     </div>
   </div>
 </div>
@@ -3806,7 +3907,7 @@ function renderSingers(){
     var voiceSub = s.voiceType ? " · " + VOICE_TYPE_LABELS[s.voiceType]
       : (s.voiceFamily === "grave" ? " · compara com baixo/barítono/tenor"
       : s.voiceFamily === "aguda" ? " · compara com contralto/mezzo/soprano" : "");
-    return '<div class="singer-row">' + avatarHtml(s, "avatar")
+    return '<div class="singer-row" data-profile-singer="' + esc(s.id) + '" role="button" tabindex="0" aria-label="Abrir carteirinha vocal de ' + esc(s.name) + '">' + avatarHtml(s, "avatar")
       + '<div class="name">' + esc(s.name) + '<div class="sub">' + (sung ? sung + (sung === 1 ? " música cantada" : " músicas cantadas") : "ainda não cantou")
       + (duets ? " · " + duets + (duets === 1 ? " dueto" : " duetos") : "") + esc(voiceSub) + '</div></div>'
       + '<button type="button" class="mini-btn" data-edit-singer="' + esc(s.id) + '" aria-label="Editar cantor ' + esc(s.name) + '">' + IC.pencil + '</button></div>';
@@ -3814,12 +3915,27 @@ function renderSingers(){
   html += '<button type="button" class="btn-ghost btn-wide" id="singers-add">' + IC.plus + 'Adicionar cantor</button>';
   panel.innerHTML = html;
   panel.querySelectorAll("[data-edit-singer]").forEach(function(b){
-    b.addEventListener("click", function(){ openSingerDialog(b.getAttribute("data-edit-singer")); });
+    b.addEventListener("click", function(ev){
+      ev.stopPropagation();
+      openSingerDialog(b.getAttribute("data-edit-singer"));
+    });
+  });
+  panel.querySelectorAll("[data-profile-singer]").forEach(function(row){
+    row.addEventListener("click", function(){
+      openSingerProfile(row.getAttribute("data-profile-singer"));
+    });
+    row.addEventListener("keydown", function(ev){
+      if(ev.key === "Enter" || ev.key === " "){
+        ev.preventDefault();
+        openSingerProfile(row.getAttribute("data-profile-singer"));
+      }
+    });
   });
   $("singers-add").addEventListener("click", function(){ openSingerDialog(null); });
 }
 
 function renderScore(){
+  if(typeof pruneHistorySnapshots === "function" && pruneHistorySnapshots() > 0) saveState();
   var panel = $("panel-score");
   var beforeRankRects = captureRankRects();
   var scored = state.history.filter(function(h){ return typeof h.score === "number"; });
@@ -3880,15 +3996,24 @@ function renderScore(){
     }).join("");
   }
   html += '<div class="panel-title">' + IC.music + 'Histórico da noite</div>';
-  html += state.history.slice().reverse().map(function(h){
+  html += state.history.slice().reverse().map(function(h, revIndex){
     var list = itemSingers(h);
-    return '<div class="history-item"><div class="h-title">' + esc(cleanTitle(h.title, h.channel).title)
+    var histIndex = state.history.length - 1 - revIndex;
+    return '<button type="button" class="history-item" data-history-index="' + histIndex
+      + '" aria-label="Ver resultado de ' + esc(cleanTitle(h.title, h.channel).title) + '">'
+      + '<span class="h-view">Ver resultado</span>'
+      + '<div class="h-title">' + esc(cleanTitle(h.title, h.channel).title)
       + (list.length > 1 ? duetBadgeHtml() : '') + '</div>'
       + '<div class="h-meta">' + avatarsHtml(list, "avatar") + ' ' + esc(singersNames(list))
-      + (typeof h.score === "number" ? ' · nota ' + h.score : ' · sem nota') + '</div></div>';
+      + (typeof h.score === "number" ? ' · nota ' + h.score : ' · sem nota') + '</div></button>';
   }).join("");
   html += '<button type="button" class="btn-ghost btn-wide" id="score-clear">Limpar placar e histórico</button>';
   panel.innerHTML = html;
+  panel.querySelectorAll("[data-history-index]").forEach(function(b){
+    b.addEventListener("click", function(){
+      openSavedResult(state.history[+b.getAttribute("data-history-index")]);
+    });
+  });
   animateScoreboard(ranking, pairs, beforeRankRects);
   $("score-clear").addEventListener("click", function(){
     state.history = []; saveState(); renderScore(); renderSingers(); renderMain();
@@ -4226,6 +4351,7 @@ function recordHistory(score, extra){
   if(!current) return;
   var ids = itemSingerIds(current);
   var entry = {
+    id: uid(),
     videoId: current.videoId, title: current.title, channel: current.channel,
     thumb: current.thumb, durationSec: current.durationSec,
     singerId: ids[0], singerIds: ids.slice(),
@@ -4234,7 +4360,9 @@ function recordHistory(score, extra){
   };
   if(extra) Object.keys(extra).forEach(function(k){ entry[k] = extra[k]; });
   state.history.push(entry);
+  if(typeof pruneHistorySnapshots === "function") pruneHistorySnapshots();
   saveState();
+  return entry;
 }
 function stopStageToHome(){
   current = null;
@@ -4456,25 +4584,82 @@ $("btn-skip").addEventListener("click", function(){
   recordHistory(null);
   advanceToNextOrHome("Pulou. Próxima!");
 });
+function setConfirmEndStep(step){
+  $("confirm-end-step1").hidden = step !== 1;
+  $("confirm-end-step2").hidden = step !== 2;
+  if(step === 2){
+    var next = state.queue[0];
+    var follow = $("btn-discard-follow");
+    if(next){
+      follow.disabled = false;
+      follow.textContent = "Seguir a fila";
+      $("confirm-end-next").textContent = "Próxima: "
+        + cleanTitle(next.title, next.channel).title + ", "
+        + singersNames(itemSingers(next));
+    } else {
+      follow.disabled = true;
+      follow.textContent = "Fila vazia";
+      $("confirm-end-next").textContent = "";
+    }
+  }
+}
+function backToMusicFromConfirm(){
+  closeOverlay("ov-confirm-end");
+  setConfirmEndStep(1);
+  if(current && resumeAfterConfirm) playPlayer();
+}
+function discardCurrentWithoutRegister(){
+  // Caminho próprio do "Só encerrar": sem finishSong, sem recordHistory,
+  // sem registerResultOnce, sem histórico/placar/perfil vocal.
+  stopMic();
+  clearInterval(timeTimer); timeTimer = null;
+  stopPlayer();
+  closeDrawer(); closeStageMenu();
+  current = null;
+  resultCtx = null;
+  isPlaying = false; scoringPaused = false;
+}
 $("btn-end").addEventListener("click", function(){
   if(!current) return;
   pressFlash(this);
-  var remaining = playerDuration() - playerTime();
-  if(remaining > 6){
-    resumeAfterConfirm = isPlaying;
-    if(isPlaying) pausePlayer();
-    openOverlay("ov-confirm-end");
-  } else {
-    finishSong(false);
-  }
+  resumeAfterConfirm = isPlaying;
+  if(isPlaying) pausePlayer();
+  setConfirmEndStep(1);
+  openOverlay("ov-confirm-end");
 });
-$("btn-confirm-continue").addEventListener("click", function(){
-  closeOverlay("ov-confirm-end");
-  if(resumeAfterConfirm) playPlayer();
-});
+$("btn-confirm-continue").addEventListener("click", backToMusicFromConfirm);
 $("btn-confirm-end").addEventListener("click", function(){
   closeOverlay("ov-confirm-end");
+  setConfirmEndStep(1);
   finishSong(false);
+});
+$("btn-confirm-discard").addEventListener("click", function(){
+  if(!current) return;
+  setConfirmEndStep(2);
+});
+$("btn-discard-back").addEventListener("click", backToMusicFromConfirm);
+$("btn-discard-choose").addEventListener("click", function(){
+  if(!current) return;
+  var ids = itemSingerIds(current);
+  closeOverlay("ov-confirm-end");
+  setConfirmEndStep(1);
+  discardCurrentWithoutRegister();
+  setSelection(ids);
+  saveState();
+  stopStageToHome();
+  goHome();
+});
+$("btn-discard-follow").addEventListener("click", function(){
+  if(!current || !state.queue.length) return;
+  closeOverlay("ov-confirm-end");
+  setConfirmEndStep(1);
+  discardCurrentWithoutRegister();
+  var next = state.queue.shift();
+  saveState(); renderQueue();
+  showCallOverlay(next, function(){ openPrep(next, "queue", 0); });
+});
+$("ov-confirm-end").addEventListener("click", function(ev){
+  if(ev.target === this) backToMusicFromConfirm();
 });
 $("btn-stage-expand").addEventListener("click", function(){
   var stage = $("stage");
@@ -6547,6 +6732,500 @@ function pickRecs(classification, singerId, currentTitle){
   return rotated(classification.recKeys[0], 3);
 }
 
+
+/* ---------- Carteirinha vocal, estilo e feedback acolhedor ----------
+   Só usa o que o app mede. Não afirma nasalidade, boca fechada, tensão
+   nas cordas nem técnica corporal: percepção vira convite, nunca sentença. */
+function roundTo(v, places){
+  var f = Math.pow(10, places || 0);
+  return Math.round((Number(v) || 0) * f) / f;
+}
+function compactNoteSegments(list){
+  if(!Array.isArray(list)) return null;
+  return list.slice(0, 300).map(function(seg){
+    return {
+      midi: seg.midi == null ? null : Math.round(seg.midi),
+      note: seg.note || (seg.midi == null ? "" : noteNameOf(Math.round(seg.midi))),
+      start: roundTo(seg.start, 2), end: roundTo(seg.end, 2),
+      duration: roundTo(seg.duration, 2),
+      meanCents: Math.round(seg.meanCents || 0),
+      within50Pct: Math.round(seg.within50Pct || 0),
+      stability: Math.round(seg.stability || 0),
+      meanProb: Math.round(seg.meanProb || 0),
+      meanClarity: roundTo(seg.meanClarity, 2),
+      uncertain: !!seg.uncertain
+    };
+  });
+}
+function compactUncertainSpans(list){
+  if(!Array.isArray(list)) return null;
+  return list.slice(0, 200).map(function(span){
+    return {
+      midi: span.midi == null ? null : Math.round(span.midi),
+      start: roundTo(span.start, 2), end: roundTo(span.end, 2),
+      duration: roundTo(span.duration, 2),
+      meanProb: Math.round(span.meanProb || 0)
+    };
+  });
+}
+function cloneClassification(cl){
+  if(!cl) return null;
+  var out = {
+    insufficient: !!cl.insufficient, manual: !!cl.manual,
+    label: cl.label || "", tendency: cl.tendency || "",
+    confidence: cl.confidence || "baixa",
+    confidenceLabel: cl.confidenceLabel || "",
+    recKeys: Array.isArray(cl.recKeys) ? cl.recKeys.slice() : [],
+    recTitle: cl.recTitle || "Pra testar sua voz",
+    center: cl.center == null ? null : roundTo(cl.center, 2),
+    stats: null
+  };
+  if(cl.stats){
+    out.stats = {
+      total: roundTo(cl.stats.total, 1),
+      predominant: Math.round(cl.stats.predominant),
+      median: Math.round(cl.stats.median),
+      p10: Math.round(cl.stats.p10), p90: Math.round(cl.stats.p90),
+      p25: Math.round(cl.stats.p25), p75: Math.round(cl.stats.p75)
+    };
+  }
+  return out;
+}
+function cloneMetrics(m){
+  if(!m) return null;
+  return {
+    presencePct: Math.round(m.presencePct || 0),
+    singingSec: roundTo(m.singingSec, 1),
+    silenceSec: roundTo(m.silenceSec, 1),
+    stability: Math.round(m.stability || 0),
+    variation: roundTo(m.variation, 2),
+    volumePct: Math.round(m.volumePct || 0),
+    force: (m.force || []).slice(0, 3).map(function(f){ return Math.round(f || 0); }),
+    tip: m.tip ? { title: m.tip.title || "", text: m.tip.text || "" } : null
+  };
+}
+function cloneParticipation(part){
+  if(!part) return null;
+  return {
+    one: Math.round(part.one || 0), two: Math.round(part.two || 0),
+    both: Math.round(part.both || 0), uncertain: Math.round(part.uncertain || 0),
+    oneSec: roundTo(part.oneSec, 1), twoSec: roundTo(part.twoSec, 1),
+    bothSec: roundTo(part.bothSec, 1), uncertainSec: roundTo(part.uncertainSec, 1),
+    totalSec: roundTo(part.totalSec, 1),
+    manualMajority: !!part.manualMajority
+  };
+}
+function makeResultSnapshot(ctx, at){
+  if(!ctx) return null;
+  return {
+    v: 1,
+    mode: ctx.mode,
+    score: typeof ctx.score === "number" ? ctx.score : null,
+    vote: typeof ctx.vote === "number" ? ctx.vote : null,
+    classification: cloneClassification(ctx.classification),
+    metrics: cloneMetrics(ctx.metrics),
+    participation: cloneParticipation(ctx.participation),
+    noteSegments: compactNoteSegments(ctx.noteSegments),
+    uncertainSpans: compactUncertainSpans(ctx.uncertainSpans),
+    noteTotalSec: roundTo(ctx.noteTotalSec, 1),
+    endedEarly: !!ctx.endedEarly,
+    feedback: ctx.feedback ? JSON.parse(JSON.stringify(ctx.feedback)) : null,
+    at: at || Date.now()
+  };
+}
+function pruneHistorySnapshots(){
+  var withSnap = state.history.filter(function(h){ return h && h.snapshot; });
+  if(withSnap.length <= 50) return 0;
+  var remove = withSnap.length - 50;
+  withSnap.slice().sort(function(a, b){ return (a.at || 0) - (b.at || 0); })
+    .slice(0, remove).forEach(function(entry){ delete entry.snapshot; });
+  return withSnap.length - 50;
+}
+function segmentInsights(noteSegments, classification){
+  var segs = (noteSegments || []).filter(function(seg){
+    return seg && seg.midi != null && (seg.duration || 0) > 0;
+  });
+  var stats = classification && classification.stats;
+  var center = stats ? (stats.p25 + stats.p75) / 2 : null;
+  var lowCut = stats ? stats.p25 : null;
+  var highCut = stats ? stats.p75 : null;
+  if(center === null && segs.length){
+    var sorted = segs.map(function(seg){ return seg.midi; }).sort(function(a,b){ return a-b; });
+    center = sorted[Math.floor(sorted.length / 2)];
+    lowCut = center - 2; highCut = center + 2;
+  }
+  function bucket(list){
+    var dur = 0, within = 0, stab = 0, uncertain = 0;
+    list.forEach(function(seg){
+      var d = seg.duration || 0;
+      dur += d;
+      within += (seg.within50Pct || 0) * d;
+      stab += (seg.stability || 0) * d;
+      if(seg.uncertain) uncertain += d;
+    });
+    return {
+      duration: roundTo(dur, 1),
+      within50Pct: dur ? Math.round(within / dur) : 0,
+      stability: dur ? Math.round(stab / dur) : 0,
+      uncertainSec: roundTo(uncertain, 1)
+    };
+  }
+  var all = bucket(segs);
+  return {
+    count: segs.length,
+    duration: all.duration,
+    within50Pct: all.within50Pct,
+    stability: all.stability,
+    uncertainSec: all.uncertainSec,
+    center: center,
+    high: bucket(segs.filter(function(seg){ return highCut !== null && seg.midi > highCut; })),
+    low: bucket(segs.filter(function(seg){ return lowCut !== null && seg.midi < lowCut; })),
+    middle: bucket(segs.filter(function(seg){
+      return lowCut !== null && seg.midi >= lowCut && seg.midi <= highCut;
+    }))
+  };
+}
+function aggregateSingerVoice(singer){
+  var entries = state.history.filter(function(h){
+    return itemSingerIds(h).indexOf(singer.id) >= 0;
+  });
+  var solos = entries.filter(function(h){ return itemSingerIds(h).length === 1; });
+  var duets = entries.filter(function(h){ return itemSingerIds(h).length > 1; });
+  var scored = entries.filter(function(h){ return typeof h.score === "number"; });
+  var snapshots = solos.filter(function(h){
+    return h.snapshot && h.snapshot.mode === "mic" && h.snapshot.metrics;
+  }).map(function(h){ return h.snapshot; });
+  function avgOf(fn){
+    if(!snapshots.length) return null;
+    return snapshots.reduce(function(acc, snap){ return acc + (fn(snap) || 0); }, 0) / snapshots.length;
+  }
+  var list = state.voiceHistory[singer.id] || [];
+  var combined = combineSummaries(list);
+  var classification = classifyVoice({
+    hist: combined.hist, singingSec: combined.singingSec,
+    presence: combined.presence, performances: combined.performances,
+    family: singer.voiceFamily, manualType: singer.voiceType
+  });
+  var genreCounts = {};
+  entries.forEach(function(h){
+    var g = cleanTitle(h.title, h.channel).genre;
+    if(g) genreCounts[g] = (genreCounts[g] || 0) + 1;
+  });
+  var genres = Object.keys(genreCounts).sort(function(a,b){
+    return genreCounts[b] - genreCounts[a];
+  }).map(function(g){ return { genre:g, count:genreCounts[g] }; });
+  var forceAvg = [0,1,2].map(function(i){
+    var v = avgOf(function(snap){ return (snap.metrics.force || [])[i]; });
+    return v === null ? null : Math.round(v);
+  });
+  return {
+    singer: singer,
+    entries: entries, solos: solos, duets: duets, snapshots: snapshots,
+    classification: classification,
+    performances: combined.performances,
+    singingSec: combined.singingSec,
+    presence: combined.performances ? combined.presence
+      : (snapshots.length ? (avgOf(function(snap){ return snap.metrics.presencePct; }) || 0) / 100 : 0),
+    avgScore: scored.length ? Math.round(scored.reduce(function(a,h){ return a + h.score; }, 0) / scored.length) : null,
+    bestScore: scored.length ? Math.max.apply(null, scored.map(function(h){ return h.score; })) : null,
+    metricsAvg: snapshots.length ? {
+      presencePct: Math.round(avgOf(function(snap){ return snap.metrics.presencePct; })),
+      stability: Math.round(avgOf(function(snap){ return snap.metrics.stability; })),
+      variation: roundTo(avgOf(function(snap){ return snap.metrics.variation; }), 2),
+      volumePct: Math.round(avgOf(function(snap){ return snap.metrics.volumePct; })),
+      force: forceAvg
+    } : null,
+    genres: genres
+  };
+}
+function singerStyleProfile(singer){
+  var agg = aggregateSingerVoice(singer);
+  var cl = agg.classification;
+  var stats = cl.stats;
+  var m = agg.metricsAvg;
+  var region = "confortável";
+  if(cl.label){
+    region = cl.label.replace(/^Voz\s+/i, "").toLowerCase();
+    if(cl.manual) region = cl.label.toLowerCase();
+  }
+  var confidencePhrase = agg.performances === 0
+    ? "Ainda sem análise da voz"
+    : agg.performances === 1
+    ? "Primeira impressão da sua voz"
+    : (agg.performances >= 4 && agg.singingSec >= VOICE_CFG.HIGH_CONF_SINGING_SEC)
+      ? "Carteirinha mais confiável"
+      : "Seu estilo está aparecendo";
+  var title;
+  if(!stats && !cl.manual) title = "Sua voz ainda está se apresentando";
+  else if(m && m.force[2] !== null && m.force[0] !== null
+          && m.force[2] >= m.force[0] + 12 && m.presencePct >= 50)
+    title = "Voz que cresce no refrão";
+  else if(m && m.variation >= 2.2 && m.presencePct >= 50)
+    title = "Voz " + region + " versátil de refrão";
+  else if(region.indexOf("aguda") >= 0 && m && m.volumePct < 55)
+    title = "Voz aguda leve e corajosa";
+  else if(region === "média aguda" && m && m.volumePct >= 55)
+    title = "Voz média aguda brilhante";
+  else if(region.indexOf("grave") >= 0 && m && m.volumePct < 55)
+    title = "Voz grave encorpada e contida";
+  else if(m && m.stability >= 75 && m.variation < 1.6)
+    title = "Voz confortável na tessitura";
+  else if(m && m.presencePct >= 60)
+    title = "Voz " + region + " de presença";
+  else title = "Voz " + region + " em construção";
+  var strengths = [], fronts = [];
+  function strong(text){ if(strengths.length < 3) strengths.push(text); }
+  function front(name, text, exercise){
+    if(fronts.length < 3) fronts.push({ title:name, text:text, exercise:exercise });
+  }
+  if(stats){
+    strong("Sua voz mora entre " + noteNameOf(stats.p25) + " e " + noteNameOf(stats.p75)
+      + ", com a nota " + noteNameOf(stats.predominant) + " aparecendo bastante — é uma região de conforto real.");
+  }
+  if(m && m.presencePct >= 60)
+    strong("Você entra na música com presença: em média, sua voz aparece em " + m.presencePct + "% do tempo analisado.");
+  else if(agg.presence >= 0.6)
+    strong("Você entra na música com presença: em média, sua voz aparece em " + Math.round(agg.presence * 100) + "% do tempo analisado.");
+  if(agg.singingSec >= 180)
+    strong("Já são " + fmtClock(agg.singingSec) + " de voz analisada — a carteirinha conhece bem o seu caminho.");
+  if(m && m.stability >= 65)
+    strong("As notas sustentadas têm firmeza boa, sem balançar demais.");
+  if(m && m.variation >= 1.8)
+    strong("Você explora a melodia e não fica preso numa região só.");
+  if(m && m.force[2] !== null && m.force[0] !== null && m.force[2] >= m.force[0])
+    strong("Você guarda energia pro final e fecha as músicas com presença.");
+  if(agg.bestScore !== null && agg.bestScore >= 78)
+    strong("Já teve noite de destaque por aqui: melhor nota " + agg.bestScore + ".");
+  if(!strengths.length && agg.entries.length)
+    strong("Você já colocou a voz pra jogo na resenha — é assim que a carteirinha ganha dados de verdade.");
+  if(m && m.presencePct < 50)
+    front("Presença", "Entrar mais nos versos deixa a interpretação mais inteira, não só o refrão.",
+      "Escolhe uma música conhecida e marca mentalmente onde respirar antes de cada frase.");
+  if(m && m.volumePct < 40)
+    front("Projeção", "Sua voz pode aparecer mais sem precisar gritar.",
+      "Chega um pouco mais perto do tablet e testa abrir mais a boca na vogal, como chamando alguém de longe.");
+  if(m && m.stability < 60)
+    front("Firmeza", "Notas longas ficam mais gostosas quando o corpo está solto.",
+      "Sustenta uma vogal confortável por alguns segundos, solta a mandíbula e faz humming suave ou vibração de lábios por 20 segundos.");
+  if(m && m.force[2] !== null && m.force[0] !== null && m.force[2] < m.force[0] - 15)
+    front("Fôlego", "O começo vem forte e o final pede um pouquinho mais de reserva.",
+      "Marca as respirações antes do refrão e não gasta tudo nos primeiros versos.");
+  if(m && m.variation < 1.2)
+    front("Exploração", "Sua voz pode passear um pouco mais dentro do conforto.",
+      "Testa uma música com refrão que sobe um pouco, sem sair demais da sua tessitura.");
+  if(stats && stats.p90 - stats.p75 >= 4)
+    front("Agudos com leveza", "As notas acima da tessitura pedem leveza, não força.",
+      "Vogal mais aberta, um pouco menos de força, pescoço e mandíbula soltos — sem empurrar e sem dor.");
+  if(stats && stats.p25 - stats.p10 >= 4)
+    front("Graves com presença", "Os graves aparecem melhor relaxados do que forçados pra baixo.",
+      "Aproxima do microfone, deixa o som sair solto e não tenta cavar a nota.");
+  if(!fronts.length && stats)
+    front("Exploração", "Com a base confortável, dá pra testar um desafio leve.",
+      "Escolhe uma música um pouquinho mais difícil, ainda perto da região onde sua voz mora.");
+  var how = "";
+  if(stats){
+    how = "Sua voz mora entre " + noteNameOf(stats.p25) + " e " + noteNameOf(stats.p75)
+      + ". A faixa útil detectada vai de " + noteNameOf(stats.p10) + " a " + noteNameOf(stats.p90)
+      + ", com predominância em " + noteNameOf(stats.predominant)
+      + " e centro perto de " + noteNameOf(Math.round(cl.center != null ? cl.center : stats.median))
+      + ". Músicas que ficam boa parte do tempo nessa região tendem a encaixar com mais conforto; refrões que sobem um pouco viram o desafio gostoso.";
+  } else if(cl.manual){
+    how = "Você configurou o tipo vocal como " + cl.label + ". Quando cantar solo no microfone por um trecho maior, a carteirinha passa a mostrar faixa, tessitura e estilo medidos da sua voz.";
+  }
+  return {
+    aggregate: agg, classification: cl, title: title,
+    confidencePhrase: confidencePhrase, how: how,
+    strengths: strengths, fronts: fronts
+  };
+}
+function feedbackSeed(singer){
+  var base = String(singer && singer.id || "cantor");
+  var count = state.history.filter(function(h){
+    return singer && itemSingerIds(h).indexOf(singer.id) >= 0;
+  }).length;
+  var hash = count;
+  for(var i = 0; i < base.length; i++) hash += base.charCodeAt(i) * (i + 3);
+  return hash;
+}
+function buildSongFeedback(ctx, singer){
+  if(!ctx || ctx.mode !== "mic" || !ctx.metrics) return null;
+  var m = ctx.metrics;
+  var sgs = ctx.item ? itemSingers(ctx.item) : (singer ? [singer] : []);
+  var duet = sgs.length > 1;
+  var openings = [
+    "Que bom ouvir você na resenha.",
+    "A resenha sentiu sua presença.",
+    "Você colocou a voz pra jogo — e isso já conta muito.",
+    "Teve momento bonito aí, sim."
+  ];
+  var opening = openings[Math.abs(feedbackSeed(singer || sgs[0])) % openings.length];
+  if(duet){
+    var part = ctx.participation || {};
+    var strengths = [opening];
+    if(part.both >= 18)
+      strengths.push("Vocês cantaram juntos em " + part.both + "% do tempo com voz — dupla de verdade.");
+    if(Math.abs((part.one || 0) - (part.two || 0)) <= 18 && (part.one || 0) > 0)
+      strengths.push("Os turnos ficaram bem equilibrados, ninguém ficou só assistindo.");
+    if(m.presencePct >= 55)
+      strengths.push("A presença da dupla segurou a música do começo ao fim.");
+    if(strengths.length < 2)
+      strengths.push("A nota é compartilhada: o que um segurou, o outro completou.");
+    var adjustment;
+    if(Math.abs((part.one || 0) - (part.two || 0)) >= 35){
+      var quieter = (part.one || 0) < (part.two || 0) ? sgs[0].name : sgs[1].name;
+      adjustment = {
+        title: "Um ajuste pra próxima",
+        text: "Na próxima, " + quieter + " pode entrar um pouco mais nos versos e refrões. Sem culpa pra ninguém: dueto bom é revezamento combinado.",
+        exercise: "Combinem antes quem pega cada trecho e onde os dois entram juntos."
+      };
+    } else if((part.uncertain || 0) >= 25){
+      adjustment = {
+        title: "Um ajuste pra próxima",
+        text: "O app teve dificuldade de separar as vozes em alguns trechos. Chegar um pouco mais perto do tablet ajuda a leitura, sem mudar a nota de vocês.",
+        exercise: "Testem o tablet um pouco mais perto dos dois na próxima."
+      };
+    } else if(m.presencePct < 45){
+      adjustment = {
+        title: "Um ajuste pra próxima",
+        text: "Entrem juntos também nos versos, não só no refrão — a música ganha corpo.",
+        exercise: "Marquem as respirações antes das frases e entrem sem pressa."
+      };
+    } else {
+      adjustment = {
+        title: "Um ajuste pra próxima",
+        text: "Vocês estão em sintonia. Um desafio leve pode ser uma música com refrão que sobe um pouquinho.",
+        exercise: "Escolham uma música conhecida dos dois e combinem os turnos antes."
+      };
+    }
+    return {
+      title: "Feedback da dupla",
+      strengths: strengths.slice(0, 2),
+      adjustment: adjustment,
+      styleLine: ""
+    };
+  }
+  var insights = segmentInsights(ctx.noteSegments, ctx.classification);
+  var uncertainSec = (ctx.uncertainSpans || []).reduce(function(acc, span){
+    return acc + (span.duration || 0);
+  }, 0);
+  var strengths2 = [opening];
+  if(m.presencePct >= 60)
+    strengths2.push("Você entrou na música com presença, não só no refrão.");
+  if(m.stability >= 65)
+    strengths2.push("Você segurou bem a região onde sua voz mora. Dá pra sentir conforto aí.");
+  if(m.force && m.force[2] >= 55 && m.force[2] >= m.force[0])
+    strengths2.push("O final ganhou vida — você guardou energia pra fechar bem.");
+  if(m.variation >= 1.8)
+    strengths2.push("Você passeou pela melodia e deu movimento à interpretação.");
+  if(m.volumePct >= 45 && m.volumePct <= 80)
+    strengths2.push("Sua voz chegou pertinho do tablet, com projeção gostosa de ouvir.");
+  if(insights.within50Pct >= 70 && insights.duration >= 10)
+    strengths2.push("Boa parte das notas ficou bem centrada, do jeitinho que a resenha gosta.");
+  if(strengths2.length < 2)
+    strengths2.push(m.singingSec >= 20
+      ? "Você sustentou trechos de verdade — é isso que faz a voz aparecer."
+      : "Você deu o primeiro passo e colocou a voz na roda.");
+  var adj;
+  if(m.singingSec < 10 || (ctx.score === null && m.presencePct < 35)){
+    adj = {
+      title: "Um ajuste pra próxima",
+      text: "O app ouviu pouca voz desta vez, e isso não é bronca: pode ser distância, volume da caixa ou trecho difícil. Chega um pouco mais perto do tablet e escolhe um trecho que você conhece bem.",
+      exercise: "Canta o refrão de uma música conhecida, perto do tablet e sem empurrar a voz."
+    };
+  } else if(uncertainSec >= 12 && uncertainSec > m.singingSec * 0.35){
+    adj = {
+      title: "Um ajuste pra próxima",
+      text: "O app teve dificuldade de ouvir alguns trechos. Sustentar frases um pouco mais limpas e chegar perto do tablet ajuda a leitura.",
+      exercise: "Testa um trecho curto e conhecido, com a voz bem presente e sem pressa."
+    };
+  } else if(m.presencePct < 45){
+    adj = {
+      title: "Um ajuste pra próxima",
+      text: "O refrão ganhou vida. Na próxima, tenta entrar no verso com a mesma coragem, sem pressa.",
+      exercise: "Respira antes das frases e entra nos versos também, mesmo que baixinho."
+    };
+  } else if(m.volumePct < 35){
+    adj = {
+      title: "Um ajuste pra próxima",
+      text: "Sua voz pode aparecer ainda mais. Se abrir um pouco mais a boca nas vogais, ela projeta sem precisar gritar.",
+      exercise: "Chega perto do tablet e canta a vogal como chamando alguém de longe, com leveza."
+    };
+  } else if(insights.high.duration >= 4 && (insights.high.stability < 55 || insights.high.within50Pct < 55)){
+    adj = {
+      title: "Um ajuste pra próxima",
+      text: "Nas notas altas, ela balançou um pouquinho. Se você sentiu a garganta apertar, solta a mandíbula, abre a vogal e baixa um pouco a força.",
+      exercise: "Repete o trecho alto mais leve, sem empurrar; se doer ou ficar rouco, para e descansa."
+    };
+  } else if(insights.low.duration >= 4 && (insights.low.uncertainSec >= 2 || insights.low.within50Pct < 55)){
+    adj = {
+      title: "Um ajuste pra próxima",
+      text: "Os graves ficaram mais escondidinhos. Chegar perto do microfone ajuda, sem forçar a voz pra baixo.",
+      exercise: "Canta o trecho grave relaxado, deixando o som sair solto e perto do tablet."
+    };
+  } else if(m.stability < 55){
+    adj = {
+      title: "Um ajuste pra próxima",
+      text: "As notas longas balançaram um pouco. Se sentiu o som preso no nariz, boceja de leve antes da frase e canta a vogal mais aberta.",
+      exercise: "Sustenta uma vogal confortável por alguns segundos, com mandíbula solta e corpo relaxado."
+    };
+  } else if(m.force && m.force[2] < m.force[0] - 20){
+    adj = {
+      title: "Um ajuste pra próxima",
+      text: "Você começou forte e o final pediu fôlego. Guardar um pouquinho de energia deixa o fechamento ainda mais bonito.",
+      exercise: "Marca as respirações antes do refrão e não gasta tudo no começo."
+    };
+  } else if(m.variation < 1.2){
+    adj = {
+      title: "Um ajuste pra próxima",
+      text: "Sua voz ficou numa região confortável. Um refrão que sobe um pouco pode revelar um brilho novo.",
+      exercise: "Testa uma música conhecida com refrão um pouco mais alto, dentro do conforto."
+    };
+  } else {
+    adj = {
+      title: "Um ajuste pra próxima",
+      text: "Presença, volume e estabilidade vieram equilibrados. Merece um desafio leve na próxima.",
+      exercise: "Escolhe uma música um pouquinho mais difícil, ainda perto da região onde sua voz mora."
+    };
+  }
+  var styleLine = "";
+  if(singer){
+    var profile = singerStyleProfile(singer);
+    if(profile.classification && !profile.classification.insufficient)
+      styleLine = "Isso combina com seu estilo de " + profile.title.toLowerCase() + ".";
+  }
+  return {
+    title: "Feedback da sua voz",
+    strengths: strengths2.slice(0, 2),
+    adjustment: adj,
+    styleLine: styleLine
+  };
+}
+function feedbackCardHtml(feedback){
+  if(!feedback) return "";
+  var adj = feedback.adjustment || {};
+  return '<div class="card tip-card feedback-card">' + IC.bulb + '<div class="feedback-body">'
+    + '<div class="tip-title">' + esc(feedback.title || "Feedback da sua voz") + '</div>'
+    + '<div class="feedback-cols"><section><h4>O que funcionou</h4><ul>'
+    + (feedback.strengths || []).map(function(text){
+        return '<li>' + esc(text) + '</li>';
+      }).join("")
+    + '</ul></section><section><h4>' + esc(adj.title || "Um ajuste pra próxima") + '</h4>'
+    + '<p>' + esc(adj.text || "") + '</p>'
+    + (adj.exercise ? '<p><strong>Exercício rapidinho:</strong> ' + esc(adj.exercise) + '</p>' : '')
+    + '</section></div>'
+    + (feedback.styleLine ? '<p>' + esc(feedback.styleLine) + '</p>' : '')
+    + '</div></div>';
+}
+if(typeof window !== "undefined"){
+  window.KaraokeFeedback = {
+    aggregateSingerVoice: aggregateSingerVoice,
+    singerStyleProfile: singerStyleProfile,
+    segmentInsights: segmentInsights,
+    buildSongFeedback: buildSongFeedback,
+    feedbackCardHtml: feedbackCardHtml
+  };
+}
+
 /* ---------- Resultado ---------- */
 function verdict(score){
   if(score >= 95) return "Lenda da resenha!";
@@ -6595,6 +7274,8 @@ var resultCtx = null;
 function finishSong(endedNaturally){
   if(!current) return;
   if(document.body.getAttribute("data-screen") === "result") return;
+  closeOverlay("ov-confirm-end");
+  if(typeof setConfirmEndStep === "function") setConfirmEndStep(1);
   pausePlayer();
   clearInterval(timeTimer); timeTimer = null;
   closeDrawer(); closeStageMenu();
@@ -6641,7 +7322,10 @@ function finishSong(endedNaturally){
   resultCtx = { item:item, mode:currentMode, score:score, vote:null,
                 registered:false, classification:classification, metrics:metrics,
                 participation:participation, noteSegments:noteSegments,
-                uncertainSpans:uncertainSpans, noteTotalSec:noteTotalSec };
+                uncertainSpans:uncertainSpans, noteTotalSec:noteTotalSec,
+                endedEarly: !endedNaturally, feedback:null };
+  if(currentMode === "mic")
+    resultCtx.feedback = buildSongFeedback(resultCtx, sg);
   setScreen("result");
   renderResult();
 }
@@ -6754,6 +7438,9 @@ function renderResult(){
   $("result-who").innerHTML = esc(singersNames(sgs)) + (duet ? " cantaram" : " cantou")
     + (duet ? duetBadgeHtml() : "");
   $("result-song").textContent = c.title;
+  if(ctx.readonly){
+    $("result-who").innerHTML += '<br><span class="saved-result-note">Resultado salvo do histórico · somente leitura</span>';
+  }
   var resultTier = tierForScore(ctx.mode === "vote"
     ? (ctx.vote === null ? null : ctx.vote * 10) : ctx.score);
   $("screen-result").setAttribute("data-tier", resultTier);
@@ -6801,7 +7488,8 @@ function renderResult(){
             + '<span class="f-pct">' + f + '%</span></div>';
         }).join("")
       + '</div>';
-    right += '<div class="card tip-card">' + IC.bulb + '<div><div class="tip-title">'
+    right += ctx.feedback ? feedbackCardHtml(ctx.feedback)
+      : '<div class="card tip-card">' + IC.bulb + '<div><div class="tip-title">'
       + (duet ? "Dica pra dupla: " : "Dica pra próxima: ")
       + esc(m.tip.title) + '</div><p>' + esc(m.tip.text) + '</p></div></div>';
     right += '<p class="result-note">Sem melodia de referência: a análise olha presença, variação e estabilidade da voz — não sabe se afinou com a música. Silêncio não pontua.'
@@ -6828,7 +7516,7 @@ function renderResult(){
       + [0,1,2,3,4,5,6,7,8,9,10].map(function(n){
           return '<button type="button" data-vote="' + n + '" class="vote-in' + (v === n ? " sel" : "")
             + '" style="--d:' + (n * 38) + 'ms'
-            + '" aria-pressed="' + (v === n) + '">' + n + '</button>';
+            + '" aria-pressed="' + (v === n) + '"' + (ctx.readonly ? ' disabled aria-disabled="true"' : '') + '>' + n + '</button>';
         }).join("")
       + '</div></div>';
     right += '<div class="card vote-explain"><div class="card-title">' + IC.users + 'Como funciona</div>'
@@ -6852,7 +7540,12 @@ function renderResult(){
   $("result-right").innerHTML = right;
 
   var next = state.queue[0];
-  if(next){
+  $("btn-result-scoreboard").hidden = !!ctx.readonly;
+  $("result-next-info").hidden = !!ctx.readonly;
+  if(ctx.readonly){
+    $("result-next-info").innerHTML = "";
+    $("btn-result-primary").textContent = "Voltar ao histórico";
+  } else if(next){
     var ns = itemSingers(next);
     $("result-next-info").innerHTML = avatarsHtml(ns, "avatar-md")
       + '<div class="next-text"><div class="next-label">Próximo da fila · ' + esc(singersNames(ns)) + '</div>'
@@ -6867,13 +7560,22 @@ function renderResult(){
   var vg = $("vote-grid");
   if(vg) vg.querySelectorAll("[data-vote]").forEach(function(b){
     b.addEventListener("click", function(){
+      if(resultCtx.readonly) return;
       var prevVote = resultCtx.vote;
       resultCtx.vote = +b.getAttribute("data-vote");
       renderResult();
       voteChosenAnim(prevVote);
     });
   });
-  if(!ctx.revealStarted){
+  if(ctx.readonly){
+    ctx.revealStarted = true;
+    var rs = $("screen-result");
+    rs.classList.remove("revealing"); rs.classList.add("reveal-done");
+    var rv = ctx.mode === "vote" ? ctx.vote : ctx.score;
+    setFinalRing(rv === null || rv === undefined ? 0 : rv / (ctx.mode === "vote" ? 10 : 100));
+    var fc = document.querySelector("#result-left .final-card");
+    if(fc) fc.classList.add("count-done");
+  } else if(!ctx.revealStarted){
     ctx.revealStarted = true;
     startResultReveal();
   }
@@ -6881,9 +7583,11 @@ function renderResult(){
     b.addEventListener("click", function(){
       var rec = recs[+b.getAttribute("data-rec")];
       if(!rec) return;
-      registerResultOnce();
-      setSelection(itemSingerIds(resultCtx.item));
-      saveState();
+      if(!resultCtx.readonly){
+        registerResultOnce();
+        setSelection(itemSingerIds(resultCtx.item));
+        saveState();
+      }
       current = null;
       stopStageToHome();
       goHome();
@@ -6893,22 +7597,63 @@ function renderResult(){
   });
 }
 function registerResultOnce(){
-  if(!resultCtx || resultCtx.registered) return;
+  if(!resultCtx || resultCtx.registered || resultCtx.readonly) return;
   var score = resultCtx.mode === "vote"
     ? (resultCtx.vote === null ? null : resultCtx.vote * 10)
     : resultCtx.score;
-  var extra = null;
-  if(resultCtx.participation){
-    var part = resultCtx.participation;
-    extra = { participation: {
-      one: part.one, two: part.two, both: part.both, uncertain: part.uncertain,
-      manualMajority: part.manualMajority
-    }};
-  }
+  var at = Date.now();
+  var extra = {
+    mode: resultCtx.mode,
+    vote: typeof resultCtx.vote === "number" ? resultCtx.vote : null,
+    endedEarly: !!resultCtx.endedEarly,
+    at: at,
+    snapshot: makeResultSnapshot(resultCtx, at)
+  };
+  if(resultCtx.participation)
+    extra.participation = cloneParticipation(resultCtx.participation);
   recordHistory(score, extra);
   resultCtx.registered = true;
 }
+function openSavedResult(entry){
+  if(!entry) return;
+  if(typeof entry.score !== "number"){
+    toast("Essa música ficou sem nota, então não há resultado salvo pra reabrir.");
+    return;
+  }
+  if(!entry.snapshot){
+    toast("Essa música foi cantada antes desta atualização — só a nota ficou salva, sem o resultado completo.");
+    return;
+  }
+  var snap = entry.snapshot;
+  var ids = itemSingerIds(entry);
+  resultCtx = {
+    item: {
+      id: entry.id || uid(), videoId: entry.videoId, title: entry.title,
+      channel: entry.channel, thumb: entry.thumb,
+      durationSec: entry.durationSec,
+      singerId: ids[0], singerIds: ids.slice()
+    },
+    mode: snap.mode || entry.mode || "mic",
+    score: typeof entry.score === "number" ? entry.score : snap.score,
+    vote: typeof snap.vote === "number" ? snap.vote
+      : (typeof entry.vote === "number" ? entry.vote : null),
+    registered: true, readonly: true, revealStarted: false,
+    classification: snap.classification || null,
+    metrics: snap.metrics || null,
+    participation: snap.participation || entry.participation || null,
+    noteSegments: snap.noteSegments || null,
+    uncertainSpans: snap.uncertainSpans || null,
+    noteTotalSec: snap.noteTotalSec || 0,
+    endedEarly: !!snap.endedEarly,
+    feedback: snap.feedback || null,
+    historyId: entry.id || null
+  };
+  closeOverlay("ov-singer-profile");
+  setScreen("result");
+  renderResult();
+}
 $("btn-result-home").addEventListener("click", function(){
+  if(resultCtx && resultCtx.readonly){ resultCtx = null; goHome(); return; }
   registerResultOnce();
   stopStageToHome();
   goHome();
@@ -6920,7 +7665,7 @@ $("btn-result-scoreboard").addEventListener("click", function(){
 });
 $("btn-result-again").addEventListener("click", function(){
   if(!resultCtx) return;
-  registerResultOnce();
+  if(!resultCtx.readonly) registerResultOnce();
   var item = resultCtx.item;
   var againIds = itemSingerIds(item);
   var again = { id: uid(), videoId: item.videoId, title: item.title, channel: item.channel,
@@ -6931,6 +7676,7 @@ $("btn-result-again").addEventListener("click", function(){
 });
 $("btn-result-primary").addEventListener("click", function(){
   if(!resultCtx) return;
+  if(resultCtx.readonly){ resultCtx = null; goHome("score"); return; }
   registerResultOnce();
   if(state.queue.length){
     var next = state.queue.shift();
@@ -6950,6 +7696,7 @@ $("btn-result-primary").addEventListener("click", function(){
 function openOverlay(id){ $(id).classList.add("on"); }
 function closeOverlay(id){ $(id).classList.remove("on"); }
 document.querySelectorAll(".overlay").forEach(function(ov){
+  if(ov.id === "ov-confirm-end") return;
   ov.addEventListener("click", function(ev){ if(ev.target === ov) ov.classList.remove("on"); });
   ov.querySelectorAll("[data-close]").forEach(function(b){
     b.addEventListener("click", function(){ ov.classList.remove("on"); });
@@ -6957,6 +7704,10 @@ document.querySelectorAll(".overlay").forEach(function(ov){
 });
 document.addEventListener("keydown", function(ev){
   if(ev.key === "Escape"){
+    if($("ov-confirm-end").classList.contains("on")){
+      backToMusicFromConfirm();
+      return;
+    }
     document.querySelectorAll(".overlay.on").forEach(function(ov){ ov.classList.remove("on"); });
     closeDrawer(); closeStageMenu();
   }
@@ -7198,6 +7949,126 @@ document.addEventListener("click", function(ev){
   if(text) text.classList.toggle("on");
 });
 
+
+
+/* ---------- Carteirinha vocal ---------- */
+var profileSingerId = null;
+function openSingerProfile(id){
+  var singer = singerById(id);
+  if(!singer) return;
+  profileSingerId = singer.id;
+  var profile = singerStyleProfile(singer);
+  var agg = profile.aggregate, cl = profile.classification, stats = cl.stats;
+  var recs = pickRecs(cl, singer.id, "");
+  var familyLabel = singer.voiceFamily === "grave"
+    ? "Comparando com baixo, barítono e tenor"
+    : singer.voiceFamily === "aguda"
+      ? "Comparando com contralto, mezzo-soprano e soprano" : "";
+  var html = '<div class="profile-head">' + avatarHtml(singer, "avatar profile-avatar")
+    + '<div style="min-width:0"><h2 id="singer-profile-title">' + esc(singer.name) + '</h2>'
+    + '<div class="profile-style">' + esc(profile.title) + '</div>'
+    + '<div style="color:var(--dim);font-size:14px;margin-top:2px">' + esc(profile.confidencePhrase) + '</div></div></div>';
+  html += '<div class="profile-badges">'
+    + (cl.label ? '<span class="profile-badge">' + esc(cl.label) + (cl.manual ? " · manual" : " · provável") + '</span>' : '')
+    + (cl.tendency ? '<span class="profile-badge">' + esc(cl.tendency) + '</span>' : '')
+    + (familyLabel && cl.tendency !== familyLabel ? '<span class="profile-badge">' + esc(familyLabel) + '</span>' : '')
+    + '<span class="profile-badge">' + esc(cl.confidenceLabel) + '</span>'
+    + '<span class="profile-badge">' + agg.performances + (agg.performances === 1 ? " música analisada" : " músicas analisadas") + '</span>'
+    + '</div>';
+  if(!stats){
+    html += '<div class="profile-section"><h3>Como sua voz funciona</h3>'
+      + (profile.how ? '<p>' + esc(profile.how) + '</p>' : '')
+      + '<p>Pra carteirinha ganhar faixa, tessitura e estilo medidos, canta uma música <strong>solo no modo microfone</strong> por um trecho maior, perto do tablet. Dueto é festa e nota compartilhada, mas não alimenta o tipo vocal individual.</p></div>';
+  } else {
+    html += '<div class="profile-section"><h3>Como sua voz funciona</h3><p>' + esc(profile.how) + '</p>'
+      + pianoHtml(stats)
+      + '<div class="profile-stats">'
+      + '<div class="profile-stat"><div class="ps-label">Faixa útil</div><div class="ps-value">' + noteNameOf(stats.p10) + ' a ' + noteNameOf(stats.p90) + '</div></div>'
+      + '<div class="profile-stat"><div class="ps-label">Tessitura central</div><div class="ps-value">' + noteNameOf(stats.p25) + ' a ' + noteNameOf(stats.p75) + '</div></div>'
+      + '<div class="profile-stat"><div class="ps-label">Nota predominante</div><div class="ps-value">' + noteNameOf(stats.predominant) + '</div></div>'
+      + '<div class="profile-stat"><div class="ps-label">Centro da voz</div><div class="ps-value">' + noteNameOf(Math.round(cl.center != null ? cl.center : stats.median)) + '</div></div>'
+      + '<div class="profile-stat"><div class="ps-label">Tempo analisado</div><div class="ps-value">' + fmtClock(agg.singingSec) + '</div></div>'
+      + '<div class="profile-stat"><div class="ps-label">Presença média</div><div class="ps-value">' + Math.round(agg.presence * 100) + '%</div></div>'
+      + '</div></div>';
+  }
+  html += '<div class="profile-section"><h3>Na resenha</h3><div class="profile-stats">'
+    + '<div class="profile-stat"><div class="ps-label">Músicas na noite</div><div class="ps-value">' + agg.entries.length + '</div></div>'
+    + '<div class="profile-stat"><div class="ps-label">Solos</div><div class="ps-value">' + agg.solos.length + '</div></div>'
+    + '<div class="profile-stat"><div class="ps-label">Duetos</div><div class="ps-value">' + agg.duets.length + '</div></div>'
+    + '<div class="profile-stat"><div class="ps-label">Média</div><div class="ps-value">' + (agg.avgScore === null ? "—" : agg.avgScore) + '</div></div>'
+    + '<div class="profile-stat"><div class="ps-label">Melhor nota</div><div class="ps-value">' + (agg.bestScore === null ? "—" : agg.bestScore) + '</div></div>'
+    + '</div>'
+    + (agg.genres.length ? '<p>Gêneros que já passaram por aqui: ' + esc(agg.genres.map(function(g){ return g.genre; }).join(", ")) + '.</p>' : '')
+    + '</div>';
+  if(profile.strengths.length){
+    html += '<div class="profile-section"><h3>O que já funciona</h3><ul>'
+      + profile.strengths.map(function(text){ return '<li>' + esc(text) + '</li>'; }).join("")
+      + '</ul></div>';
+  }
+  if(profile.fronts.length){
+    html += '<div class="profile-section"><h3>Pra trabalhar com carinho</h3><ul>'
+      + profile.fronts.map(function(front){
+          return '<li><strong>' + esc(front.title) + ':</strong> ' + esc(front.text)
+            + ' <em>' + esc(front.exercise) + '</em></li>';
+        }).join("")
+      + '</ul><p style="margin-top:8px">Sem dor e sem empurrar: se doer ou ficar rouco, para e descansa a voz.</p></div>';
+  }
+  if(recs.length){
+    html += '<div class="profile-section"><h3>Músicas que combinam com você</h3>'
+      + recs.map(function(r, i){
+          return '<div class="rec-row"><div class="rec-info"><div class="rec-title">' + esc(r.title)
+            + '</div><div class="rec-meta">' + esc(r.artist) + ' · ' + esc(r.phrase) + '</div></div>'
+            + '<button type="button" class="btn-ghost rec-btn" data-profile-rec="' + i + '">Buscar karaokê</button></div>';
+        }).join("")
+      + '</div>';
+  }
+  var last = agg.entries.slice().reverse().slice(0, 8);
+  html += '<div class="profile-section"><h3>Últimas músicas</h3>';
+  if(last.length){
+    html += '<div class="profile-last">' + last.map(function(h){
+      var idx = state.history.indexOf(h);
+      var ids = itemSingerIds(h);
+      return '<button type="button" data-profile-history="' + idx + '">'
+        + avatarsHtml(itemSingers(h), "avatar")
+        + '<span class="pl-title">' + esc(cleanTitle(h.title, h.channel).title)
+        + (ids.length > 1 ? duetBadgeHtml() : '') + '</span>'
+        + '<span class="pl-meta">' + (typeof h.score === "number" ? "nota " + h.score : "sem nota") + '</span></button>';
+    }).join("") + '</div>';
+  } else {
+    html += '<p>Ainda nenhuma música nesta noite. A primeira já começa a montar a carteirinha.</p>';
+  }
+  html += '</div>';
+  $("singer-profile-content").innerHTML = html;
+  $("singer-profile-content").querySelectorAll("[data-profile-history]").forEach(function(b){
+    b.addEventListener("click", function(){
+      openSavedResult(state.history[+b.getAttribute("data-profile-history")]);
+    });
+  });
+  $("singer-profile-content").querySelectorAll("[data-profile-rec]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var rec = recs[+b.getAttribute("data-profile-rec")];
+      if(!rec) return;
+      closeOverlay("ov-singer-profile");
+      goHome();
+      $("search-input").value = rec.title + " " + rec.artist;
+      doSearch(rec.title + " " + rec.artist);
+    });
+  });
+  openOverlay("ov-singer-profile");
+}
+$("profile-edit").addEventListener("click", function(){
+  if(!profileSingerId) return;
+  closeOverlay("ov-singer-profile");
+  openSingerDialog(profileSingerId);
+});
+$("profile-select").addEventListener("click", function(){
+  if(!profileSingerId) return;
+  setSelection([profileSingerId]);
+  saveState();
+  closeOverlay("ov-singer-profile");
+  renderAll();
+  toast(singerById(profileSingerId).name + " selecionado pra cantar.", "success");
+});
 
 /* ---------- Tipo vocal provável de um cantor (solo) ---------- */
 function singerVoiceLabel(singer){
