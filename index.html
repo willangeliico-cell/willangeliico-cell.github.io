@@ -1797,6 +1797,67 @@ main{grid-template-columns:minmax(0,1fr) var(--side-w);min-height:0}
   .profile-actions .btn-primary,.profile-actions .btn-ghost{flex:1 1 100%}
 }
 
+
+/* ---------- Filtro de músicas limpas + notas simples ---------- */
+.cf-bar{margin:0 0 12px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:10px 12px}
+.cf-bar-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cf-bar-label{font-weight:800;font-size:14px;white-space:nowrap}
+.cf-mode-pick{display:flex;gap:6px;flex-wrap:wrap;flex:1;min-width:0}
+.cf-mode-btn{min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--border);background:var(--bg-deep);color:var(--dim);font-weight:700;font-size:14px}
+.cf-mode-btn.sel{border-color:var(--accent);color:var(--accent);background:rgba(47,214,111,.10)}
+.cf-rules-toggle{min-height:44px}
+.cf-rules-panel{margin-top:12px;border-top:1px solid var(--border);padding-top:12px}
+.cf-rules-intro{color:var(--dim);font-size:14px;line-height:1.5;margin-bottom:10px}
+.cf-rules-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.cf-rule-row{display:flex;gap:10px;align-items:flex-start;background:var(--bg-deep);border:1px solid var(--border);border-radius:12px;padding:10px 12px;cursor:pointer;min-height:44px}
+.cf-rule-row input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--accent)}
+.cf-rule-row small{display:block;color:var(--dim);font-size:12.5px;line-height:1.4;margin-top:2px}
+.cf-rule-row.cf-wide{margin-bottom:8px}
+.cf-rules-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.cf-badge{display:inline-flex;align-items:center;min-height:28px;padding:2px 10px;border-radius:999px;border:1.5px solid var(--border);background:var(--bg-deep);color:var(--dim);font-size:12.5px;font-weight:800;white-space:nowrap;max-width:100%}
+.cf-badge.cf-verified{border-color:var(--accent);color:var(--accent)}
+.cf-badge.cf-probable{border-color:rgba(47,214,111,.55);color:#8fe6ae}
+.cf-badge.cf-check{border-color:var(--select);color:var(--select)}
+.cf-badge.cf-out{border-color:var(--danger);color:var(--danger)}
+.cf-badge.cf-analyzing{border-color:var(--border);color:var(--dim)}
+.cf-badge.cf-notfound,.cf-badge.cf-unknown{border-color:var(--border);color:var(--dim)}
+.song-cf-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px}
+.cf-classify-btn{min-height:36px;padding:0 12px;font-size:13px}
+.btn-queue[disabled],.btn-play[disabled]{opacity:.38;pointer-events:none}
+.queue-cf-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px}
+.queue-info{min-width:0}
+.queue-cf-line .cf-badge{max-width:100%;overflow:hidden;text-overflow:ellipsis;display:inline-block;line-height:24px}
+.history-wrap{display:flex;align-items:stretch;gap:8px}
+.history-wrap .history-item{flex:1;min-width:0}
+.history-cf{display:flex;flex-direction:column;gap:6px;align-items:flex-end;justify-content:center}
+.cf-classify-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.cf-classify-rule small{display:block;color:var(--dim);font-size:12.5px;margin-top:2px}
+.cf-active-tag{font-size:11px;font-weight:800;color:var(--select);border:1px solid rgba(242,179,61,.6);border-radius:999px;padding:1px 8px;vertical-align:middle}
+.cf-tri{display:flex;gap:6px}
+.cf-tri-btn{min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--border);background:var(--bg-deep);color:var(--dim);font-weight:700}
+.cf-tri-btn.sel{border-color:var(--accent);color:var(--accent);background:rgba(47,214,111,.10)}
+.cf-audit-list{margin:4px 0 12px 18px;color:var(--dim);line-height:1.55}
+.cf-library-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.cf-library-info{flex:1;min-width:160px}
+.note-value-wrap{display:flex;flex-direction:column;align-items:flex-end;line-height:1.1}
+.note-sub{color:var(--dim);font-size:13px;font-weight:700}
+.note-trail-legend{color:var(--dim);font-size:12px;margin-top:4px}
+.voice-simple-lines{margin:8px 0;line-height:1.6;font-size:15.5px}
+.voice-simple-lines strong{color:var(--accent)}
+.voice-meaning{color:var(--dim);line-height:1.55;margin:6px 0}
+.note-explainer{color:var(--dim);font-size:13.5px;line-height:1.5;margin-top:8px}
+.voice-region-bar{margin:10px 0 4px}
+.vrb-track{position:relative;height:12px;border-radius:999px;background:linear-gradient(90deg,#3a4350,#2fd66f 55%,#f2b33d)}
+.vrb-range{position:absolute;top:0;bottom:0;border-radius:999px;background:rgba(255,255,255,.28);border:1.5px solid rgba(255,255,255,.75)}
+.vrb-marker{position:absolute;top:-4px;width:4px;height:20px;border-radius:2px;background:#fff;transform:translateX(-50%);box-shadow:0 0 0 1.5px rgba(0,0,0,.45)}
+.vrb-labels{display:flex;justify-content:space-between;color:var(--dim);font-size:12px;font-weight:700;margin-top:4px}
+.tech-details{margin-top:10px}
+.tech-details summary{cursor:pointer;color:var(--dim);font-weight:700;min-height:36px;display:flex;align-items:center}
+@media (max-width:767px){
+  .cf-rules-grid{grid-template-columns:1fr}
+  .cf-mode-btn{flex:1;padding:0 8px}
+}
+
 </style>
 </head>
 <body data-screen="home">
@@ -1832,6 +1893,7 @@ main{grid-template-columns:minmax(0,1fr) var(--side-w);min-height:0}
 <main>
   <section class="col-main scroll" aria-label="Músicas">
     <div class="who" id="who-row"></div>
+    <div class="cf-bar" id="clean-filter-bar" aria-label="Filtro de músicas limpas"></div>
     <div id="main-notice"></div>
     <div id="main-content"></div>
   </section>
@@ -2071,10 +2133,10 @@ main{grid-template-columns:minmax(0,1fr) var(--side-w);min-height:0}
         </div>
         <div class="note-row">
           <span class="side-label">Sua nota</span>
-          <span class="note-value" id="live-note">––</span>
+          <span class="note-value-wrap"><span class="note-value" id="live-note">––</span><span class="note-sub" id="live-note-sub"></span></span>
         </div>
         <div style="margin-top:10px"><span class="status-seal" id="live-seal" role="status">Ainda não tô te ouvindo por aqui</span></div>
-        <div id="note-trail" aria-hidden="true" style="margin-top:10px"></div>
+        <div id="note-trail" aria-hidden="true" style="margin-top:10px"></div><div class="note-trail-legend" id="note-trail-legend" hidden>♯ = sustenido, um passinho acima da nota</div>
         <div class="duet-id" id="duet-id" hidden style="margin-top:12px">
           <div class="duet-id-label">Quem tá cantando? <span style="font-weight:600">(estimativa com um microfone só)</span></div>
           <div class="duet-id-btns" id="duet-id-btns"></div>
@@ -2477,6 +2539,74 @@ main{grid-template-columns:minmax(0,1fr) var(--side-w);min-height:0}
     <div class="call-hint">Toca na tela pra ir direto pra preparação</div>
   </div>
 </div>
+
+<!-- Filtro de músicas limpas: classificar -->
+<div class="overlay" id="ov-cf-classify" role="dialog" aria-modal="true" aria-labelledby="cf-classify-title">
+  <div class="dialog">
+    <h2 id="cf-classify-title">Classificar música</h2>
+    <p id="cf-classify-song"></p>
+    <p>Pra cada item, marca o que você sabe dessa música. Sem pressa e sem julgamento: é a preferência da resenha. Só vira <strong>Limpa verificada</strong> quando todos os itens das regras ativas estiverem em “Não tem”.</p>
+    <div class="dialog-actions" style="margin-bottom:6px">
+      <button class="btn-primary" id="cf-classify-all-clean" type="button">Revisei, não tem nenhum desses</button>
+    </div>
+    <div id="cf-classify-rows"></div>
+    <label class="cf-rule-row cf-wide" style="margin-top:12px">
+      <input type="checkbox" id="cf-classify-override">
+      <span><strong>Só esta versão do vídeo</strong><small>Sem marcar, a classificação vale pra mesma música em qualquer vídeo de karaokê. Marca só se esta versão for diferente das outras.</small></span>
+    </label>
+    <div class="dialog-actions">
+      <button class="btn-primary" id="cf-classify-save" type="button">Salvar e voltar</button>
+      <button class="btn-ghost btn-danger-ghost" id="cf-classify-delete" type="button" hidden>Apagar classificação</button>
+      <button class="btn-ghost" data-close type="button">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Filtro de músicas limpas: explicação do selo -->
+<div class="overlay" id="ov-cf-badge" role="dialog" aria-modal="true" aria-labelledby="cf-badge-title">
+  <div class="dialog">
+    <h2 id="cf-badge-title">O que esse selo quer dizer</h2>
+    <div id="cf-badge-content"></div>
+    <div class="dialog-actions">
+      <button class="btn-primary" id="cf-badge-classify" type="button">Classificar manualmente</button>
+      <button class="btn-ghost" id="cf-badge-fix" type="button">Corrigir selo</button>
+      <button class="btn-ghost" data-close type="button">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Filtro de músicas limpas: auditoria da fila -->
+<div class="overlay" id="ov-cf-audit" role="dialog" aria-modal="true" aria-labelledby="cf-audit-title">
+  <div class="dialog">
+    <h2 id="cf-audit-title">Conferir a fila com o filtro</h2>
+    <div id="cf-audit-content"></div>
+    <div class="dialog-actions">
+      <button class="btn-primary" id="cf-audit-remove-out" type="button">Remover as fora do filtro</button>
+      <button class="btn-ghost" id="cf-audit-remove-all" type="button">Remover fora do filtro e sem classificação</button>
+      <button class="btn-ghost" id="cf-audit-keep" type="button">Manter fila como está</button>
+    </div>
+  </div>
+</div>
+
+<!-- Filtro de músicas limpas: biblioteca -->
+<div class="overlay" id="ov-cf-library" role="dialog" aria-modal="true" aria-labelledby="cf-library-title">
+  <div class="dialog">
+    <h2 id="cf-library-title">Biblioteca de músicas classificadas</h2>
+    <p>As revisões manuais da resenha, salvas neste aparelho. Dá pra exportar em JSON e importar em outro aparelho.</p>
+    <div class="field">
+      <label for="cf-library-search">Buscar na biblioteca</label>
+      <input type="text" id="cf-library-search" autocomplete="off" placeholder="Nome da música ou artista">
+    </div>
+    <div id="cf-library-list"></div>
+    <input type="file" id="cf-library-import-file" accept="application/json,.json" hidden>
+    <div class="dialog-actions">
+      <button class="btn-ghost" id="cf-library-export" type="button">Exportar JSON</button>
+      <button class="btn-ghost" id="cf-library-import-btn" type="button">Importar JSON</button>
+      <button class="btn-ghost" data-close type="button">Fechar</button>
+    </div>
+  </div>
+</div>
+
 <canvas id="confetti-canvas" aria-hidden="true"></canvas>
 <div id="screen-fade" aria-hidden="true"></div>
 <div class="toast" id="toast" role="status"></div>
@@ -2494,6 +2624,1222 @@ var AVATARS = ["🎸","🦁","🎤","🌟","🔥","💃","🕺","🎷","🥁","�
 function uid(){ return Math.random().toString(36).slice(2,9) + Date.now().toString(36).slice(-4); }
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
 function $(id){ return document.getElementById(id); }
+
+
+/* ---------- Notas em linguagem simples ----------
+   Os dados técnicos (Sol4, Lá#3) continuam existindo; a apresentação
+   principal usa nome simples + região, pra leigo entender sem oitava.
+   Faixas de região (MIDI, documentadas e consistentes):
+     grave        até 49  (até Dó#3)
+     média grave  50–59   (Ré3 a Si3)   -> Lá#3 (58) é média grave
+     média        60–63   (Dó4 a Ré#4)
+     média aguda  64–69   (Mi4 a Lá4)   -> Sol4 (67) é média aguda
+     aguda        70+     (Lá#4 em diante) */
+var NOTE_SIMPLE_NAMES = ["Dó","Dó sustenido","Ré","Ré sustenido","Mi","Fá",
+  "Fá sustenido","Sol","Sol sustenido","Lá","Lá sustenido","Si"];
+var NOTE_SHORT_NAMES = ["Dó","Dó♯","Ré","Ré♯","Mi","Fá","Fá♯","Sol","Sol♯","Lá","Lá♯","Si"];
+function noteSimpleName(midi){
+  if(midi === null || midi === undefined || isNaN(midi)) return "";
+  return NOTE_SIMPLE_NAMES[((Math.round(midi) % 12) + 12) % 12];
+}
+function noteShortName(midi){
+  if(midi === null || midi === undefined || isNaN(midi)) return "";
+  return NOTE_SHORT_NAMES[((Math.round(midi) % 12) + 12) % 12];
+}
+function noteIsSharp(midi){
+  return [1,3,6,8,10].indexOf(((Math.round(midi) % 12) + 12) % 12) >= 0;
+}
+function noteRegionLabel(midi){
+  if(midi === null || midi === undefined || isNaN(midi)) return "";
+  var m = Math.round(midi);
+  if(m <= 49) return "grave";
+  if(m <= 59) return "média grave";
+  if(m <= 63) return "média";
+  if(m <= 69) return "média aguda";
+  return "aguda";
+}
+function noteFriendlyLabel(midi){
+  if(midi === null || midi === undefined || isNaN(midi)) return "";
+  return noteSimpleName(midi) + ", região " + noteRegionLabel(midi);
+}
+/* Converte nome técnico ("Sol4", "Lá#3") de volta pra MIDI. */
+function midiFromNoteName(name){
+  var m = /^(Dó|Ré|Mi|Fá|Sol|Lá|Si)(#|♯)?(-?\d+)$/.exec(String(name || "").trim());
+  if(!m) return null;
+  var base = {"Dó":0,"Ré":2,"Mi":4,"Fá":5,"Sol":7,"Lá":9,"Si":11}[m[1]];
+  return (parseInt(m[3], 10) + 1) * 12 + base + (m[2] ? 1 : 0);
+}
+function voiceMeaningPhrase(label, stats){
+  var region = stats ? noteRegionLabel((stats.p25 + stats.p75) / 2) : "";
+  var map = {
+    "grave": "canta confortável nas notas mais baixinhas, com peso e presença",
+    "média grave": "canta confortável um pouco abaixo do meio, com corpo na voz",
+    "média": "canta confortável bem no meio do caminho, região versátil pra muita música",
+    "média aguda": "canta confortável um pouco acima do meio, com brilho no refrão",
+    "aguda": "canta confortável nas notas mais altinhas, com leveza"
+  };
+  if(region && map[region])
+    return "Uma voz " + region + " " + map[region] + ".";
+  if(label) return "É a região onde sua voz tende a ficar mais confortável cantando.";
+  return "";
+}
+/* Barrinha Grave · Médio · Agudo com marcador da região central. */
+function voiceRegionBarHtml(stats){
+  if(!stats) return "";
+  var center = (stats.p25 + stats.p75) / 2;
+  var lo = 43, hi = 72; // Sol2 a Dó5, mesma janela do piano
+  var pct = Math.max(2, Math.min(98, (center - lo) / (hi - lo) * 100));
+  var from = Math.max(0, Math.min(100, (stats.p25 - lo) / (hi - lo) * 100));
+  var to = Math.max(0, Math.min(100, (stats.p75 - lo) / (hi - lo) * 100));
+  return '<div class="voice-region-bar" role="img" aria-label="Região central da voz: '
+    + esc(noteRegionLabel(center)) + '">'
+    + '<div class="vrb-track"><div class="vrb-range" style="left:' + from
+    + '%;width:' + Math.max(3, to - from) + '%"></div>'
+    + '<div class="vrb-marker" style="left:' + pct + '%"></div></div>'
+    + '<div class="vrb-labels"><span>Grave</span><span>Médio</span><span>Agudo</span></div></div>';
+}
+function sharpExplainerHtml(midis){
+  var sharp = (midis || []).filter(function(m){
+    return m !== null && m !== undefined && noteIsSharp(m);
+  })[0];
+  if(sharp === undefined) return "";
+  var base = noteSimpleName(Math.round(sharp) - 1);
+  return '<p class="note-explainer">' + esc(noteSimpleName(sharp))
+    + ' é um passinho acima do ' + esc(base)
+    + '. O número, como em Sol4, indica a altura da nota — quanto maior, mais aguda.</p>';
+}
+
+/* ---------- Filtro de músicas limpas ----------
+   Princípio: título/descrição/tags só geram suspeita; ausência de palavra
+   proibida nunca aprova uma música como limpa. O selo automático da letra
+   (LRCLIB) é probabilidade, não garantia. "Limpa verificada" é só revisão
+   manual de alguém da resenha. É preferência da resenha, sem julgamento. */
+var CF_RULES = [
+  { key:"linguagem", label:"Linguagem imprópria",
+    desc:"palavrão, xingamento, termo vulgar" },
+  { key:"apologia", label:"Apologia",
+    desc:"exaltação a crime, drogas, armas ou ostentação ligada a isso" },
+  { key:"traicao", label:"Traição",
+    desc:"tema de traição, amante, chifre, infidelidade — mesmo se a música condenar" },
+  { key:"sugestivo", label:"Conteúdo sugestivo",
+    desc:"conteúdo sexual ou duplo sentido" },
+  { key:"alcool", label:"Álcool", desc:"álcool ou bebedeira" },
+  { key:"violencia", label:"Violência", desc:"violência" }
+];
+var CF_RULE_LABEL = {};
+CF_RULES.forEach(function(r){ CF_RULE_LABEL[r.key] = r.label; });
+var CF_MODES = [
+  { key:"livre", label:"Livre" },
+  { key:"aviso", label:"Limpa com aviso" },
+  { key:"estrito", label:"Só limpas verificadas" }
+];
+var CF_HIGH_CONFIDENCE = 0.88;   // "provavelmente limpa" de alta confiança
+var CF_AUTO_TTL_MS = 90 * 24 * 3600 * 1000;      // análise positiva
+var CF_AUTO_NEG_TTL_MS = 3 * 24 * 3600 * 1000;   // "letra não encontrada"
+function defaultCleanFilter(){
+  return {
+    mode: "livre",
+    // Preset "Resenha sem preocupação"
+    rules: { linguagem:true, apologia:true, traicao:true, sugestivo:true,
+             alcool:false, violencia:false },
+    acceptProbable: false,   // no estrito, aceitar provável de alta confiança
+    analyzeLyrics: true,     // analisar letras automaticamente (LRCLIB)
+    classifications: { byKey:{}, byVideo:{} }, // revisão manual
+    autoCache: {}            // análise automática: só resumo, nunca a letra
+  };
+}
+function normalizeCleanFilter(s){
+  var d = defaultCleanFilter();
+  var cf = (s.cleanFilter && typeof s.cleanFilter === "object")
+    ? s.cleanFilter : {};
+  if(["livre","aviso","estrito"].indexOf(cf.mode) < 0) cf.mode = d.mode;
+  var rules = (cf.rules && typeof cf.rules === "object") ? cf.rules : {};
+  CF_RULES.forEach(function(r){
+    if(typeof rules[r.key] !== "boolean") rules[r.key] = d.rules[r.key];
+  });
+  cf.rules = rules;
+  if(typeof cf.acceptProbable !== "boolean") cf.acceptProbable = false;
+  if(typeof cf.analyzeLyrics !== "boolean") cf.analyzeLyrics = true;
+  var cl = (cf.classifications && typeof cf.classifications === "object")
+    ? cf.classifications : {};
+  if(!cl.byKey || typeof cl.byKey !== "object") cl.byKey = {};
+  if(!cl.byVideo || typeof cl.byVideo !== "object") cl.byVideo = {};
+  cf.classifications = cl;
+  if(!cf.autoCache || typeof cf.autoCache !== "object") cf.autoCache = {};
+  // Cache automático vencido sai; revisão manual é permanente.
+  var now = Date.now();
+  Object.keys(cf.autoCache).forEach(function(k){
+    var e = cf.autoCache[k];
+    if(!e || typeof e !== "object" || (e.expiresAt && e.expiresAt < now))
+      delete cf.autoCache[k];
+  });
+  s.cleanFilter = cf;
+  return cf;
+}
+function cleanFilter(){
+  if(!state.cleanFilter) normalizeCleanFilter(state);
+  return state.cleanFilter;
+}
+function cfActiveRules(){
+  var cf = cleanFilter();
+  return CF_RULES.filter(function(r){ return cf.rules[r.key]; })
+    .map(function(r){ return r.key; });
+}
+
+/* Identidade da música: videoId + chave normalizada título|artista.
+   cleanTitle nem sempre separa artista; testamos as duas ordens. */
+function songIdentity(song){
+  song = song || {};
+  var title = song.title || "", artist = song.artist || "";
+  if(!artist){
+    var c = cleanTitle(song.title || "", song.channel || "");
+    title = c.title || title;
+    artist = c.artist || "";
+  }
+  if(!artist && title.indexOf(" - ") > 0){
+    var parts = title.split(" - ");
+    if(parts.length === 2){ title = parts[0].trim(); artist = parts[1].trim(); }
+  }
+  // Limpa resíduo de karaokê das partes (inclusive "araoke" quando o nome
+  // do canal come o "k"), pra mesma música casar entre vídeos diferentes.
+  title = stripNoise(title).replace(/\b(karaoke|araoke)\b/gi, " ").replace(/\s{2,}/g, " ").trim() || title;
+  artist = stripNoise(artist).replace(/\b(karaoke|araoke)\b/gi, " ").replace(/\s{2,}/g, " ").trim();
+  var key = normText(title) + "|" + normText(artist);
+  var altKey = artist ? normText(artist) + "|" + normText(title) : key;
+  return { title:title, artist:artist, key:key, altKey:altKey,
+           videoId: song.videoId || "" };
+}
+function cfManualEntry(song, idn){
+  idn = idn || songIdentity(song);
+  var cl = cleanFilter().classifications;
+  if(idn.videoId && cl.byVideo[idn.videoId])
+    return { entry: cl.byVideo[idn.videoId], source:"manual", override:true };
+  var e = cl.byKey[idn.key] || (idn.altKey !== idn.key ? cl.byKey[idn.altKey] : null);
+  if(e){
+    var herdada = !!(idn.videoId && e.videoId && e.videoId !== idn.videoId);
+    return { entry:e, source: herdada ? "herdada" : "manual", override:false };
+  }
+  return null;
+}
+function cfAutoEntry(idn){
+  var cache = cleanFilter().autoCache;
+  var e = cache[idn.key] || (idn.altKey !== idn.key ? cache[idn.altKey] : null);
+  if(e && e.expiresAt && e.expiresAt < Date.now()) return null;
+  return e || null;
+}
+var cfAnalyzing = {}; // chave -> true enquanto a letra está sendo analisada
+
+/* Analisador local de texto (letra ou metadados). Sinais fortes e fracos
+   por categoria; devolve só categoria/força/termo — nunca trecho da letra. */
+var CF_DICT = {
+  linguagem: {
+    strong: ["porra","caralho","foda","foda se","puta","putaria","merda",
+      "buceta","arrombado","cacete","bosta","filha da puta","filho da puta",
+      "pau no cu","vai se fuder","fuder","fudido","cuzao","pqp","fdp",
+      "fuck","fucking","motherfucker","shit","bitch","nigga","pussy",
+      "mierda","joder","cono","cabron","cojones","viado"],
+    weak: ["diabo","inferno","otario","idiota","droga de","maldito"]
+  },
+  traicao: {
+    strong: ["amante","traiu","traicao","traindo","chifre","infiel",
+      "infidelidade","mulher de outro","marido de outra","mulher do outro",
+      "marido da outra","esposa de outro","namorada de outro","tenho outra",
+      "tem outra","outra mulher","corno","corna","me traiu","foi com outro",
+      "foi com outra","segunda mulher","outro amor"],
+    weak: ["outra","outro","segredo","escondido","escondida","proibido",
+      "proibida","ninguem sabe","nao conta pra ninguem"]
+  },
+  apologia: {
+    // Palavra solta (arma/favela/polícia) NÃO bloqueia: exige contexto
+    // de exaltação pra sinal forte; o resto vira só "Conferir".
+    strong: ["vida do crime","mundo do crime","sou bandido",
+      "bandido de verdade","chefe do trafico","dono do morro","fuzil na mao",
+      "ak 47","pistola na cintura","arma na cintura","fumando maconha",
+      "cheirando po","cheirar po","usando droga","vendendo droga",
+      "trafico de drogas","faccao criminosa","comando vermelho",
+      "primeiro comando","ostentando arma","matar policia","vida bandida"],
+    weak: ["arma","favela","policia","droga","maconha","cocaina","bandido",
+      "crime","tiro","pistola","fuzil","ostentacao","dinheiro facil",
+      "vida loka","morro"]
+  },
+  sugestivo: {
+    strong: ["sexo","transar","transando","tesao","tira a roupa","sem roupa",
+      "pelada","pelado","gemendo","vem pra cama","na cama comigo","corpo nu",
+      "tirar a roupa"],
+    weak: ["cama","desejo","gostosa","gostoso","safada","safado","rebolando",
+      "rebola","sensual","noite de amor","desce ate o chao","nua","nu"]
+  },
+  alcool: {
+    strong: ["cerveja","cachaca","whisky","uisque","vodka","bebedeira",
+      "embriagado","bebendo","vinho","champanhe","tequila","ressaca",
+      "copo de cerveja","tomando uma cerveja"],
+    weak: ["bar","copo","brindar","brinde","tomar uma","garrafa","boteco"]
+  },
+  violencia: {
+    strong: ["vou te matar","matei","matar","espancar","facada",
+      "assassinato","quebrar sua cara","bateu nela","agressao","tiro na cara"],
+    weak: ["sangue","briga","guerra","faca","tiro","lutar"]
+  }
+};
+var CF_CENSORED = [
+  { rule:"linguagem", re:/\bp\W{1,3}rra\b/, term:"p*rra" },
+  { rule:"linguagem", re:/\bf\W{1,3}da\b/, term:"f*da" },
+  { rule:"linguagem", re:/\bc\W{1,3}ralho\b/, term:"c*ralho" },
+  { rule:"linguagem", re:/\bf\W{1,3}ck\b/, term:"f*ck" }
+];
+function cfAnalyzeText(text){
+  var norm = " " + normText(text) + " ";
+  var raw = " " + String(text || "").toLowerCase() + " ";
+  var out = {};
+  CF_RULES.forEach(function(r){
+    var dict = CF_DICT[r.key] || { strong:[], weak:[] };
+    var strongHits = [], weakHits = [];
+    dict.strong.forEach(function(term){
+      if(norm.indexOf(" " + term + " ") >= 0) strongHits.push(term);
+    });
+    dict.weak.forEach(function(term){
+      if(norm.indexOf(" " + term + " ") >= 0) weakHits.push(term);
+    });
+    out[r.key] = {
+      level: strongHits.length ? "strong" : weakHits.length ? "weak" : "none",
+      evidence: strongHits.concat(weakHits).slice(0, 3),
+      strongCount: strongHits.length, weakCount: weakHits.length
+    };
+  });
+  CF_CENSORED.forEach(function(c){
+    if(c.re.test(raw)){
+      var cat = out[c.rule];
+      cat.level = "strong";
+      cat.strongCount++;
+      if(cat.evidence.indexOf(c.term) < 0) cat.evidence.unshift(c.term);
+      cat.evidence = cat.evidence.slice(0, 3);
+    }
+  });
+  return out;
+}
+/* Suspeita por metadados: título/descrição/tags. Canal fica de fora pra
+   nome de canal de karaokê não gerar falso positivo. Nunca aprova nada. */
+function cfMetadataSuspicion(song){
+  var text = [song.title || "", song.description || "",
+    Array.isArray(song.tags) ? song.tags.join(" ") : ""].join(" ");
+  var cats = cfAnalyzeText(text);
+  var hits = [];
+  cfActiveRules().forEach(function(k){
+    if(cats[k] && cats[k].level !== "none")
+      hits.push({ rule:k, level:cats[k].level, evidence:cats[k].evidence });
+  });
+  return hits;
+}
+
+/* Avaliação completa de uma música pro selo e pro bloqueio.
+   status: verified | probable | check | out | notfound | unknown | analyzing */
+function cfEvaluate(song){
+  var cf = cleanFilter();
+  var idn = songIdentity(song);
+  var active = cfActiveRules();
+  var base = { key:idn.key, title:idn.title, artist:idn.artist,
+               videoId:idn.videoId, confidence:null, source:null,
+               reasons:[], manual:null, auto:null };
+  var manual = cfManualEntry(song, idn);
+  if(manual){
+    base.manual = manual.entry;
+    base.source = manual.source;
+    var tem = active.filter(function(k){
+      return manual.entry.rules && manual.entry.rules[k] === "tem";
+    });
+    var naoTem = active.filter(function(k){
+      return manual.entry.rules && manual.entry.rules[k] === "nao_tem";
+    });
+    if(tem.length){
+      base.status = "out";
+      base.label = "Fora do filtro";
+      base.reasons = tem.map(function(k){
+        return { rule:k, text:CF_RULE_LABEL[k] + " (revisão manual)" };
+      });
+      return base;
+    }
+    if(active.length && naoTem.length === active.length){
+      base.status = "verified";
+      base.label = "Limpa verificada";
+      base.confidence = 1;
+      return base;
+    }
+    base.status = naoTem.length ? "check" : "unknown";
+    base.label = naoTem.length ? "Conferir" : "Sem classificação";
+    base.reasons = [{ text:"Revisão manual incompleta pras regras ativas" }];
+    return base;
+  }
+  var auto = cfAutoEntry(idn);
+  if(auto){
+    base.auto = auto;
+    base.source = "lrclib";
+    base.confidence = auto.confidence;
+    var strong = [], weak = [];
+    active.forEach(function(k){
+      var cat = auto.categories && auto.categories[k];
+      if(!cat) return;
+      if(cat.level === "strong") strong.push({ rule:k, cat:cat });
+      else if(cat.level === "weak") weak.push({ rule:k, cat:cat });
+    });
+    if(auto.status === "notfound"){
+      base.status = "notfound";
+      base.label = "Letra não encontrada";
+      base.reasons = [{ text:"Não achei a letra dessa música pra analisar" }];
+      return base;
+    }
+    if(auto.status === "check-match"){
+      base.status = "check";
+      base.label = "Conferir casamento";
+      base.reasons = [{ text:"A letra encontrada pode não ser dessa música" }];
+      return base;
+    }
+    if(strong.length){
+      base.status = "out";
+      base.label = "Fora do filtro";
+      base.reasons = strong.map(function(h){
+        return { rule:h.rule,
+          text:CF_RULE_LABEL[h.rule] + " na letra (“" + (h.cat.evidence[0] || "") + "”)" };
+      });
+      return base;
+    }
+    if(weak.length){
+      base.status = "check";
+      base.label = "Conferir";
+      base.reasons = weak.map(function(h){
+        return { rule:h.rule,
+          text:"Possível " + CF_RULE_LABEL[h.rule].toLowerCase()
+            + " (“" + (h.cat.evidence[0] || "") + "”)" };
+      });
+      return base;
+    }
+    base.status = "probable";
+    base.label = "Provavelmente limpa";
+    base.reasons = [{ text:"Letra analisada sem sinal nas regras ativas — é probabilidade, não garantia" }];
+    return base;
+  }
+  if(cf.analyzeLyrics && cfAnalyzing[idn.key]){
+    base.status = "analyzing";
+    base.label = "Analisando letra";
+    return base;
+  }
+  var suspicion = cfMetadataSuspicion(song);
+  if(suspicion.length){
+    base.status = "check";
+    base.label = "Conferir";
+    base.source = "sugestao automatica";
+    base.reasons = suspicion.map(function(h){
+      return { rule:h.rule,
+        text:"Possível " + CF_RULE_LABEL[h.rule].toLowerCase()
+          + " pelo título/descrição (“" + (h.evidence[0] || "") + "”)" };
+    });
+    return base;
+  }
+  base.status = "unknown";
+  base.label = "Sem classificação";
+  return base;
+}
+function cfCanAdd(song){
+  var cf = cleanFilter();
+  if(cf.mode === "livre") return { ok:true, ev:cfEvaluate(song) };
+  var ev = cfEvaluate(song);
+  if(cf.mode === "aviso")
+    return { ok: ev.status !== "out", ev:ev };
+  // estrito: só verificada (ou provável de alta confiança, se aceito)
+  if(ev.status === "verified") return { ok:true, ev:ev };
+  if(cf.acceptProbable && ev.status === "probable"
+     && (ev.confidence || 0) >= CF_HIGH_CONFIDENCE)
+    return { ok:true, ev:ev };
+  return { ok:false, ev:ev };
+}
+function cfBlockedMessage(ev){
+  var cf = cleanFilter();
+  if(ev.status === "out")
+    return "Essa ficou fora do filtro da resenha: "
+      + ev.reasons.map(function(r){ return r.text; }).join("; ")
+      + ". Dá pra revisar em Classificar se for engano.";
+  if(cf.mode === "estrito")
+    return "No modo Só limpas verificadas, essa ainda não entra (“"
+      + ev.label + "”). Classifica ela manualmente pra liberar.";
+  return "Essa música não entra no filtro atual (“" + ev.label + "”).";
+}
+function cfBadgeVisible(){
+  var cf = cleanFilter();
+  return cf.mode !== "livre" || cf.analyzeLyrics;
+}
+function cfBadgeHtml(song, opts){
+  opts = opts || {};
+  if(!cfBadgeVisible() && !opts.force) return "";
+  var ev = opts.ev || cfEvaluate(song);
+  var reason = ev.reasons.length ? " · " + ev.reasons[0].text : "";
+  return '<button type="button" class="cf-badge cf-' + ev.status + '"'
+    + ' data-cf-badge="' + esc(ev.key) + '"'
+    + ' aria-label="Selo do filtro: ' + esc(ev.label + reason)
+    + '. Toca pra entender." title="Toca pra entender o selo">'
+    + esc(ev.label) + (ev.status === "out" && ev.reasons.length
+        ? ': ' + esc(CF_RULE_LABEL[ev.reasons[0].rule] || "") : "")
+    + '</button>';
+}
+function cfClassifyBtnHtml(song){
+  if(!cfBadgeVisible()) return "";
+  var idn = songIdentity(song);
+  return '<button type="button" class="btn-ghost cf-classify-btn" data-cf-classify="'
+    + esc(idn.key) + '">Classificar</button>';
+}
+
+
+/* Registro temporário das músicas exibidas, pra selo/Classificar acharem
+   a música pela chave sem depender de onde ela está na tela. */
+var cfSongRegistry = {};
+function cfRegisterSong(song){
+  if(!song) return song;
+  var idn = songIdentity(song);
+  cfSongRegistry[idn.key] = song;
+  if(idn.altKey !== idn.key) cfSongRegistry[idn.altKey] = song;
+  return song;
+}
+function cfRegisterSongs(list){ (list || []).forEach(cfRegisterSong); }
+
+/* ---------- Análise de letra via LRCLIB ----------
+   API aberta, sem chave, com CORS. Só título e artista saem do aparelho.
+   A letra é analisada em memória e descartada: salva só classificação,
+   confiança, fonte, categorias, evidência mínima e data. */
+var cfLrclibDelayMs = 300;       // pausa entre chamadas (200–500 ms)
+var cfLrclibLastAt = 0;
+var cfLrclibPauseUntil = 0;      // respeita 429 / Retry-After
+var cfLyricQueue = [];           // [{song, idn}]
+var cfLyricQueued = {};
+var cfLyricRunning = false;
+function cfSleep(ms){
+  return new Promise(function(resolve){ setTimeout(resolve, ms); });
+}
+function cfLrclibFetch(url){
+  var wait = Math.max(0, cfLrclibLastAt + cfLrclibDelayMs - Date.now(),
+                      cfLrclibPauseUntil - Date.now());
+  return cfSleep(wait).then(function(){
+    cfLrclibLastAt = Date.now();
+    return fetch(url, { headers: { "X-User-Agent": "KaraokeResenha/1.0" } });
+  }).then(function(res){
+    if(res.status === 429){
+      var retry = parseInt(res.headers.get("Retry-After") || "30", 10);
+      if(isNaN(retry) || retry < 1) retry = 30;
+      cfLrclibPauseUntil = Date.now() + Math.min(retry, 120) * 1000;
+      var err = new Error("lrclib-429");
+      err.code = 429;
+      throw err;
+    }
+    if(!res.ok) throw new Error("lrclib-" + res.status);
+    return res.json();
+  });
+}
+function cfTokenSim(a, b){
+  var na = normText(a), nb = normText(b);
+  if(!na || !nb) return 0;
+  if(na === nb) return 1;
+  if(na.indexOf(nb) >= 0 || nb.indexOf(na) >= 0) return 0.85;
+  var ta = na.split(" "), tb = nb.split(" "), hit = 0;
+  ta.forEach(function(t){ if(tb.indexOf(t) >= 0) hit++; });
+  return hit / Math.max(ta.length, tb.length);
+}
+function cfScoreCandidate(cand, title, artist, durationSec){
+  var titleSim = cfTokenSim(cand.trackName || cand.name || "", title);
+  var artistSim = artist
+    ? cfTokenSim(cand.artistName || "", artist) : 0.6;
+  var durScore = 0.5;
+  if(durationSec && cand.duration){
+    var diff = Math.abs(cand.duration - durationSec);
+    durScore = diff <= 20 ? 1 : diff <= 60 ? 0.7 : diff <= 120 ? 0.4 : 0.1;
+  }
+  var score = 0.55 * titleSim + 0.35 * artistSim + 0.10 * durScore;
+  if(cand.plainLyrics) score += 0.03;
+  return { score: Math.min(1, score), titleSim:titleSim, artistSim:artistSim };
+}
+function cfLrclibSearch(title, artist){
+  var qs = "track_name=" + encodeURIComponent(title)
+    + (artist ? "&artist_name=" + encodeURIComponent(artist) : "");
+  return cfLrclibFetch("https://lrclib.net/api/v2/search?" + qs)
+    .then(function(data){ return Array.isArray(data) ? data : []; });
+}
+function cfBestCandidate(cands, title, artist, durationSec){
+  var best = null;
+  (cands || []).forEach(function(cand){
+    if(!cand || cand.instrumental) return;
+    var s = cfScoreCandidate(cand, title, artist, durationSec);
+    if(!best || s.score > best.s.score) best = { cand:cand, s:s };
+  });
+  return best;
+}
+function cfMatchStrength(best, artist){
+  if(!best) return "none";
+  var s = best.s;
+  if(s.titleSim >= 0.75 && (s.artistSim >= 0.5 || !artist) && s.score >= 0.72)
+    return "strong";
+  if(s.score < 0.55 || s.titleSim < 0.5) return "weak";
+  return "medium";
+}
+function cfSaveAuto(idn, entry){
+  entry.key = idn.key;
+  entry.title = idn.title;
+  entry.artist = idn.artist;
+  entry.source = "lrclib";
+  entry.at = new Date().toISOString();
+  entry.expiresAt = Date.now()
+    + (entry.status === "notfound" ? CF_AUTO_NEG_TTL_MS : CF_AUTO_TTL_MS);
+  cleanFilter().autoCache[idn.key] = entry;
+  saveState();
+  return entry;
+}
+/* Analisa uma música: busca candidatos nas duas ordens (Música-Artista e
+   Artista-Música), pontua o casamento e só usa a letra se casar forte. */
+function cfAnalyzeSongLyrics(song){
+  var idn = songIdentity(song);
+  var orders = [{ title:idn.title, artist:idn.artist }];
+  if(idn.artist) orders.push({ title:idn.artist, artist:idn.title });
+  var tried = 0;
+  function attempt(){
+    if(tried >= orders.length){
+      return Promise.resolve(cfSaveAuto(idn, {
+        status:"notfound", confidence:0, categories:null,
+        match:{ title:idn.title, artist:idn.artist, score:0 }
+      }));
+    }
+    var order = orders[tried++];
+    return cfLrclibSearch(order.title, order.artist).then(function(cands){
+      var best = cfBestCandidate(cands, order.title, order.artist,
+                                 song.durationSec || 0);
+      var strength = cfMatchStrength(best, order.artist);
+      if(strength === "none" || strength === "weak"){
+        if(tried < orders.length) return attempt();
+        return cfSaveAuto(idn, {
+          status: strength === "weak" && best ? "check-match" : "notfound",
+          confidence: best ? Math.round(best.s.score * 100) / 100 : 0,
+          categories: null,
+          match: { title: best ? (best.cand.trackName || "") : order.title,
+                   artist: best ? (best.cand.artistName || "") : order.artist,
+                   score: best ? Math.round(best.s.score * 100) / 100 : 0 }
+        });
+      }
+      if(strength === "medium"){
+        return cfSaveAuto(idn, {
+          status:"check-match",
+          confidence: Math.round(best.s.score * 100) / 100,
+          categories: null,
+          match: { title: best.cand.trackName || order.title,
+                   artist: best.cand.artistName || order.artist,
+                   score: Math.round(best.s.score * 100) / 100,
+                   lrclibId: best.cand.id || null }
+        });
+      }
+      var getLyrics = best.cand.plainLyrics
+        ? Promise.resolve(best.cand.plainLyrics)
+        : cfLrclibFetch("https://lrclib.net/api/get/"
+            + encodeURIComponent(best.cand.id))
+          .then(function(d){ return d && d.plainLyrics; });
+      return getLyrics.then(function(lyrics){
+        if(!lyrics || lyrics.length < 100 || lyrics.length > 30000){
+          return cfSaveAuto(idn, {
+            status:"notfound",
+            confidence: Math.round(best.s.score * 100) / 100,
+            categories: null,
+            match: { title: best.cand.trackName || order.title,
+                     artist: best.cand.artistName || order.artist,
+                     score: Math.round(best.s.score * 100) / 100,
+                     lrclibId: best.cand.id || null }
+          });
+        }
+        var categories = cfAnalyzeText(lyrics); // letra descartada aqui
+        var confidence = Math.min(0.98, 0.7 + 0.3 * best.s.score);
+        return cfSaveAuto(idn, {
+          status:"analyzed",
+          confidence: Math.round(confidence * 100) / 100,
+          categories: categories,
+          match: { title: best.cand.trackName || order.title,
+                   artist: best.cand.artistName || order.artist,
+                   score: Math.round(best.s.score * 100) / 100,
+                   lrclibId: best.cand.id || null }
+        });
+      });
+    });
+  }
+  return attempt();
+}
+function cfRefreshAfterAnalysis(){
+  var col = document.querySelector(".col-main");
+  var top = col ? col.scrollTop : 0;
+  if(typeof renderMain === "function") renderMain();
+  if(col) col.scrollTop = top;
+  if(typeof renderQueue === "function") renderQueue();
+}
+function cfProcessLyricQueue(){
+  if(cfLyricRunning) return;
+  cfLyricRunning = true;
+  function next(){
+    var item = cfLyricQueue.shift();
+    if(!item){ cfLyricRunning = false; return; }
+    delete cfLyricQueued[item.idn.key];
+    cfAnalyzeSongLyrics(item.song).then(function(){
+      delete cfAnalyzing[item.idn.key];
+      cfRefreshAfterAnalysis();
+      next();
+    }).catch(function(err){
+      delete cfAnalyzing[item.idn.key];
+      // Rede/429 não trava a busca nem apaga classificação: só pausa.
+      cfRefreshAfterAnalysis();
+      if(err && err.code === 429){
+        cfLyricQueue.forEach(function(q){ delete cfAnalyzing[q.idn.key]; });
+        cfLyricQueue = [];
+        cfLyricQueued = {};
+        cfLyricRunning = false;
+        toast("A análise de letras pausou um pouquinho (limite do serviço). Os selos voltam na próxima busca.");
+        cfRefreshAfterAnalysis();
+        return;
+      }
+      next();
+    });
+  }
+  next();
+}
+/* Enfileira análises deduplicadas por chave normalizada: 12 vídeos da
+   mesma música geram uma análise só. Revisão manual tem prioridade e
+   nem entra na fila; cache válido também não. */
+function cfQueueLyricAnalysis(songs){
+  var cf = cleanFilter();
+  if(!cf.analyzeLyrics) return 0;
+  var queued = 0;
+  (songs || []).forEach(function(song){
+    cfRegisterSong(song);
+    var idn = songIdentity(song);
+    if(cfManualEntry(song, idn)) return;
+    if(cfAutoEntry(idn)) return;
+    if(cfAnalyzing[idn.key] || cfLyricQueued[idn.key]) return;
+    cfAnalyzing[idn.key] = true;
+    cfLyricQueued[idn.key] = true;
+    cfLyricQueue.push({ song:song, idn:idn });
+    queued++;
+  });
+  if(queued) cfProcessLyricQueue();
+  return queued;
+}
+
+
+/* ---------- Interface do filtro ---------- */
+var cfRulesOpen = false;
+function renderCleanFilterBar(){
+  var bar = $("clean-filter-bar");
+  if(!bar) return;
+  var cf = cleanFilter();
+  var html = '<div class="cf-bar-row"><span class="cf-bar-label">Músicas limpas</span>'
+    + '<div class="cf-mode-pick" role="radiogroup" aria-label="Filtro de músicas limpas">'
+    + CF_MODES.map(function(m){
+        return '<button type="button" class="cf-mode-btn' + (cf.mode === m.key ? " sel" : "")
+          + '" data-cf-mode="' + m.key + '" role="radio" aria-checked="'
+          + (cf.mode === m.key) + '">' + esc(m.label) + '</button>';
+      }).join("")
+    + '</div>'
+    + '<button type="button" class="btn-ghost cf-rules-toggle" id="cf-rules-toggle" aria-expanded="'
+    + cfRulesOpen + '">Regras ' + (cfRulesOpen ? "▴" : "▾") + '</button></div>';
+  if(cfRulesOpen){
+    html += '<div class="cf-rules-panel">'
+      + '<p class="cf-rules-intro">Preset <strong>Resenha sem preocupação</strong>: '
+      + 'linguagem, apologia, traição e sugestivo ligados. É preferência da resenha, sem julgamento — ajusta do seu jeito.</p>'
+      + '<div class="cf-rules-grid">'
+      + CF_RULES.map(function(r){
+          return '<label class="cf-rule-row"><input type="checkbox" data-cf-rule="'
+            + r.key + '"' + (cf.rules[r.key] ? " checked" : "") + '>'
+            + '<span><strong>' + esc(r.label) + '</strong><small>' + esc(r.desc) + '</small></span></label>';
+        }).join("")
+      + '</div>'
+      + '<label class="cf-rule-row cf-wide"><input type="checkbox" id="cf-opt-analyze"'
+      + (cf.analyzeLyrics ? " checked" : "") + '><span><strong>Analisar letras automaticamente</strong>'
+      + '<small>Na busca, o app consulta a letra (LRCLIB) e coloca um selo de probabilidade. '
+      + 'Só título e artista são enviados, nenhum dado seu. A letra não é exibida nem salva — '
+      + '“Limpa verificada” continua sendo só revisão manual.</small></span></label>'
+      + '<label class="cf-rule-row cf-wide"><input type="checkbox" id="cf-opt-probable"'
+      + (cf.acceptProbable ? " checked" : "") + '><span><strong>No modo Só limpas, aceitar “provavelmente limpa” de alta confiança</strong>'
+      + '<small>Desligado: só entra Limpa verificada. Ligado: provável de alta confiança entra, rotulada como provável.</small></span></label>'
+      + '<div class="cf-rules-actions">'
+      + '<button type="button" class="btn-ghost" id="cf-preset">Voltar ao preset</button>'
+      + '<button type="button" class="btn-ghost" id="cf-open-library">Biblioteca de classificadas</button>'
+      + '</div></div>';
+  }
+  bar.innerHTML = html;
+  bar.querySelectorAll("[data-cf-mode]").forEach(function(b){
+    b.addEventListener("click", function(){
+      setCleanMode(b.getAttribute("data-cf-mode"));
+    });
+  });
+  var toggle = $("cf-rules-toggle");
+  if(toggle) toggle.addEventListener("click", function(){
+    cfRulesOpen = !cfRulesOpen;
+    renderCleanFilterBar();
+  });
+  bar.querySelectorAll("[data-cf-rule]").forEach(function(input){
+    input.addEventListener("change", function(){
+      cleanFilter().rules[input.getAttribute("data-cf-rule")] = input.checked;
+      saveState();
+      cfRefreshAll();
+    });
+  });
+  var optAnalyze = $("cf-opt-analyze");
+  if(optAnalyze) optAnalyze.addEventListener("change", function(){
+    cleanFilter().analyzeLyrics = optAnalyze.checked;
+    saveState();
+    if(optAnalyze.checked && typeof view !== "undefined" && view.results)
+      cfQueueLyricAnalysis(view.results);
+    cfRefreshAll();
+  });
+  var optProbable = $("cf-opt-probable");
+  if(optProbable) optProbable.addEventListener("change", function(){
+    cleanFilter().acceptProbable = optProbable.checked;
+    saveState();
+    cfRefreshAll();
+  });
+  var preset = $("cf-preset");
+  if(preset) preset.addEventListener("click", function(){
+    cleanFilter().rules = defaultCleanFilter().rules;
+    saveState();
+    cfRefreshAll();
+    toast("Preset Resenha sem preocupação aplicado.", "success");
+  });
+  var lib = $("cf-open-library");
+  if(lib) lib.addEventListener("click", openCleanLibrary);
+}
+function cfRefreshAll(){
+  renderCleanFilterBar();
+  if(typeof renderMain === "function") renderMain();
+  if(typeof renderQueue === "function") renderQueue();
+  if(typeof renderScore === "function") renderScore();
+}
+function setCleanMode(mode){
+  var cf = cleanFilter();
+  if(cf.mode === mode) return;
+  cf.mode = mode;
+  saveState();
+  cfRefreshAll();
+  if(mode === "aviso")
+    toast("Limpa com aviso: verificadas primeiro, fora do filtro não entra.");
+  else if(mode === "estrito")
+    toast("Só limpas verificadas: só entra música revisada e aprovada.");
+  else toast("Filtro livre: tudo aparece como antes.");
+  if(mode !== "livre") cfAuditQueue();
+}
+
+/* Auditoria da fila ao ativar aviso/estrito: resumo antes de remover,
+   nada some em silêncio e a música tocando não é interrompida. */
+var cfAuditGroups = null;
+function cfAuditQueue(){
+  var cf = cleanFilter();
+  if(!state.queue.length) return null;
+  var ficam = [], saem = [], semClass = [];
+  state.queue.forEach(function(item){
+    cfRegisterSong(item);
+    var ev = cfEvaluate(item);
+    if(ev.status === "out") saem.push({ item:item, ev:ev });
+    else if(cf.mode === "estrito" && !cfCanAdd(item).ok)
+      semClass.push({ item:item, ev:ev });
+    else ficam.push({ item:item, ev:ev });
+  });
+  cfAuditGroups = { ficam:ficam, saem:saem, semClass:semClass };
+  if(!saem.length && !semClass.length) return cfAuditGroups;
+  function listHtml(list){
+    return list.map(function(g){
+      return '<li>' + esc(cleanTitle(g.item.title, g.item.channel).title)
+        + ' <small>(' + esc(g.ev.label)
+        + (g.ev.reasons.length ? " · " + esc(g.ev.reasons[0].text) : "")
+        + ')</small></li>';
+    }).join("");
+  }
+  $("cf-audit-content").innerHTML =
+    '<p>Com o filtro <strong>' + esc(CF_MODES.find(function(m){
+      return m.key === cf.mode; }).label) + '</strong>, a fila atual fica assim:</p>'
+    + '<p><strong>Ficam (' + ficam.length + ')</strong></p>'
+    + (ficam.length ? '<ul class="cf-audit-list">' + listHtml(ficam) + '</ul>' : '')
+    + (saem.length
+        ? '<p><strong>Saem por regra (' + saem.length + ')</strong></p>'
+          + '<ul class="cf-audit-list">' + listHtml(saem) + '</ul>' : '')
+    + (semClass.length
+        ? '<p><strong>Sem classificação suficiente (' + semClass.length + ')</strong></p>'
+          + '<ul class="cf-audit-list">' + listHtml(semClass) + '</ul>' : '')
+    + '<p>Nada é removido sem você confirmar, e a música tocando não é interrompida.</p>';
+  $("cf-audit-remove-out").hidden = !saem.length;
+  $("cf-audit-remove-all").hidden = !(cf.mode === "estrito" && semClass.length);
+  openOverlay("ov-cf-audit");
+  return cfAuditGroups;
+}
+function cfApplyAudit(removeOut, removeUnclassified){
+  if(!cfAuditGroups) return;
+  var removeIds = {};
+  if(removeOut) cfAuditGroups.saem.forEach(function(g){ removeIds[g.item.id] = 1; });
+  if(removeUnclassified)
+    cfAuditGroups.semClass.forEach(function(g){ removeIds[g.item.id] = 1; });
+  var before = state.queue.length;
+  state.queue = state.queue.filter(function(item){ return !removeIds[item.id]; });
+  saveState();
+  closeOverlay("ov-cf-audit");
+  cfAuditGroups = null;
+  cfRefreshAll();
+  toast(before - state.queue.length
+    ? "Fila ajustada: " + (before - state.queue.length) + " música(s) fora."
+    : "Fila mantida como estava.", "success");
+}
+
+/* Classificação rápida pra leigo */
+var cfClassifySong = null;
+var cfClassifyDraft = {};
+function openClassifyDialog(song){
+  if(!song) return;
+  cfRegisterSong(song);
+  cfClassifySong = song;
+  var idn = songIdentity(song);
+  var manual = cfManualEntry(song, idn);
+  cfClassifyDraft = {};
+  CF_RULES.forEach(function(r){
+    cfClassifyDraft[r.key] = manual && manual.entry.rules
+      ? (manual.entry.rules[r.key] || "desconhecido") : "desconhecido";
+  });
+  $("cf-classify-title").textContent = "Classificar música";
+  $("cf-classify-song").innerHTML = '<strong>' + esc(idn.title) + '</strong>'
+    + (idn.artist ? ' · ' + esc(idn.artist) : '')
+    + (manual ? '<br><small>Revisão atual: '
+        + (manual.source === "herdada"
+            ? "herdada da mesma música em outro vídeo"
+            : "manual") + '</small>' : '');
+  $("cf-classify-override").checked = !!(manual && manual.override);
+  $("cf-classify-delete").hidden = !manual;
+  renderClassifyRows();
+  openOverlay("ov-cf-classify");
+}
+function renderClassifyRows(){
+  var active = cfActiveRules();
+  var ordered = CF_RULES.slice().sort(function(a, b){
+    return (active.indexOf(b.key) >= 0) - (active.indexOf(a.key) >= 0);
+  });
+  $("cf-classify-rows").innerHTML = ordered.map(function(r){
+    var val = cfClassifyDraft[r.key] || "desconhecido";
+    function btn(v, label){
+      return '<button type="button" class="cf-tri-btn' + (val === v ? " sel" : "")
+        + '" data-cf-tri="' + r.key + ':' + v + '" aria-pressed="' + (val === v)
+        + '">' + label + '</button>';
+    }
+    return '<div class="cf-classify-row"><div class="cf-classify-rule">'
+      + '<strong>' + esc(r.label) + '</strong>'
+      + (active.indexOf(r.key) >= 0 ? ' <span class="cf-active-tag">regra ativa</span>' : '')
+      + '<small>' + esc(r.desc) + '</small></div>'
+      + '<div class="cf-tri">' + btn("nao_tem", "Não tem") + btn("tem", "Tem")
+      + btn("desconhecido", "Não sei") + '</div></div>';
+  }).join("");
+  $("cf-classify-rows").querySelectorAll("[data-cf-tri]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var parts = b.getAttribute("data-cf-tri").split(":");
+      cfClassifyDraft[parts[0]] = parts[1];
+      renderClassifyRows();
+    });
+  });
+}
+function saveClassification(){
+  if(!cfClassifySong) return;
+  var idn = songIdentity(cfClassifySong);
+  var entry = {
+    key: idn.key, title: idn.title, artist: idn.artist,
+    videoId: idn.videoId || "",
+    rules: Object.assign({}, cfClassifyDraft),
+    source: "manual",
+    reviewedAt: new Date().toISOString(),
+    at: new Date().toISOString()
+  };
+  var cl = cleanFilter().classifications;
+  if($("cf-classify-override").checked && idn.videoId)
+    cl.byVideo[idn.videoId] = entry;
+  else {
+    cl.byKey[idn.key] = entry;
+    if(idn.videoId) delete cl.byVideo[idn.videoId];
+  }
+  saveState();
+  closeOverlay("ov-cf-classify");
+  cfRefreshAll();
+  var ev = cfEvaluate(cfClassifySong);
+  toast("Classificação salva: " + ev.label + ".", "success");
+}
+function deleteClassification(){
+  if(!cfClassifySong) return;
+  var idn = songIdentity(cfClassifySong);
+  var cl = cleanFilter().classifications;
+  delete cl.byKey[idn.key];
+  if(idn.altKey !== idn.key) delete cl.byKey[idn.altKey];
+  if(idn.videoId) delete cl.byVideo[idn.videoId];
+  saveState();
+  closeOverlay("ov-cf-classify");
+  cfRefreshAll();
+  toast("Classificação apagada. A música volta a ser desconhecida pro filtro.");
+}
+
+/* Explicação do selo */
+var cfBadgeSong = null;
+function openBadgeInfo(song){
+  if(!song) return;
+  cfRegisterSong(song);
+  cfBadgeSong = song;
+  var ev = cfEvaluate(song);
+  var lines = [];
+  lines.push('<p><span class="cf-badge cf-' + ev.status + '">'
+    + esc(ev.label) + '</span></p>');
+  lines.push('<p><strong>' + esc(ev.title) + '</strong>'
+    + (ev.artist ? ' · ' + esc(ev.artist) : '') + '</p>');
+  if(ev.status === "verified")
+    lines.push('<p>Alguém da resenha revisou essa música e marcou que ela não tem nenhum dos itens das regras ativas. É o único selo que é garantia da casa.</p>');
+  else if(ev.status === "probable")
+    lines.push('<p>A letra foi encontrada e analisada sem sinal nas regras ativas. É <strong>probabilidade, não garantia</strong> — só a revisão manual vira “Limpa verificada”.</p>');
+  else if(ev.status === "analyzing")
+    lines.push('<p>Tô buscando a letra pra analisar. Os resultados já estão aí; o selo atualiza sozinho.</p>');
+  else if(ev.status === "notfound")
+    lines.push('<p>Não achei a letra dessa música na fonte de letras. Sem letra, ela <strong>nunca</strong> é tratada como limpa automaticamente.</p>');
+  else if(ev.status === "unknown")
+    lines.push('<p>Essa música ainda não foi classificada. Sem revisão, o app não inventa que ela é limpa.</p>');
+  ev.reasons.forEach(function(r){
+    lines.push('<p>· ' + esc(r.text) + '</p>');
+  });
+  if(ev.auto && ev.auto.match)
+    lines.push('<p><small>Fonte da letra: LRCLIB · casamento título/artista: “'
+      + esc(ev.auto.match.title || "") + '”'
+      + (ev.auto.match.artist ? ' — ' + esc(ev.auto.match.artist) : '')
+      + ' (' + Math.round((ev.auto.match.score || 0) * 100) + '%)'
+      + (ev.confidence ? ' · confiança do selo: '
+          + Math.round(ev.confidence * 100) + '%' : '')
+      + '</small></p>');
+  if(ev.manual)
+    lines.push('<p><small>Fonte: revisão '
+      + (ev.source === "herdada" ? "herdada da mesma música em outro vídeo" : "manual")
+      + (ev.manual.reviewedAt
+          ? ' em ' + esc(String(ev.manual.reviewedAt).slice(0, 10)) : '')
+      + '</small></p>');
+  lines.push('<p><small>Categorias ativas agora: '
+    + esc(cfActiveRules().map(function(k){ return CF_RULE_LABEL[k]; }).join(", ") || "nenhuma")
+    + '.</small></p>');
+  $("cf-badge-content").innerHTML = lines.join("");
+  openOverlay("ov-cf-badge");
+}
+
+/* Biblioteca de classificadas + exportar/importar JSON */
+function cfLibraryEntries(){
+  var cl = cleanFilter().classifications;
+  var out = [];
+  Object.keys(cl.byKey).forEach(function(k){
+    out.push({ entry: cl.byKey[k], scope:"música" });
+  });
+  Object.keys(cl.byVideo).forEach(function(k){
+    out.push({ entry: cl.byVideo[k], scope:"só esta versão" });
+  });
+  return out.sort(function(a, b){
+    return String(a.entry.title || "").localeCompare(String(b.entry.title || ""));
+  });
+}
+function renderCleanLibrary(){
+  var q = normText($("cf-library-search").value || "");
+  var entries = cfLibraryEntries().filter(function(x){
+    if(!q) return true;
+    return normText((x.entry.title || "") + " " + (x.entry.artist || ""))
+      .indexOf(q) >= 0;
+  });
+  var box = $("cf-library-list");
+  if(!entries.length){
+    box.innerHTML = '<p class="empty">Nenhuma música classificada ainda. '
+      + 'Usa o botão Classificar num card pra começar a biblioteca da resenha.</p>';
+    return;
+  }
+  box.innerHTML = entries.map(function(x, i){
+    var e = x.entry;
+    var song = { videoId:e.videoId || "", title:e.title, artist:e.artist,
+                 channel:"" };
+    cfRegisterSong(song);
+    var ev = cfEvaluate(song);
+    return '<div class="cf-library-row"><div class="cf-library-info">'
+      + '<div class="rec-title">' + esc(e.title || "Sem título") + '</div>'
+      + '<div class="rec-meta">' + esc(e.artist || "") + ' · ' + esc(x.scope)
+      + (e.reviewedAt ? ' · revisada em ' + esc(String(e.reviewedAt).slice(0, 10)) : '')
+      + '</div></div>'
+      + cfBadgeHtml(song, { force:true, ev:ev })
+      + '<button type="button" class="btn-ghost rec-btn" data-cf-library-edit="'
+      + i + '">Editar</button></div>';
+  }).join("");
+  box.querySelectorAll("[data-cf-library-edit]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var x = entries[+b.getAttribute("data-cf-library-edit")];
+      if(!x) return;
+      closeOverlay("ov-cf-library");
+      openClassifyDialog({ videoId:x.entry.videoId || "",
+        title:x.entry.title, artist:x.entry.artist, channel:"" });
+    });
+  });
+  bindCfBadgeButtons(box);
+}
+function openCleanLibrary(){
+  renderCleanLibrary();
+  openOverlay("ov-cf-library");
+}
+function cfExportJson(){
+  var cl = cleanFilter().classifications;
+  return JSON.stringify({
+    app: "karaoke-resenha", type: "clean-classifications", version: 1,
+    exportedAt: new Date().toISOString(),
+    byKey: cl.byKey, byVideo: cl.byVideo
+  }, null, 2);
+}
+function cfImportJson(text){
+  var data = JSON.parse(text);
+  if(!data || data.type !== "clean-classifications")
+    throw new Error("formato");
+  var cl = cleanFilter().classifications;
+  var count = 0;
+  ["byKey", "byVideo"].forEach(function(scope){
+    var src = data[scope];
+    if(!src || typeof src !== "object") return;
+    Object.keys(src).forEach(function(k){
+      var e = src[k];
+      if(!e || typeof e !== "object" || !e.rules) return;
+      var rules = {};
+      CF_RULES.forEach(function(r){
+        rules[r.key] = ["tem","nao_tem","desconhecido"].indexOf(e.rules[r.key]) >= 0
+          ? e.rules[r.key] : "desconhecido";
+      });
+      cl[scope][k] = {
+        key: e.key || k, title: String(e.title || ""),
+        artist: String(e.artist || ""), videoId: String(e.videoId || ""),
+        rules: rules, source: "manual",
+        reviewedAt: e.reviewedAt || new Date().toISOString(),
+        at: new Date().toISOString()
+      };
+      count++;
+    });
+  });
+  saveState();
+  return count;
+}
+
+/* Recomendações respeitando o filtro */
+function cfFilterRecs(recs){
+  var cf = cleanFilter();
+  var annotated = (recs || []).map(function(r){
+    var song = { videoId:"", title:r.title, artist:r.artist, channel:"" };
+    cfRegisterSong(song);
+    return { rec:r, song:song, ev:cfEvaluate(song), can:cfCanAdd(song).ok };
+  });
+  if(cf.mode === "estrito"){
+    var allowed = annotated.filter(function(x){ return x.can; });
+    return { list:allowed, emptyStrict: !allowed.length && annotated.length > 0 };
+  }
+  if(cf.mode === "aviso")
+    return { list: annotated.filter(function(x){ return x.ev.status !== "out"; }),
+             emptyStrict:false };
+  return { list: annotated, emptyStrict:false };
+}
+
+/* Liga selo/Classificar de qualquer container (delegação por atributo). */
+function bindCfBadgeButtons(container){
+  if(!container) return;
+  container.querySelectorAll("[data-cf-badge]").forEach(function(b){
+    if(b.dataset.cfBound) return;
+    b.dataset.cfBound = "1";
+    b.addEventListener("click", function(ev){
+      ev.stopPropagation();
+      var song = cfSongRegistry[b.getAttribute("data-cf-badge")];
+      if(song) openBadgeInfo(song);
+    });
+  });
+  container.querySelectorAll("[data-cf-classify]").forEach(function(b){
+    if(b.dataset.cfBound) return;
+    b.dataset.cfBound = "1";
+    b.addEventListener("click", function(ev){
+      ev.stopPropagation();
+      var song = cfSongRegistry[b.getAttribute("data-cf-classify")];
+      if(song) openClassifyDialog(song);
+    });
+  });
+}
+function bindCleanFilterDialogs(){
+  var save = $("cf-classify-save");
+  if(save) save.addEventListener("click", saveClassification);
+  var all = $("cf-classify-all-clean");
+  if(all) all.addEventListener("click", function(){
+    CF_RULES.forEach(function(r){ cfClassifyDraft[r.key] = "nao_tem"; });
+    renderClassifyRows();
+  });
+  var del = $("cf-classify-delete");
+  if(del) del.addEventListener("click", deleteClassification);
+  var badgeClassify = $("cf-badge-classify");
+  if(badgeClassify) badgeClassify.addEventListener("click", function(){
+    closeOverlay("ov-cf-badge");
+    if(cfBadgeSong) openClassifyDialog(cfBadgeSong);
+  });
+  var badgeFix = $("cf-badge-fix");
+  if(badgeFix) badgeFix.addEventListener("click", function(){
+    closeOverlay("ov-cf-badge");
+    if(cfBadgeSong) openClassifyDialog(cfBadgeSong);
+  });
+  var removeOut = $("cf-audit-remove-out");
+  if(removeOut) removeOut.addEventListener("click", function(){
+    cfApplyAudit(true, false);
+  });
+  var removeAll = $("cf-audit-remove-all");
+  if(removeAll) removeAll.addEventListener("click", function(){
+    cfApplyAudit(true, true);
+  });
+  var keep = $("cf-audit-keep");
+  if(keep) keep.addEventListener("click", function(){
+    closeOverlay("ov-cf-audit");
+    cfAuditGroups = null;
+    toast("Fila mantida como estava.");
+  });
+  var search = $("cf-library-search");
+  if(search) search.addEventListener("input", renderCleanLibrary);
+  var exp = $("cf-library-export");
+  if(exp) exp.addEventListener("click", function(){
+    var blob = new Blob([cfExportJson()], { type:"application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "karaoke-classificacoes.json";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 800);
+    toast("Classificações exportadas em JSON.", "success");
+  });
+  var impBtn = $("cf-library-import-btn");
+  var impFile = $("cf-library-import-file");
+  if(impBtn && impFile) impBtn.addEventListener("click", function(){
+    impFile.click();
+  });
+  if(impFile) impFile.addEventListener("change", function(){
+    var file = impFile.files && impFile.files[0];
+    impFile.value = "";
+    if(!file) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      try{
+        var n = cfImportJson(String(reader.result || ""));
+        renderCleanLibrary();
+        cfRefreshAll();
+        toast(n + " classificação(ões) importada(s).", "success");
+      }catch(e){
+        toast("Esse arquivo não parece ser uma exportação de classificações do Karaokê.");
+      }
+    };
+    reader.readAsText(file);
+  });
+}
+if(typeof window !== "undefined"){
+  window.KaraokeClean = {
+    evaluate: cfEvaluate, canAdd: cfCanAdd, identity: songIdentity,
+    analyzeText: cfAnalyzeText, metadataSuspicion: cfMetadataSuspicion,
+    queueLyricAnalysis: cfQueueLyricAnalysis,
+    analyzeSongLyrics: cfAnalyzeSongLyrics,
+    setCleanMode: setCleanMode, auditQueue: cfAuditQueue,
+    exportJson: cfExportJson, importJson: cfImportJson,
+    filterRecs: cfFilterRecs, scoreCandidate: cfScoreCandidate,
+    matchStrength: cfMatchStrength, bestCandidate: cfBestCandidate,
+    noteSimpleName: noteSimpleName, noteRegionLabel: noteRegionLabel,
+    noteFriendlyLabel: noteFriendlyLabel, noteShortName: noteShortName,
+    setLrclibDelay: function(ms){ cfLrclibDelayMs = ms; },
+    analyzingCount: function(){ return Object.keys(cfAnalyzing).length; }
+  };
+}
 
 var state = loadState();
 
@@ -2912,8 +4258,11 @@ function updateVoiceStreak(hasPitch, dt){
 }
 function noteChangedAnim(note, recentVoice, trailNote){
   if(!liveAnim) liveAnim = freshLiveAnim();
-  var el = $("live-note");
-  var text = recentVoice ? note : "––";
+  var el = $("live-note"), sub = $("live-note-sub");
+  var midi = recentVoice ? midiFromNoteName(note) : null;
+  var text = midi !== null ? noteSimpleName(midi) : "––";
+  var subText = midi !== null
+    ? noteRegionLabel(midi) + " · " + note : "";
   if(el && el.textContent !== text){
     el.textContent = text;
     animEl(el, [
@@ -2921,6 +4270,7 @@ function noteChangedAnim(note, recentVoice, trailNote){
       { opacity: 1, transform: "none" }
     ], 200, ANIM.EASE_OUT);
   }
+  if(sub && sub.textContent !== subText) sub.textContent = subText;
   var chip = trailNote === undefined ? note : trailNote;
   if(recentVoice && chip && chip !== liveAnim.lastNote){
     liveAnim.lastNote = chip;
@@ -2930,10 +4280,17 @@ function noteChangedAnim(note, recentVoice, trailNote){
     var trail = $("note-trail");
     if(trail){
       trail.innerHTML = liveAnim.trail.map(function(n, i){
+        var m = midiFromNoteName(n);
         return '<span class="note-chip'
-          + (i === liveAnim.trail.length - 1 ? " latest" : "") + '">'
-          + esc(n) + "</span>";
+          + (i === liveAnim.trail.length - 1 ? " latest" : "")
+          + '" title="' + esc(n) + '">'
+          + esc(m !== null ? noteShortName(m) : n) + "</span>";
       }).join("");
+      var legend = $("note-trail-legend");
+      if(legend) legend.hidden = !liveAnim.trail.some(function(n){
+        var m = midiFromNoteName(n);
+        return m !== null && noteIsSharp(m);
+      });
     }
   }
   if(!recentVoice) liveAnim.lastNote = "";
@@ -3411,7 +4768,8 @@ function defaultState(){
     audioSource:"tablet", // "tablet" | "bt" | "room" — onde sai o som
     processingBySource:{ tablet:"on", bt:"off", room:"off" },
     leakProfiles:{},      // vazamento aprendido por fonte (tablet/room), só números
-    lastDiagnostic:null   // resumo copiável da última performance (sem áudio)
+    lastDiagnostic:null,  // resumo copiável da última performance (sem áudio)
+    cleanFilter: defaultCleanFilter() // filtro de músicas limpas
   };
 }
 function loadState(){
@@ -3457,6 +4815,7 @@ function loadState(){
     });
     if(!s.lastDiagnostic || typeof s.lastDiagnostic !== "object")
       s.lastDiagnostic = null;
+    normalizeCleanFilter(s); // filtro de músicas limpas (migração segura)
     // Migração: seleção antiga (um cantor) -> lista de 1 ou 2 (dueto)
     var validIds = {};
     s.singers.forEach(function(x){ validIds[x.id] = 1; });
@@ -3752,16 +5111,24 @@ function songRow(song, opts){
   var animCls = opts.animate ? " anim-in" : "";
   var animStyle = opts.animate
     ? ' style="--d:' + Math.min(6, opts.index || 0) * 45 + 'ms"' : "";
+  cfRegisterSong(song);
+  var cfGate = cfCanAdd(song);
+  var cfLine = cfBadgeVisible()
+    ? '<div class="song-cf-line">' + cfBadgeHtml(song, {ev:cfGate.ev})
+      + cfClassifyBtnHtml(song) + '</div>' : '';
   return '<div class="song-row' + animCls + '" data-video-id="' + esc(song.videoId) + '"' + animStyle + '>' + thumb
     + '<div class="song-info"><div class="song-title">' + esc(c.title) + '</div>'
-    + '<div class="song-meta">' + esc(meta.join(" · ")) + '</div></div>'
+    + '<div class="song-meta">' + esc(meta.join(" · ")) + '</div>' + cfLine + '</div>'
     + '<div class="song-actions">'
-    + '<button type="button" class="btn-queue' + (added ? " added" : "") + '" data-queue="' + esc(song.videoId) + '">'
+    + '<button type="button" class="btn-queue' + (added ? " added" : "") + '" data-queue="' + esc(song.videoId) + '"'
+    + (cfGate.ok ? '' : ' disabled aria-disabled="true" title="' + esc(cfBlockedMessage(cfGate.ev)) + '"') + '>'
     + (added ? IC.check + "Na fila" : IC.plus + "Fila") + '</button>'
-    + '<button type="button" class="btn-play" data-now="' + esc(song.videoId) + '" aria-label="Tocar agora: ' + esc(c.title) + '" title="Tocar agora">' + IC.play + '</button>'
+    + '<button type="button" class="btn-play" data-now="' + esc(song.videoId) + '" aria-label="Tocar agora: ' + esc(c.title) + '" title="Tocar agora"'
+    + (cfGate.ok ? '' : ' disabled aria-disabled="true"') + '>' + IC.play + '</button>'
     + '</div></div>';
 }
 function bindSongActions(container, songs){
+  bindCfBadgeButtons(container);
   container.querySelectorAll("[data-queue]").forEach(function(b){
     b.addEventListener("click", function(){
       var song = songs.find(function(s){ return s.videoId === b.getAttribute("data-queue"); });
@@ -3817,9 +5184,20 @@ function renderMain(){
     else if(!view.results.length && !view.error)
       html += '<div class="empty-state"><span class="float-slow">' + IC.music + '</span>'
         + '<span>Nada encontrado pra essa busca. Tenta outro nome ou artista.</span></div>';
-    else html += '<div class="song-list">' + view.results.map(function(s, i){
+    else {
+      var ordered = view.results.slice();
+      if(cleanFilter().mode !== "livre"){
+        var rank = { verified:0, probable:1, analyzing:2, check:3,
+                     notfound:4, unknown:5, out:6 };
+        ordered = ordered.map(function(s, i){ return { s:s, i:i,
+          r: rank[cfEvaluate(s).status] }; })
+          .sort(function(a, b){ return a.r - b.r || a.i - b.i; })
+          .map(function(x){ return x.s; });
+      }
+      html += '<div class="song-list">' + ordered.map(function(s, i){
         return songRow(s, { animate: !!view.animateRows, index: i });
       }).join("") + '</div>';
+    }
     view.animateRows = false;
     content.innerHTML = html;
     $("clear-search").addEventListener("click", function(){
@@ -3876,7 +5254,10 @@ function queueItemHtml(item, i){
     + '" data-qid="' + esc(item.id || "") + '"><div class="pos">' + (i+1) + '</div>' + thumb
     + '<div class="queue-info"><div class="queue-title">' + esc(c.title) + (sgs.length > 1 ? duetBadgeHtml() : '') + '</div>'
     + '<div class="queue-meta">' + avatarsHtml(sgs, "avatar") + esc(singersNames(sgs))
-    + (item.durationSec ? ' · ' + fmtDuration(item.durationSec) : '') + '</div></div>'
+    + (item.durationSec ? ' · ' + fmtDuration(item.durationSec) : '') + '</div>'
+    + (cfBadgeVisible() ? '<div class="queue-cf-line">' + cfBadgeHtml(item)
+        + cfClassifyBtnHtml(item) + '</div>' : '')
+    + '</div>'
     + '<button type="button" class="queue-play" data-play-queue="' + i + '" aria-label="Tocar agora da fila: ' + esc(c.title) + '" title="Tocar esta música">' + IC.play + '</button>'
     + '<div class="queue-btns">'
     + '<button type="button" class="mini-btn" data-up="' + i + '" aria-label="Subir na fila: ' + esc(c.title) + '">' + IC.up + '</button>'
@@ -3885,6 +5266,7 @@ function queueItemHtml(item, i){
     + '</div></div>';
 }
 function bindQueueActions(panel){
+  bindCfBadgeButtons(panel);
   panel.querySelectorAll("[data-play-queue]").forEach(function(b){
     b.addEventListener("click", function(){
       playFromQueue(+b.getAttribute("data-play-queue"), panel.id === "drawer-list");
@@ -3923,6 +5305,7 @@ function renderQueue(){
   $("queue-count").textContent = state.queue.length;
   document.querySelectorAll(".queue-count-num").forEach(function(el){ el.textContent = state.queue.length; });
   $("btn-shuffle").disabled = state.queue.length < 2;
+  cfRegisterSongs(state.queue);
   var items = state.queue.map(queueItemHtml).join("");
   var panel = $("panel-queue");
   if(!state.queue.length){
@@ -4087,16 +5470,22 @@ function renderScore(){
   html += state.history.slice().reverse().map(function(h, revIndex){
     var list = itemSingers(h);
     var histIndex = state.history.length - 1 - revIndex;
-    return '<button type="button" class="history-item" data-history-index="' + histIndex
+    cfRegisterSong(h);
+    return '<div class="history-wrap"><button type="button" class="history-item" data-history-index="' + histIndex
       + '" aria-label="Ver resultado de ' + esc(cleanTitle(h.title, h.channel).title) + '">'
       + '<span class="h-view">Ver resultado</span>'
       + '<div class="h-title">' + esc(cleanTitle(h.title, h.channel).title)
       + (list.length > 1 ? duetBadgeHtml() : '') + '</div>'
       + '<div class="h-meta">' + avatarsHtml(list, "avatar") + ' ' + esc(singersNames(list))
-      + (typeof h.score === "number" ? ' · nota ' + h.score : ' · sem nota') + '</div></button>';
+      + (typeof h.score === "number" ? ' · nota ' + h.score : ' · sem nota') + '</div></button>'
+      + (cfBadgeVisible()
+          ? '<div class="history-cf">' + cfBadgeHtml(h) + cfClassifyBtnHtml(h) + '</div>'
+          : '')
+      + '</div>';
   }).join("");
   html += '<button type="button" class="btn-ghost btn-wide" id="score-clear">Limpar placar e histórico</button>';
   panel.innerHTML = html;
+  bindCfBadgeButtons(panel);
   panel.querySelectorAll("[data-history-index]").forEach(function(b){
     b.addEventListener("click", function(){
       openSavedResult(state.history[+b.getAttribute("data-history-index")]);
@@ -4109,7 +5498,7 @@ function renderScore(){
   });
 }
 
-function renderAll(){ renderWho(); renderMain(); renderQueue(); renderSingers(); renderScore(); }
+function renderAll(){ renderWho(); renderCleanFilterBar(); renderMain(); renderQueue(); renderSingers(); renderScore(); }
 </script>
 
 <script>
@@ -4174,6 +5563,7 @@ function doSearch(query){
           title: sn.title || "Sem título",
           channel: sn.channelTitle || "",
           thumb: (th.medium && th.medium.url) || (th.default && th.default.url) || "",
+          description: sn.description || "",
           durationSec: 0
         };
       });
@@ -4190,6 +5580,8 @@ function doSearch(query){
     .then(function(songs){
       view.results = songs; view.searching = false; view.animateRows = true;
       renderMain();
+      // Resultados aparecem já; a análise da letra atualiza os selos depois.
+      if(cfQueueLyricAnalysis(songs)) renderMain();
     })
     .catch(function(e){
       view.searching = false; view.error = e.message || "A busca falhou.";
@@ -4217,6 +5609,8 @@ function makeQueueItem(song){
   };
 }
 function enqueue(song, sourceEl){
+  var gate = cfCanAdd(song);
+  if(!gate.ok){ toast(cfBlockedMessage(gate.ev)); openBadgeInfo(song); return; }
   var item = makeQueueItem(song);
   if(!item) return;
   state.queue.push(item);
@@ -4229,6 +5623,8 @@ function enqueue(song, sourceEl){
   setTimeout(renderMain, 4200);
 }
 function playNow(song){
+  var gate = cfCanAdd(song);
+  if(!gate.ok){ toast(cfBlockedMessage(gate.ev)); openBadgeInfo(song); return; }
   var item = makeQueueItem(song);
   if(item) openPrep(item, "now");
 }
@@ -6245,8 +7641,9 @@ function noteMapSvg(segments, uncertainSpans, totalSec){
       + '" y2="' + y(m) + '" class="note-map-grid' + (isC ? " c" : "") + '"/>';
     if(isC){
       out += '<text x="' + (padL - 6) + '" y="' + (y(m) + 4)
-        + '" class="note-map-label" text-anchor="end">'
-        + esc(noteNameOf(m)) + '</text>';
+        + '" class="note-map-label" text-anchor="end"><title>'
+        + esc(noteNameOf(m)) + '</title>'
+        + esc(noteSimpleName(m)) + '</text>';
     }
   }
   spans.forEach(function(s){
@@ -6262,7 +7659,8 @@ function noteMapSvg(segments, uncertainSpans, totalSec){
     out += '<rect x="' + x(s.start) + '" y="' + (y(s.midi) - rowH / 2)
       + '" width="' + Math.max(8, x(s.end) - x(s.start))
       + '" height="' + rowH + '" rx="3" class="' + cls + '"><title>'
-      + esc(s.note) + ' · ' + Math.round(s.duration * 10) / 10 + 's · desvio '
+      + esc(noteFriendlyLabel(s.midi)) + ' (' + esc(s.note) + ') · '
+      + Math.round(s.duration * 10) / 10 + 's · desvio '
       + (s.meanCents > 0 ? "+" : "") + s.meanCents + ' cents · '
       + s.within50Pct + '% dentro de ±50 cents</title></rect>';
   });
@@ -6322,6 +7720,7 @@ function resetScoring(){
   resetLiveAnim();
   $("live-num").textContent = "––";
   $("live-note").textContent = "––";
+  var lnSub = $("live-note-sub"); if(lnSub) lnSub.textContent = "";
   setSeal(mic.denied ? "Microfone sem permissão" : "Ainda não tô te ouvindo por aqui",
           mic.denied ? "denied" : "");
   showMicVoteFallback(!!mic.denied);
@@ -7392,8 +8791,9 @@ function singerStyleProfile(singer){
     if(fronts.length < 3) fronts.push({ title:name, text:text, exercise:exercise });
   }
   if(stats){
-    strong("Sua voz mora entre " + noteNameOf(stats.p25) + " e " + noteNameOf(stats.p75)
-      + ", com a nota " + noteNameOf(stats.predominant) + " aparecendo bastante — é uma região de conforto real.");
+    strong("Sua voz mora entre " + noteSimpleName(stats.p25) + " e " + noteSimpleName(stats.p75)
+      + " (região " + noteRegionLabel((stats.p25 + stats.p75) / 2) + "), com a nota "
+      + noteSimpleName(stats.predominant) + " aparecendo bastante — é uma região de conforto real.");
   }
   if(m && m.presencePct >= 60)
     strong("Você entra na música com presença: em média, sua voz aparece em " + m.presencePct + "% do tempo analisado.");
@@ -7437,11 +8837,12 @@ function singerStyleProfile(singer){
       "Escolhe uma música um pouquinho mais difícil, ainda perto da região onde sua voz mora.");
   var how = "";
   if(stats){
-    how = "Sua voz mora entre " + noteNameOf(stats.p25) + " e " + noteNameOf(stats.p75)
-      + ". A faixa útil detectada vai de " + noteNameOf(stats.p10) + " a " + noteNameOf(stats.p90)
-      + ", com predominância em " + noteNameOf(stats.predominant)
-      + " e centro perto de " + noteNameOf(Math.round(cl.center != null ? cl.center : stats.median))
-      + ". Músicas que ficam boa parte do tempo nessa região tendem a encaixar com mais conforto; refrões que sobem um pouco viram o desafio gostoso.";
+    how = "Sua voz mora entre " + noteSimpleName(stats.p25) + " e " + noteSimpleName(stats.p75)
+      + ", na região " + noteRegionLabel((stats.p25 + stats.p75) / 2)
+      + ". Você passeou de " + noteSimpleName(stats.p10) + " até " + noteSimpleName(stats.p90)
+      + ", e a nota que mais apareceu foi " + noteSimpleName(stats.predominant)
+      + ". " + voiceMeaningPhrase(cl.label, stats)
+      + " Músicas que ficam boa parte do tempo nessa região tendem a encaixar com mais conforto; refrões que sobem um pouco viram o desafio gostoso.";
   } else if(cl.manual){
     how = "Você configurou o tipo vocal como " + cl.label + ". Quando cantar solo no microfone por um trecho maior, a carteirinha passa a mostrar faixa, tessitura e estilo medidos da sua voz.";
   }
@@ -7875,12 +9276,26 @@ function vocalCardHtml(cl){
       + '<div class="vocal-tendency">' + esc(cl.tendency) + '</div>'
       + '<span class="vocal-conf ' + cl.confidence + '">' + esc(cl.confidenceLabel) + '</span>';
     if(cl.stats){
-      html += pianoHtml(cl.stats)
+      var st = cl.stats;
+      html += '<p class="voice-meaning">' + esc(voiceMeaningPhrase(cl.label, st)) + '</p>'
+        + '<div class="voice-simple-lines">'
+        + 'Onde sua voz morou: <strong>' + esc(noteSimpleName(st.p25))
+        + ' a ' + esc(noteSimpleName(st.p75)) + '</strong>, região '
+        + esc(noteRegionLabel((st.p25 + st.p75) / 2)) + '<br>'
+        + 'Nota que mais apareceu: <strong>' + esc(noteSimpleName(st.predominant)) + '</strong><br>'
+        + 'Você passeou de <strong>' + esc(noteSimpleName(st.p10))
+        + '</strong> até <strong>' + esc(noteSimpleName(st.p90)) + '</strong>'
+        + '</div>'
+        + voiceRegionBarHtml(st)
+        + pianoHtml(st)
+        + sharpExplainerHtml([st.p10, st.p25, st.predominant, st.p75, st.p90])
+        + '<details class="tech-details"><summary>Dados técnicos</summary>'
         + '<div class="vocal-range-line">Faixa detectada: <strong>'
-        + noteNameOf(cl.stats.p10) + ' a ' + noteNameOf(cl.stats.p90) + '</strong>'
-        + ' · nota predominante <strong>' + noteNameOf(cl.stats.predominant) + '</strong>'
-        + ' · onde sua voz mora: ' + noteNameOf(cl.stats.p25) + ' a ' + noteNameOf(cl.stats.p75)
-        + '</div>';
+        + noteNameOf(st.p10) + ' a ' + noteNameOf(st.p90) + '</strong>'
+        + ' · nota predominante <strong>' + noteNameOf(st.predominant) + '</strong>'
+        + ' · tessitura central: ' + noteNameOf(st.p25) + ' a ' + noteNameOf(st.p75)
+        + ' · mediana ' + noteNameOf(st.median)
+        + '</div></details>';
     } else if(cl.insufficient){
       html += '<div class="vocal-range-line">Ainda não deu pra identificar sua voz nesta música — cante um trecho mais longo e mais perto do tablet na próxima.</div>';
     }
@@ -7890,15 +9305,26 @@ function vocalCardHtml(cl){
 function recsCardHtml(cl, singerId, currentTitle){
   var recs = pickRecs(cl, singerId, currentTitle);
   if(!recs.length) return "";
+  var filtered = cfFilterRecs(recs);
   var html = '<div class="card"><div class="card-title">' + IC.music + esc(cl.recTitle) + '</div>';
-  html += recs.map(function(r, i){
+  if(filtered.emptyStrict){
+    html += '<p class="empty" style="padding:4px 0">Sem recomendação verificada no filtro '
+      + '“Só limpas verificadas” por enquanto. Classifica uma música conhecida pra ela aparecer aqui.</p></div>';
+    return { html: html, recs: [] };
+  }
+  var shown = filtered.list.map(function(x){ return x.rec; });
+  html += filtered.list.map(function(x, i){
+    var r = x.rec;
     return '<div class="rec-row"><div class="rec-info">'
       + '<div class="rec-title">' + esc(r.title) + '</div>'
-      + '<div class="rec-meta">' + esc(r.artist) + ' · ' + esc(r.phrase) + '</div></div>'
+      + '<div class="rec-meta">' + esc(r.artist) + ' · ' + esc(r.phrase) + '</div>'
+      + (cfBadgeVisible()
+          ? '<div class="song-cf-line">' + cfBadgeHtml(x.song, {ev:x.ev}) + '</div>' : '')
+      + '</div>'
       + '<button type="button" class="btn-ghost rec-btn" data-rec="' + i + '">Buscar karaokê</button></div>';
   }).join("");
   html += '</div>';
-  return { html: html, recs: recs };
+  return { html: html, recs: shown };
 }
 function metricHtml(label, value, sub, signal){
   return '<div class="metric ' + (signal || "") + '"><div class="m-label"><span class="dot"></span>'
@@ -8120,6 +9546,7 @@ function renderResult(){
     ctx.revealStarted = true;
     startResultReveal();
   }
+  bindCfBadgeButtons($("result-left"));
   $("result-left").querySelectorAll("[data-rec]").forEach(function(b){
     b.addEventListener("click", function(){
       var rec = recs[+b.getAttribute("data-rec")];
@@ -8237,6 +9664,7 @@ $("btn-result-primary").addEventListener("click", function(){
 /* ---------- Janelas ---------- */
 function openOverlay(id){ $(id).classList.add("on"); }
 function closeOverlay(id){ $(id).classList.remove("on"); }
+bindCleanFilterDialogs();
 document.querySelectorAll(".overlay").forEach(function(ov){
   if(ov.id === "ov-confirm-end") return;
   ov.addEventListener("click", function(ev){ if(ev.target === ov) ov.classList.remove("on"); });
@@ -8524,14 +9952,22 @@ function openSingerProfile(id){
   } else {
     html += '<div class="profile-section"><h3>Como sua voz funciona</h3><p>' + esc(profile.how) + '</p>'
       + pianoHtml(stats)
+      + voiceRegionBarHtml(stats)
       + '<div class="profile-stats">'
-      + '<div class="profile-stat"><div class="ps-label">Faixa útil</div><div class="ps-value">' + noteNameOf(stats.p10) + ' a ' + noteNameOf(stats.p90) + '</div></div>'
-      + '<div class="profile-stat"><div class="ps-label">Tessitura central</div><div class="ps-value">' + noteNameOf(stats.p25) + ' a ' + noteNameOf(stats.p75) + '</div></div>'
-      + '<div class="profile-stat"><div class="ps-label">Nota predominante</div><div class="ps-value">' + noteNameOf(stats.predominant) + '</div></div>'
-      + '<div class="profile-stat"><div class="ps-label">Centro da voz</div><div class="ps-value">' + noteNameOf(Math.round(cl.center != null ? cl.center : stats.median)) + '</div></div>'
+      + '<div class="profile-stat"><div class="ps-label">Você passeou de</div><div class="ps-value">' + esc(noteSimpleName(stats.p10)) + ' até ' + esc(noteSimpleName(stats.p90)) + '</div></div>'
+      + '<div class="profile-stat"><div class="ps-label">Onde sua voz mora</div><div class="ps-value">' + esc(noteSimpleName(stats.p25)) + ' a ' + esc(noteSimpleName(stats.p75)) + '</div></div>'
+      + '<div class="profile-stat"><div class="ps-label">Nota que mais apareceu</div><div class="ps-value">' + esc(noteSimpleName(stats.predominant)) + '</div></div>'
+      + '<div class="profile-stat"><div class="ps-label">Região central</div><div class="ps-value">' + esc(noteRegionLabel((stats.p25 + stats.p75) / 2)) + '</div></div>'
       + '<div class="profile-stat"><div class="ps-label">Tempo analisado</div><div class="ps-value">' + fmtClock(agg.singingSec) + '</div></div>'
       + '<div class="profile-stat"><div class="ps-label">Presença média</div><div class="ps-value">' + Math.round(agg.presence * 100) + '%</div></div>'
-      + '</div></div>';
+      + '</div>'
+      + sharpExplainerHtml([stats.p10, stats.p25, stats.predominant, stats.p75, stats.p90])
+      + '<details class="tech-details"><summary>Dados técnicos</summary>'
+      + '<div class="vocal-range-line">Faixa útil ' + noteNameOf(stats.p10) + ' a ' + noteNameOf(stats.p90)
+      + ' · tessitura central ' + noteNameOf(stats.p25) + ' a ' + noteNameOf(stats.p75)
+      + ' · predominante ' + noteNameOf(stats.predominant)
+      + ' · centro ' + noteNameOf(Math.round(cl.center != null ? cl.center : stats.median))
+      + '</div></details></div>';
   }
   html += '<div class="profile-section"><h3>Na resenha</h3><div class="profile-stats">'
     + '<div class="profile-stat"><div class="ps-label">Músicas na noite</div><div class="ps-value">' + agg.entries.length + '</div></div>'
@@ -8555,11 +9991,20 @@ function openSingerProfile(id){
         }).join("")
       + '</ul><p style="margin-top:8px">Sem dor e sem empurrar: se doer ou ficar rouco, para e descansa a voz.</p></div>';
   }
-  if(recs.length){
+  var filteredRecs = cfFilterRecs(recs);
+  recs = filteredRecs.list.map(function(x){ return x.rec; });
+  if(filteredRecs.emptyStrict){
     html += '<div class="profile-section"><h3>Músicas que combinam com você</h3>'
-      + recs.map(function(r, i){
+      + '<p>Sem recomendação verificada no filtro “Só limpas verificadas” por enquanto.</p></div>';
+  } else if(recs.length){
+    html += '<div class="profile-section"><h3>Músicas que combinam com você</h3>'
+      + filteredRecs.list.map(function(x, i){
+          var r = x.rec;
           return '<div class="rec-row"><div class="rec-info"><div class="rec-title">' + esc(r.title)
-            + '</div><div class="rec-meta">' + esc(r.artist) + ' · ' + esc(r.phrase) + '</div></div>'
+            + '</div><div class="rec-meta">' + esc(r.artist) + ' · ' + esc(r.phrase) + '</div>'
+            + (cfBadgeVisible()
+                ? '<div class="song-cf-line">' + cfBadgeHtml(x.song, {ev:x.ev}) + '</div>' : '')
+            + '</div>'
             + '<button type="button" class="btn-ghost rec-btn" data-profile-rec="' + i + '">Buscar karaokê</button></div>';
         }).join("")
       + '</div>';
@@ -8581,6 +10026,7 @@ function openSingerProfile(id){
   }
   html += '</div>';
   $("singer-profile-content").innerHTML = html;
+  bindCfBadgeButtons($("singer-profile-content"));
   $("singer-profile-content").querySelectorAll("[data-profile-history]").forEach(function(b){
     b.addEventListener("click", function(){
       openSavedResult(state.history[+b.getAttribute("data-profile-history")]);
