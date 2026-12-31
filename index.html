@@ -2130,7 +2130,7 @@ body.reduced-motion #stage-avatar.party-jump{animation:none}
           <div class="mic-status" id="prep-mic-status" role="status">Testa o microfone antes de começar pra garantir que sua voz chega.</div>
           <button type="button" class="help-btn" data-help aria-label="Como a nota do microfone é calculada">?</button>
         </div>
-        <div class="help-text">A nota vem da presença e da variação da sua voz, sem melodia de referência. Silêncio não pontua — canta perto do tablet.</div>
+        <div class="help-text">A nota vem da presença e da variação da sua voz, sem melodia de referência, com curva generosa de festa ao vivo e no resultado. Silêncio não pontua — canta perto do tablet.</div>
         <div>
           <div class="meter" aria-hidden="true"><div class="meter-fill" id="prep-meter-fill"></div><div class="meter-min"></div></div>
           <div class="meter-label" id="prep-meter-label">mínimo pra pontuar</div>
@@ -2234,7 +2234,7 @@ body.reduced-motion #stage-avatar.party-jump{animation:none}
         <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5A2.5 2.5 0 1 1 12 12.5V14M12 17.5h.01"/></svg>
         Como a nota é calculada
       </button>
-      <div class="help-text">No modo Microfone, a nota vem da presença e da variação da voz, sem melodia de referência. Silêncio não pontua. No modo Votação, a galera vota de 0 a 10 no encerramento.</div>
+      <div class="help-text">No modo Microfone, a nota vem da presença e da variação da voz, sem melodia de referência, com curva generosa de festa ao vivo e no resultado. Silêncio não pontua. No modo Votação, a galera vota de 0 a 10 no encerramento.</div>
     </div>
   </div>
   <div class="stage-body" id="stage-body">
@@ -2275,7 +2275,7 @@ body.reduced-motion #stage-avatar.party-jump{animation:none}
         <div class="side-label">Pontuação ao vivo
           <button type="button" class="help-btn" data-help aria-label="Como a nota é calculada">?</button>
         </div>
-        <div class="help-text">Nota por presença e variação da voz, sem melodia de referência. Silêncio não pontua.</div>
+        <div class="help-text">Nota por presença e variação da voz, sem melodia de referência, com curva generosa de festa ao vivo e no resultado. Silêncio não pontua.</div>
         <div class="score-wrap">
           <svg class="score-ring" viewBox="0 0 92 92" aria-hidden="true"><circle class="ring-bg" cx="46" cy="46" r="40"/><circle class="ring-fg" cx="46" cy="46" r="40"/></svg>
           <div class="score-big" id="live-num">––</div>
@@ -5442,6 +5442,149 @@ function moveTabIndicator(name){
   indicator.style.transform = "translateX(" + btn.offsetLeft + "px)";
 }
 
+/* NOTE-LIVE-PURE-START */
+/* Nota e pontuação ao vivo (caso real "Não Deixe o Samba Morrer",
+   Lá# menor, cantora feminina): classe certa com oitava pela metade,
+   chips de transição, exibida 61–69 com afinação boa caindo no
+   instrumental e estado oscilando na frase.
+   - Pontuação compara só a CLASSE da nota (cents até a classe mais
+     próxima); oitava não desconta.
+   - Exibição/registro corrigem sub-harmônico com evidência espectral
+     antes de classificar região: se os harmônicos ímpares do pitch
+     detectado (f, 3f, 5f) são fracos perto dos pares (2f, 4f, 6f) e
+     2f domina f, o pitch real é o dobro. Voz grave de verdade tem
+     fundamental e ímpares presentes e NÃO dobra. Continuidade com a
+     nota estável uma oitava acima relaxa o critério; nota estável na
+     oitava detectada exige evidência ainda mais forte pra dobrar.
+   - Chip só com nota estável contínua por >= 120 ms (falha de quadro
+     zera o candidato; não acumula através de pausa).
+   - Exibida e nota final = curva de festa sobre o acerto bruto;
+     a exibida suavizada (sobe <= 3/s, cai <= 0,5/s) e congelada
+     sem quadro válido.
+   - Estado de voz com histerese: entra no critério estrito de
+     pontuação, segura com sinal presente abaixo do limiar e só sai
+     após ~1,4 s sem sinal — sem alternar no meio da frase. */
+var LIVE_SCORE_CFG = {
+  RISE_PER_SEC: 3, FALL_PER_SEC: 0.5,
+  CHIP_MIN_SEC: 0.12, VOICE_GATE_HOLD_SEC: 1.4
+};
+function pitchClassCents(midiFloat){
+  if(midiFloat === null || midiFloat === undefined || isNaN(midiFloat))
+    return 50;
+  return Math.abs(midiFloat - Math.round(midiFloat)) * 100;
+}
+function partyScoreCurve(raw01){
+  var r = Math.max(0, Math.min(1, isFinite(raw01) ? raw01 : 0));
+  return Math.max(0, Math.min(100, 45 + 55 * Math.pow(r, 0.75)));
+}
+/* Nota final do resultado: MESMA curva de festa da exibida ao vivo
+   (decisão de Willian, 31/12/2026) sobre o acerto bruto da fórmula
+   atual (média dos quadros aceitos x fator de presença), arredondada
+   pra inteiro como sempre foi gravada. Sem acerto bruto (voz
+   insuficiente) continua sem nota: a curva não cria 45 do nada. */
+function finalScoreFromRaw(raw){
+  if(raw === null || raw === undefined || !isFinite(raw)) return null;
+  return Math.round(partyScoreCurve(raw / 100));
+}
+function liveScoreStep(displayed, target, dt, freeze){
+  if(target === null || target === undefined) return null;
+  if(displayed === null || displayed === undefined) return target;
+  if(freeze) return displayed;
+  var step = Math.max(0, dt || 0);
+  if(target > displayed)
+    return Math.min(target, displayed + LIVE_SCORE_CFG.RISE_PER_SEC * step);
+  return Math.max(target, displayed - LIVE_SCORE_CFG.FALL_PER_SEC * step);
+}
+function createPitchMedianTracker(size){
+  return { size: size || 3, values: [],
+    reset: function(){ this.values = []; },
+    push: function(midi){
+      this.values.push(midi);
+      while(this.values.length > this.size) this.values.shift();
+      var sorted = this.values.slice().sort(function(a, b){ return a - b; });
+      return sorted[Math.floor(sorted.length / 2)];
+    } };
+}
+function createNoteChipTracker(minSec){
+  return { minSec: minSec || LIVE_SCORE_CFG.CHIP_MIN_SEC,
+    candidate: "", candidateSec: 0, lastChip: "", invalidSec: 0,
+    feed: function(note, dt, valid){
+      if(!valid || !note){
+        this.candidate = ""; this.candidateSec = 0;
+        this.invalidSec += Math.max(0, dt || 0);
+        if(this.invalidSec >= 0.45) this.lastChip = "";
+        return "";
+      }
+      this.invalidSec = 0;
+      if(note === this.candidate) this.candidateSec += Math.max(0, dt || 0);
+      else { this.candidate = note; this.candidateSec = Math.max(0, dt || 0); }
+      if(this.candidateSec >= this.minSec - 1e-9
+         && note !== this.lastChip){
+        this.lastChip = note;
+        return note;
+      }
+      return "";
+    } };
+}
+function createVoiceGateState(){
+  return { on: false, belowSec: 0 };
+}
+function voiceGateStep(st, valid, present, dt){
+  if(valid){ st.on = true; st.belowSec = 0; return st.on; }
+  if(!st.on) return false;
+  if(present){ st.belowSec = 0; return true; }
+  st.belowSec += Math.max(0, dt || 0);
+  if(st.belowSec >= LIVE_SCORE_CFG.VOICE_GATE_HOLD_SEC - 1e-9){
+    st.on = false; st.belowSec = 0;
+  }
+  return st.on;
+}
+function harmonicPeakPower(spectrumPower, sampleRate, fftSize, target){
+  if(!spectrumPower || !sampleRate || !fftSize || !(target > 0)) return 0;
+  var binHz = sampleRate / fftSize;
+  var lo = Math.max(0, Math.floor(target * 0.97 / binHz));
+  var hi = Math.min(spectrumPower.length - 1,
+                    Math.ceil(target * 1.03 / binHz));
+  var peak = 0;
+  for(var i = lo; i <= hi; i++)
+    peak = Math.max(peak, spectrumPower[i] || 0);
+  return peak;
+}
+function subharmonicEvidence(spectrumPower, sampleRate, fftSize, freq){
+  if(!spectrumPower || !(freq > 0))
+    return { available:false, oddEvenRatio:null, double:false };
+  var h = [];
+  for(var k = 1; k <= 6; k++)
+    h[k] = harmonicPeakPower(spectrumPower, sampleRate, fftSize, freq * k);
+  var odd = h[1] + h[3] + h[5], even = h[2] + h[4] + h[6];
+  if(!(even > 0))
+    return { available:false, oddEvenRatio:null, double:false };
+  return { available:true, oddEvenRatio: odd / even,
+           fundamentalRatio: h[1] / even, secondRatio: h[2] / even,
+           h1:h[1], h2:h[2], odd:odd, even:even };
+}
+function correctSubharmonicMidi(midi, spectrumPower, sampleRate, fftSize,
+                                stableMidi){
+  var out = { midi:midi, corrected:false, oddEvenRatio:null };
+  if(midi === null || midi === undefined || isNaN(midi)) return out;
+  var freq = 440 * Math.pow(2, (midi - 69) / 12);
+  if(freq < 75 || freq * 2 > 1050) return out;
+  var ev = subharmonicEvidence(spectrumPower, sampleRate, fftSize, freq);
+  out.oddEvenRatio = ev.oddEvenRatio;
+  if(!ev.available) return out;
+  var nearDoubled = stableMidi !== null && stableMidi !== undefined
+    && Math.abs(stableMidi - (midi + 12)) <= 1.6;
+  var nearDetected = stableMidi !== null && stableMidi !== undefined
+    && Math.abs(stableMidi - midi) <= 1.6;
+  var ratioMax = nearDoubled ? 0.55 : nearDetected ? 0.18 : 0.38;
+  if(ev.oddEvenRatio <= ratioMax && ev.h2 >= ev.h1 * 2){
+    out.midi = midi + 12;
+    out.corrected = true;
+  }
+  return out;
+}
+/* NOTE-LIVE-PURE-END */
+
 /* Palco ao vivo: pontuação suave, marcos, rastro de notas, brilho do avatar */
 var liveAnim = null;
 function freshLiveAnim(){
@@ -5487,7 +5630,7 @@ function showMilestone(text, fire){
     seal.className = "milestone-seal";
   }, ANIM.MILESTONE);
 }
-function updateLiveScore(target, dt){
+function updateLiveScore(target, dt, freeze){
   if(!liveAnim) liveAnim = freshLiveAnim();
   liveAnim.target = target;
   var el = $("live-num");
@@ -5497,22 +5640,26 @@ function updateLiveScore(target, dt){
     setLiveRing(0);
     return;
   }
-  if(liveAnim.displayed === null || reducedMotion())
-    liveAnim.displayed = target;
-  else
-    liveAnim.displayed += (target - liveAnim.displayed)
-      * Math.min(1, (dt || 0.016) * 5.5);
-  if(Math.abs(target - liveAnim.displayed) < 0.6)
-    liveAnim.displayed = target;
+  /* Suavização obrigatória: sobe no máximo 3 pontos/s, cai no máximo
+     1 ponto a cada 2 s; sem quadro válido (instrumental, pausa, baixa
+     confiança) congela exatamente onde está. A primeira exibição, já
+     com voz válida suficiente, nasce no alvo da curva. */
+  liveAnim.displayed = liveScoreStep(liveAnim.displayed, target,
+                                     dt || 0.016, !!freeze);
   var shown = Math.round(liveAnim.displayed);
   if(el && el.textContent !== String(shown)) el.textContent = String(shown);
   setLiveRing(liveAnim.displayed / 100);
+  /* Selo de pontos sincronizado com o círculo: só o maior marco que o
+     número EXIBIDO já alcançou, nunca o alvo ainda não exibido. */
+  var crossed = null;
   ANIM.MILESTONES.forEach(function(mark){
-    if(target >= mark && !liveAnim.milestonesHit[mark]){
+    if(shown >= mark && !liveAnim.milestonesHit[mark]){
       liveAnim.milestonesHit[mark] = true;
-      showMilestone(mark + " pontos!", mark >= 90);
+      crossed = mark;
     }
   });
+  if(crossed !== null)
+    showMilestone(crossed + " pontos!", crossed >= 90);
 }
 function updateVoiceStreak(hasPitch, dt){
   if(!liveAnim) liveAnim = freshLiveAnim();
@@ -6481,9 +6628,15 @@ function cleanDiagnostic(d, ctx){
        && ctx.score !== undefined && ctx.requireFrames) return null;
     var avg = sanNumOr(d.avgAccepted, 0, 100, 0);
     var factor = sanNumOr(d.presenceFactor, 0, 1, 0);
-    if(avg > 0 && factor > 0
-       && Math.abs(finalScore - Math.round(avg * factor)) > 1)
-      return null;
+    if(avg > 0 && factor > 0){
+      /* Diagnóstico novo grava a final COM a curva de festa; o antigo
+         (histórico somente leitura, sem recálculo retroativo) gravava
+         o bruto. A fórmula registrada diz qual esperar. */
+      var esperado = sanStr(d.formula, 600).indexOf("nota final = 45") >= 0
+        ? finalScoreFromRaw(avg * factor)
+        : Math.round(avg * factor);
+      if(Math.abs(finalScore - esperado) > 1) return null;
+    }
     if(Math.abs(factor
        - (0.72 + 0.28 * Math.sqrt(presenceRaw))) > 0.01
        && factor !== 0)
@@ -6521,6 +6674,7 @@ function cleanDiagnostic(d, ctx){
     leakRmsMean: sanNumOr(d.leakRmsMean, 0, 10, 0),
     liveScore: liveScore === null ? null : Math.round(liveScore),
     finalScore: finalScore === undefined ? null : finalScore,
+    finalRawScore: sanNum(d.finalRawScore, 0, 100),
     instantCentsMean: sanNumOr(d.instantCentsMean, 0, 100, 0),
     centerCentsMean: sanNumOr(d.centerCentsMean, 0, 100, 0),
     effCentsMean: sanNumOr(d.effCentsMean, 0, 100, 0),
@@ -11272,23 +11426,28 @@ function createVoiceDetector(){
     var profile = SVD_CFG.PROFILES[frame.profile]
       || SVD_CFG.PROFILES[strict ? "bt" : "room"];
     var isTablet = frame.profile === "tablet";
-    /* Pitch com preferência por continuidade: dobra saltos de oitava
-       isolados de volta pra região da nota estável e usa mediana curta,
-       pra trilha não despejar Fá#4->Fá#5->Sol4 a cada quadro ruidoso. */
+    /* Pitch: primeiro corrige sub-harmônico com evidência espectral
+       (Fá#4 detectado como Fá#3 dobra de volta; voz grave real com
+       fundamental/ímpares presentes não dobra), depois preferência
+       por continuidade em saltos de oitava isolados e mediana temporal
+       de 3 quadros, pra exibição/registro não despejarem transição. */
     var midiFloat = midiRaw;
+    var octaveCorrected = false, subharmonicRatio = null;
     if(hasPitch){
+      var corr = correctSubharmonicMidi(midiFloat, frame.spectrumPower,
+        frame.sampleRate || 44100, frame.fftSize || 2048, stableMidi);
+      midiFloat = corr.midi;
+      octaveCorrected = corr.corrected;
+      subharmonicRatio = corr.oddEvenRatio;
       if(stableMidi !== null){
         var dOct = midiFloat - stableMidi;
         if(Math.abs(Math.abs(dOct) - 12) < 1.6)
           midiFloat -= (dOct > 0 ? 12 : -12);
       }
       midiWindow.push(midiFloat);
-      if(midiWindow.length > 5) midiWindow.shift();
+      if(midiWindow.length > 3) midiWindow.shift();
       var sortedW = midiWindow.slice().sort(function(a, b){ return a - b; });
-      var median = sortedW[Math.floor(sortedW.length / 2)];
-      // Mediana só puxa quando o quadro foge muito dela (ruído isolado);
-      // transição melódica de verdade passa em poucos quadros.
-      if(Math.abs(midiFloat - median) > 2.5) midiFloat = median;
+      midiFloat = sortedW[Math.floor(sortedW.length / 2)];
       if(stableMidi === null || Math.abs(midiFloat - stableMidi) <= 3.5)
         stableMidi = stableMidi === null ? midiFloat
           : stableMidi * 0.7 + midiFloat * 0.3;
@@ -11519,6 +11678,8 @@ function createVoiceDetector(){
       vocal: vocal, state: stateLabel,
       pitchFreq: hasPitch ? freq : 0, clarity: clarity,
       midi: midiFloat, features: features,
+      octaveCorrected: octaveCorrected,
+      subharmonicRatio: subharmonicRatio,
       leakRms: bf.leakRms, excessRatio: bf.excessRatio,
       rms: rms, rmsLeakRatio: features.rmsLeakRatio,
       vocalRatio: bf.vocalRatio, profile: frame.profile || (strict ? "bt" : "room"),
@@ -11892,7 +12053,9 @@ function noteCenterSegmentFrame(tr, t, m, instantCents, detectorOn){
            stats:st };
 }
 function feedNoteCenter(tr, midiFloat, t, detectorOn){
-  var instantCents = Math.abs(midiFloat - Math.round(midiFloat)) * 100;
+  // Só a classe da nota pontua: cents até a classe mais próxima,
+  // ignorando a oitava (Fá#3 e Fá#4 têm o mesmo acerto de classe).
+  var instantCents = pitchClassCents(midiFloat);
   if(tr.lastT !== null && t - tr.lastT > SCORE_CFG.CENTER_GAP_RESET_SEC){
     tr.segNote = null; tr.samples = []; tr.cand = null;
     tr.warm = true; tr.lastEff = null; tr.lastStats = null;
@@ -12247,6 +12410,8 @@ function resetScoring(){
     activeTime:0, started:false, gapSec:0, lastLiveScore:null,
     recent:[], // janela recente {t, scoreSum, voiced, activeDt}
     stableNote:"", stableNoteSec:0,
+    chipTracker:createNoteChipTracker(), voiceGate:createVoiceGateState(),
+    pitchMedian:createPitchMedianTracker(3), lastLiveRawScore:null,
     diag:{ stateSec:{voz:0, incerto:0, conversa:0, instrumental:0},
            probSum:0, probFrames:0, excessSum:0, vocalRatioSum:0,
            claritySum:0, clarityFrames:0, leakSum:0, threshold:0 }
@@ -12644,7 +12809,30 @@ function micLoop(){
     renderVoiceDiag(det, res);
   } else {
     hasPitch = btFrameVoiced(res, rawHasPitch) && !echoSuppressed;
+    if(rawHasPitch && frameMidi !== null){
+      // Sem detector, a mesma correção de sub-harmônico + mediana
+      // temporal vale pra exibição, registro e pontuação por classe.
+      if(now - lastVoicedAt > 1200 && sing.pitchMedian)
+        sing.pitchMedian.reset();
+      var corrOff = correctSubharmonicMidi(frameMidi,
+        spectrum.spectrumPower, mic.ctx.sampleRate, mic.analyser.fftSize,
+        sing.lastMidi);
+      frameMidi = sing.pitchMedian
+        ? sing.pitchMedian.push(corrOff.midi) : corrOff.midi;
+    }
   }
+  /* Histerese do estado de voz: pontuar continua exigindo o critério
+     estrito (hasPitch); o ESTADO exibido entra nele, segura com sinal
+     presente abaixo do limiar (detector vocal ou nível/clareza a 72%/
+     75% do limiar) e só sai após ~1,4 s sem sinal. Selo, título do
+     medidor e nota exibida usam esse estado, sem alternar na frase. */
+  if(!sing.voiceGate) sing.voiceGate = createVoiceGateState();
+  var clarityMinNow = SVD_CFG.PROFILES[audioSource()].clarityMin;
+  var voicePresent = det ? !!det.vocal
+    : !!(rawHasPitch && res.rms >= threshold * 0.72
+         && (res.clarity || 0) >= clarityMinNow * 0.75
+         && !echoSuppressed);
+  voiceGateStep(sing.voiceGate, hasPitch, voicePresent, dt);
 
   sing.frames++;
   sing.totalTime += dt;
@@ -12685,7 +12873,7 @@ function micLoop(){
   if(hasPitch){
     var midiFloat = frameMidi;
     var midi = Math.round(midiFloat);
-    var cents = Math.abs(midiFloat - midi) * 100; // instantâneo: 0 = afinado, 50 = no meio
+    var cents = pitchClassCents(midiFloat); // classe: 0 = afinado, 50 = no meio; oitava não conta
     // Centro da nota segmentado por nota sustentada, com candidato
     // de transição: vibrato regular não é punido como desafinação,
     // escala rápida não mistura centros e transição não contamina
@@ -12735,12 +12923,15 @@ function micLoop(){
 
   while(sing.recent.length && sing.totalTime - sing.recent[0].t > 14)
     sing.recent.shift();
-  var recentVoice = now - lastVoicedAt < 1400 && sing.voiced > 0;
-  // Nota estável pra trilha: só entra depois de sustentar um pouquinho
-  if(hasPitch && sing.lastNote === sing.stableNote) sing.stableNoteSec += dt;
-  else if(hasPitch){ sing.stableNote = sing.lastNote; sing.stableNoteSec = dt; }
-  else if(sing.gapSec > 1.2){ sing.stableNote = ""; sing.stableNoteSec = 0; }
-  var stableNote = sing.stableNoteSec >= 0.18 ? sing.stableNote : "";
+  var recentVoice = !!(sing.voiceGate && sing.voiceGate.on
+    && sing.voiced > 0);
+  // Chip só com nota estável CONTÍNUA por >= 120 ms: transição breve
+  // (Ré/Mi/Si naturais de passagem) e falha de quadro zeram o candidato.
+  if(!sing.chipTracker) sing.chipTracker = createNoteChipTracker();
+  var chipNote = sing.chipTracker.feed(hasPitch ? sing.lastNote : "",
+                                       dt, hasPitch);
+  sing.stableNote = sing.chipTracker.candidate;
+  sing.stableNoteSec = sing.chipTracker.candidateSec;
   // Candidata com as mesmas condições de sempre; quem decide quando
   // ela aparece é a histerese do selo (sealStep), no callback visual.
   var sealCandidate = sealCandidateFor({
@@ -12755,18 +12946,26 @@ function micLoop(){
     ? Math.max(0, (now - lastVoicedAt) / 1000) : null;
   var meterTitle = $("stage-meter-title");
   if(meterTitle){
-    var mt = (det && det.vocal) ? "Voz detectada" : "Som no microfone";
+    var mt = recentVoice ? "Voz detectada" : "Som no microfone";
     if(meterTitle.textContent !== mt) meterTitle.textContent = mt;
   }
-  var liveScore = liveScoreNow();
-  // Pausa/cauda instrumental congela a nota: não cai por não cantar
-  if(det && det.state === "instrumental" && sing.gapSec > 1.6
-     && sing.lastLiveScore !== null)
-    liveScore = sing.lastLiveScore;
-  if(liveScore !== null) sing.lastLiveScore = liveScore;
+  /* Exibida ao vivo: curva de festa sobre o acerto bruto atual
+     (liveScoreNow, que já exige 8 quadros válidos pra existir), só
+     recalculada em quadro válido pontuado. Instrumental, pausa ou
+     baixa confiança congelam alvo e exibida — não cai nem acumula. */
+  var liveScore = sing.lastLiveScore;
+  var liveFrozen = !hasPitch;
+  if(hasPitch){
+    var rawLive = liveScoreNow();
+    if(rawLive !== null){
+      sing.lastLiveRawScore = rawLive;
+      liveScore = partyScoreCurve(rawLive / 100);
+      sing.lastLiveScore = liveScore;
+    }
+  }
   // Exibição ao vivo acompanha a sincronia do Bluetooth (0 ms = imediato)
   (function(note, recent, voiced, level, candidate, silenceSec, score,
-              frameDt, chip, rms, thr, sustained){
+              frameDt, chip, rms, thr, sustained, frozen){
     btDelayVisual(function(){
       noteChangedAnim(note, recent, chip);
       updateVoiceStreak(voiced, frameDt);
@@ -12774,7 +12973,7 @@ function micLoop(){
       var sealShown = SEAL_TEXTS[sealStep(sealState, candidate,
         performance.now() / 1000, silenceSec)] || SEAL_TEXTS.ainda;
       setSeal(sealShown.text, sealShown.cls);
-      updateLiveScore(score, frameDt);
+      updateLiveScore(score, frameDt, frozen);
       if(duetActive()) updateDuetGlowAndParts(performance.now());
       if(typeof partyFeedSignal === "function")
         partyFeedSignal({ voiced: voiced,
@@ -12782,7 +12981,7 @@ function micLoop(){
     });
   })(sing.lastNote, recentVoice, hasPitch,
      levelFromRms(res.rms), sealCandidate, sealSilenceSec, liveScore, dt,
-     stableNote, res.rms, threshold, sing.stableNoteSec || 0);
+     chipNote, res.rms, threshold, sing.stableNoteSec || 0, liveFrozen);
   if(duetActive()){
     updateDuetAttribution(dt, hasPitch, hasPitch ? frameMidi : null,
       frameCentroid, det ? det.prob : null);
@@ -12837,7 +13036,10 @@ function scoreFromAvgPresence(avg, presence){
 function micFinalScore(){
   if(!sing || sing.voiced < 30) return null; // cantou pouco / sem microfone
   var avg = sing.scoreSum / sing.voiced;
-  return Math.round(scoreFromAvgPresence(avg, presenceRatio()));
+  /* Acerto bruto da fórmula atual, depois a mesma curva de festa da
+     exibida ao vivo: resultado, histórico/placar, selo e diagnóstico
+     consomem este valor (ctx.score), uma fonte só. */
+  return finalScoreFromRaw(scoreFromAvgPresence(avg, presenceRatio()));
 }
 /* Nota ao vivo responde ao momento: mistura acumulado com janela
    recente de ~12s, pra frase boa reagir visivelmente. */
@@ -13848,8 +14050,13 @@ function buildDiagnostic(score){
     thresholdRms: Math.round((dg.threshold || sourceThreshold()) * 10000) / 10000,
     leakRmsMean: dg.probFrames
       ? Math.round(dg.leakSum / dg.probFrames * 10000) / 10000 : 0,
-    liveScore: sing.lastLiveScore,
+    liveScore: sing.lastLiveScore === null ? null
+      : Math.round(sing.lastLiveScore * 10) / 10,
+    liveRawScore: sing.lastLiveRawScore != null
+      ? sing.lastLiveRawScore : null,
     finalScore: typeof score === "number" ? score : null,
+    finalRawScore: (typeof score === "number" && sing.voiced >= 30)
+      ? Math.round(scoreFromAvgPresence(avg, presence) * 10) / 10 : null,
     instantCentsMean: sing.voiced
       ? Math.round(sing.centsSum / sing.voiced * 10) / 10 : 0,
     centerCentsMean: sing.voiced
@@ -13860,7 +14067,10 @@ function buildDiagnostic(score){
     irregularSec: Math.round(sing.irregularSec * 10) / 10,
     formula: "quadro = max(35, 100 - 1,1 x cents do centro da nota sustentada (janela de 0,9s por segmento, candidato de transição sem contaminar o centro anterior)"
       + (voiceDetectorEnabled() ? "" : " (detector desligado: piso conservador de 45% do cents instantâneo)")
-      + "); nota = média dos quadros aceitos x (0,72 + 0,28 x raiz(presença no tempo ativo))"
+      + "); nota final = 45 + 55 x (acerto bruto ^ 0,75), com acerto bruto = média dos quadros aceitos x (0,72 + 0,28 x raiz(presença no tempo ativo))"
+      + "; exibida ao vivo = mesma curva de festa sobre o acerto bruto ao vivo, suavizada"
+      + " (sobe <= 3/s, cai <= 0,5/s) e congelada sem quadro válido;"
+      + " pontuação compara só a classe da nota, ignorando a oitava"
   };
 }
 function diagnosticText(d){
@@ -13893,7 +14103,10 @@ function diagnosticText(d){
       + (d.leakRmsMean > 0
           ? Math.round(d.rmsMean / d.leakRmsMean * 100) / 100 : 0) + "x",
     "Nota ao vivo (última): " + (d.liveScore == null ? "—" : d.liveScore)
-      + " · nota final: " + (d.finalScore == null ? "sem nota" : d.finalScore),
+      + " · acerto bruto final: "
+      + (d.finalRawScore == null ? "—" : d.finalRawScore)
+      + " · nota final (curva de festa): "
+      + (d.finalScore == null ? "sem nota" : d.finalScore),
     (d.centerCentsMean !== undefined
       ? "Centro da nota: cents do centro (média) " + d.centerCentsMean
         + " · cents efetivos " + d.effCentsMean
@@ -14369,7 +14582,7 @@ function renderResult(){
         + '% do tempo ativo.</p>'
         + '<div class="diag-copy-row"><button type="button" class="btn-ghost" id="btn-copy-diagnostic">Copiar diagnóstico</button></div></details>';
     }
-    right += '<p class="result-note">Sem melodia de referência: a análise olha presença, variação e estabilidade da voz — não sabe se afinou com a música. Silêncio não pontua.'
+    right += '<p class="result-note">Sem melodia de referência: a análise olha presença, variação e estabilidade da voz — não sabe se afinou com a música. A nota final usa a mesma curva generosa de festa da exibida ao vivo. Silêncio não pontua.'
       + (duet ? ' Erros na identificação de quem cantou não mudam a nota compartilhada, e o dueto não altera o tipo vocal individual de nenhum dos dois.' : '')
       + '</p>';
   } else {
